@@ -21,7 +21,7 @@ const currentPath = Astro.url.pathname;
         <a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>
       ))}
     </nav>
-    <a class="nav-cta button button-primary" href={contact} aria-current={currentPath === contact ? 'page' : undefined}>Let’s talk <span aria-hidden="true">↗</span></a>
+    <a class="nav-cta button button-primary" href={contact} aria-current={currentPath === contact ? 'page' : undefined}>Let’s talk</a>
     <MobileMenu>
       {links.map(({ label, href }) => (
         <a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>

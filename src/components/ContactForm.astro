@@ -1,33 +1,61 @@
 ---
 interface Props {
   instanceId?: string;
+  deferUntilVisible?: boolean;
 }
 
-const { instanceId = 'contact' } = Astro.props;
+const { instanceId = 'contact', deferUntilVisible = false } = Astro.props;
 const formId = 'VC28oR61U1aMdIc489LL';
 const iframeId = `inline-${formId}-${instanceId}`;
+const formUrl = `https://api.ghlhero.com/widget/form/${formId}`;
+const embedUrl = 'https://api.ghlhero.com/js/form_embed.js';
 ---
-<iframe
-  src={`https://api.ghlhero.com/widget/form/${formId}`}
-  id={iframeId}
-  title="Contact Form"
-  data-layout='{"id":"INLINE"}'
-  data-trigger-type="alwaysShow"
-  data-trigger-value=""
-  data-activation-type="alwaysActivated"
-  data-activation-value=""
-  data-deactivation-type="neverDeactivate"
-  data-deactivation-value=""
-  data-form-name="Contact Form"
-  data-height="1413"
-  data-layout-iframe-id={iframeId}
-  data-form-id={formId}
-  data-cookie-consent="true"
-  data-cookie-consent-provider="auto"
-  height="1413"
-></iframe>
-<script is:inline src="https://api.ghlhero.com/js/form_embed.js" defer></script>
+<div data-deferred-form={deferUntilVisible ? embedUrl : undefined}>
+  <iframe
+    src={deferUntilVisible ? undefined : formUrl}
+    data-src={deferUntilVisible ? formUrl : undefined}
+    id={iframeId}
+    title="Contact Form"
+    data-layout='{"id":"INLINE"}'
+    data-trigger-type="alwaysShow"
+    data-trigger-value=""
+    data-activation-type="alwaysActivated"
+    data-activation-value=""
+    data-deactivation-type="neverDeactivate"
+    data-deactivation-value=""
+    data-form-name="Contact Form"
+    data-height="1413"
+    data-layout-iframe-id={iframeId}
+    data-form-id={formId}
+    data-cookie-consent="true"
+    data-cookie-consent-provider="auto"
+    height="1413"
+  ></iframe>
+  {deferUntilVisible && <noscript><a href={formUrl}>Open the contact form</a></noscript>}
+</div>
+{!deferUntilVisible && <script is:inline src={embedUrl} defer></script>}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-deferred-form]').forEach((container) => {
+    const frame = container.querySelector<HTMLIFrameElement>('iframe[data-src]');
+    const formUrl = frame?.dataset.src;
+    const embedUrl = container.dataset.deferredForm;
+    if (!frame || !formUrl || !embedUrl) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      frame.src = formUrl;
+      const script = document.createElement('script');
+      script.src = embedUrl;
+      container.after(script);
+    }, { rootMargin: '400px' });
+
+    observer.observe(container);
+  });
+</script>
 
 <style>
   iframe { display: block; width: 100%; border: 0; border-radius: 30px; }
+  iframe:not([src]) { display: none; }
 </style>

@@ -1,0 +1,104 @@
+---
+import IndustryIllustration from './IndustryIllustration.astro';
+import { sitePath } from '../utils/site-path';
+
+interface Props {
+  title?: string;
+  description?: string;
+  contactHref?: string;
+  useCases?: Record<string, { title: string; copy: string; link?: string }>;
+}
+
+const {
+  title = 'Built Around the Way Your Industry Works',
+  description = 'Explore what JoomDev can build for your industry, from customer-facing websites and apps to the systems behind them.',
+  contactHref = sitePath('/contact/'),
+  useCases,
+} = Astro.props;
+const projectBase = 'https://www.joomdev.com/case-studies/';
+const industries = [
+  { name: 'Energy & Solar', photo: 'energy-solar.webp', title: 'From solar inquiry to booked consultation', copy: 'Make services easy to understand, capture inquiries, and send appointment reminders from the same workflow.', link: 'transformed-the-new-utilitys-website' },
+  // https://www.pexels.com/photo/4386431/
+  { name: 'Financial Services', photo: 'financial-services.webp', title: 'Simplify complex financial workflows', copy: 'Build clear onboarding flows and tools that help teams manage applications, enrollment, and payments.', link: 'juice-finance' },
+  // https://www.pexels.com/photo/8005368/
+  { name: 'Home & Field Services', photo: 'home-field-services.webp', title: 'Connect customer calls to work in the field', copy: 'Give office and field teams a shared view of inquiries, bookings, and job updates.', link: 'transforming-communication-automation-data-syncing-for-wesurv' },
+  // https://www.pexels.com/photo/256395/
+  { name: 'Education', photo: 'education.webp', title: 'Make enrollment easier to navigate', copy: 'Help prospective students find program information and give staff a clear way to follow up on inquiries.' },
+  // https://www.pexels.com/photo/264636/
+  { name: 'Retail & Ecommerce', photo: 'retail-ecommerce.webp', title: 'Make it easier to buy and order again', copy: 'Build a storefront that connects product discovery, checkout, and order updates.' },
+  // https://www.pexels.com/photo/7089401/
+  { name: 'Healthcare & Wellness', photo: 'healthcare-wellness.webp', title: 'Make it easier for patients to reach your team', copy: 'Improve how patients find services and request appointments, with clear follow-up for front-office staff.' },
+  // https://www.pexels.com/photo/106399/
+  { name: 'Real Estate', photo: 'real-estate.webp', title: 'Turn property inquiries into conversations', copy: 'Connect listing pages and inquiry forms to your CRM so agents can follow up with the right context.' },
+  // https://www.pexels.com/photo/3184292/
+  { name: 'Professional Services', photo: 'professional-services.webp', title: 'Give client intake a clear next step', copy: 'Route new inquiries to the right team and give clients a straightforward way to schedule a consultation.' },
+  // https://www.pexels.com/photo/546819/
+  { name: 'SaaS & Technology', photo: 'saas-technology.webp', title: 'Help users get to value sooner', copy: 'Build onboarding and product integrations that help users connect their tools and get started.' },
+  // https://www.pexels.com/photo/4481259/
+  { name: 'Logistics & Distribution', photo: 'logistics-distribution.webp', title: 'Keep customers up to date on orders', copy: 'Bring order status and customer notifications together so teams can handle exceptions faster.' },
+];
+const items = useCases
+  ? industries.map((industry) => ({ ...industry, link: undefined, ...useCases[industry.name] }))
+  : industries;
+---
+<section class="section industries" aria-labelledby="industries-title">
+  <div class="wrap-wide">
+    <div class="section-head"><div><h2 id="industries-title">{title}</h2><p>{description}</p></div></div>
+    <div class="industry-picker">
+      {items.map(({ name, photo, title, copy, link }, index) => (
+        <details name="home-industry" open={index === 0} style={`--industry-row:${index + 1}`}>
+          <summary>{name}<span aria-hidden="true">↗</span></summary>
+          <div class="industry-panel">
+            <div class="industry-illustration" aria-hidden="true">
+              <img src={sitePath(`/industries/${photo}`)} alt="" loading={index === 0 && !useCases ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'low' : undefined} decoding="async" />
+              <div class="industry-badge"><IndustryIllustration industry={index} /></div>
+            </div>
+            <div class="industry-copy"><h3>{title}</h3><p>{copy}</p>
+              <a href={link ? projectBase + link + '/' : contactHref}>{link ? 'Read the Case Study' : 'Discuss a Project'}</a>
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .section { padding-block: clamp(3rem, 6.4vw, 5.75rem); }
+  .section-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1rem; margin-bottom: clamp(1.6rem, 4vw, 3rem); }
+  h2, h3, p { margin: 0; }
+  h2 + p, h3 + p { margin-top: .7rem; }
+  .section-head > a { font-size: var(--size-small); font-weight: var(--weight-bold); white-space: nowrap; }
+  h2[id] { scroll-margin-top: 1.25rem; }
+  .section-head p { color: var(--color-text-muted); max-width: 56ch; }
+  .industries { background: var(--color-navy); color: #f7faff; }
+  .industries .section-head p { color: #c6d4ef; }
+  .industry-picker { position: relative; min-height: 27rem; }
+  .industry-picker summary { display: flex; align-items: center; justify-content: space-between; gap: .75rem; width: 30%; box-sizing: border-box; cursor: pointer; padding: 1rem; border: 1px solid transparent; border-radius: .9rem; color: #dbe6fa; font-weight: var(--weight-heading); list-style: none; }
+  .industry-picker summary::-webkit-details-marker { display: none; }
+  .industry-picker summary:hover { background: #15274a; }
+  .industry-picker details[open] summary { border-color: #5278c4; background: #213d80; color: var(--color-surface); }
+  .industry-panel { position: absolute; inset: 0 0 auto 34%; border-radius: var(--radius-card); overflow: hidden; background: #142749; }
+  .industry-illustration { position: relative; aspect-ratio: 3 / 1; background: #132647; overflow: hidden; }
+  .industry-illustration img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .industry-illustration::after { content: ''; position: absolute; inset: 0; background: linear-gradient(25deg, #0a142c66, #0a142c1a 70%); }
+  .industry-badge { position: absolute; z-index: 1; inset: auto auto .75rem .75rem; display: grid; place-items: center; width: clamp(2.75rem, 6vw, 3.5rem); aspect-ratio: 1; border: 1px solid #82aaff66; border-radius: .8rem; background: #0b1833e6; }
+  .industry-copy { padding: 1.35rem; }
+  .industry-copy p { color: #c6d4ef; margin: .45rem 0 .9rem; }
+  .industry-copy a { --link-hover-color: var(--color-surface); --link-color: #b8dcff; }
+  @media (max-width: 760px) {
+    .industry-picker { min-height: auto; }
+    .industry-picker summary { width: 100%; }
+    .industry-panel { position: static; margin-block: .5rem .85rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .industry-picker details[open] .industry-panel { animation: industry-in .24s ease both; }
+    @keyframes industry-in { from { opacity: .5; transform: translateY(5px); } }
+  }
+  @media (min-width: 761px) {
+    .industry-panel { position: sticky; top: 1rem; grid-column: 2; grid-row: 1 / span 10; align-self: start; }
+    .industry-picker { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); grid-template-rows: repeat(10,minmax(3.5rem,auto)); gap: 0 2rem; min-height: 0; }
+    .industry-picker details, .industry-picker details::details-content { display: contents; }
+    .industry-picker summary { width: 100%; grid-column: 1; grid-row: var(--industry-row); align-self: start; }
+    .industry-picker details:not([open]) .industry-panel { display: none; }
+  }
+</style>

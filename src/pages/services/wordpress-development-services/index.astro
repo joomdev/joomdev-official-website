@@ -1,0 +1,327 @@
+---
+import { Image } from 'astro:assets';
+import ClientLogos from '../../../components/ClientLogos.astro';
+import ContactForm from '../../../components/ContactForm.astro';
+import LineIcon from '../../../components/LineIcon.astro';
+import Industries from '../../../components/Industries.astro';
+import Testimonials from '../../../components/Testimonials.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { caseStudy, engagements, faq, industries, integrations, process, publishedPage, resources, services, standards } from '../../../data/wordpress';
+import projectImage from '../../../../public/work/new-utility.jpg';
+import '../../../styles/wordpress-service.css';
+import { sitePath } from '../../../utils/site-path';
+
+const title = 'WordPress Development Services & Web Design';
+const description = 'JoomDev offers WordPress development services for new websites, redesigns, and WooCommerce stores. Get a site customers can use and your team can update.';
+const designs = [
+  { file: 'design-1.webp', height: 680, title: 'Wellness Studio', alt: 'Sunrise Yoga Club homepage with classes and instructor sections', copy: 'Introduces the classes and instructors so new visitors can decide where to start.' },
+  { file: 'design-2.webp', height: 620, title: 'Conference', alt: 'Conference homepage with event details and speaker profiles', copy: 'Places the registration action up front and uses the program and speaker profiles to help visitors decide whether to attend.' },
+  { file: 'design-3.webp', height: 786, title: 'Professional Services', alt: 'Professional Services homepage with a service directory and process overview', copy: 'Pairs the service directory with a clear project process so prospective clients can see what’s offered and what happens when they reach out.' },
+];
+const home = new URL('/', publishedPage).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      '@id': publishedPage + '#service',
+      name: title,
+      serviceType: title,
+      url: publishedPage,
+      description,
+      provider: { '@type': 'Organization', name: 'JoomDev', url: home },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': publishedPage + '#wp-faq',
+      url: publishedPage,
+      mainEntity: faq.map(([question, answer]) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: home },
+        { '@type': 'ListItem', position: 2, name: 'Services', item: new URL('/services/', home).href },
+        { '@type': 'ListItem', position: 3, name: 'WordPress Development Services', item: publishedPage },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} immersive>
+  <Fragment slot="head">
+    <link rel="icon" type="image/svg+xml" href={sitePath('/joomdev-logo.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title + ' | JoomDev'} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={publishedPage} />
+    <meta property="og:image" content={new URL('/work/new-utility.jpg', home)} />
+    <meta property="og:image:alt" content="JoomDev’s website design for The New Utility" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </Fragment>
+  <div class="wordpress-service">
+    <header class="wp-hero">
+      <div class="wrap-wide">
+        <nav aria-label="Breadcrumb">
+          <ol>
+            <li><a href={sitePath('/')}>Home</a></li>
+            <li><a href={sitePath('/services/')}>Services</a></li>
+            <li><span aria-current="page">WordPress Development</span></li>
+          </ol>
+        </nav>
+        <div class="wp-split wp-hero-grid">
+          <div>
+            <p class="wp-label">WordPress Development Services</p>
+            <h1>WordPress websites built to <em>grow with you.</em></h1>
+            <p class="type-lead">Give customers a clear path from their first visit to an inquiry or purchase. JoomDev designs and builds custom WordPress sites your team can update, with the forms, checkout, and integrations your business needs.</p>
+            <div class="wp-actions">
+              <a class="button button-primary" href="#wordpress-project">Talk to a WordPress Specialist</a>
+              <a class="button button-secondary" href="#wordpress-work">Explore Our Work</a>
+            </div>
+          </div>
+          <div class="wp-canvas" aria-hidden="true">
+            <div class="wp-editor">
+              <div class="wp-editor-bar"><span></span><span></span><span></span><b>The New Utility</b></div>
+              <Image src={projectImage} alt="" widths={[480, 760, 1000]} sizes="(max-width: 800px) 85vw, 46vw" format="webp" loading="eager" fetchpriority="high" />
+            </div>
+            <div class="wp-phone"><i></i><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <ClientLogos />
+
+    <section class="wp-section wp-intro section-motif" aria-labelledby="wp-intro">
+      <div class="wrap-wide wp-split">
+        <header class="section-heading wp-vision-heading">
+          <span class="icon-tile wp-heading-icon"><LineIcon name="layout" /></span>
+          <h2 class="heading-accent" id="wp-intro">A WordPress Site <em>Your Team Can Keep Building On</em></h2>
+        </header>
+        <div>
+          <p class="type-lead">As a WordPress web design agency, we start with two questions. What do customers need to do on your site, and what should your team be able to update on its own?</p>
+          <p>For a redesign, that might mean keeping the pages customers already find through search while making it easier to request a quote. For a new site, we might give your marketing team reusable layouts and send inquiries straight to the person who can follow up.</p>
+          <p>You’ll review the design before development, try the site before it goes live, and know how to manage it after launch.</p>
+          <figure class="wp-client-quote">
+            <blockquote cite={publishedPage}>“Their attention doesn’t stop after project completion”</blockquote>
+            <figcaption><a href={publishedPage}>Matthew Hildebrand</a> · Infinity Roofing</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="wp-section wp-work" id="wordpress-work" aria-labelledby="wp-work">
+      <div class="wrap-wide">
+        <header class="section-heading">
+          <h2 class="heading-accent" id="wp-work">WordPress Work and <em>Website Designs</em></h2>
+        </header>
+        <article class="wp-case wp-split">
+          <div class="wp-case-media">
+            <Image src={projectImage} alt="Website design for The New Utility, featuring solar installations and renewable energy services" widths={[480, 760, 1000]} sizes="(max-width: 800px) 90vw, 46vw" format="webp" loading="lazy" />
+          </div>
+          <div class="wp-case-copy">
+            <p class="wp-label">Client project · Renewable energy</p>
+            <h3>The New Utility</h3>
+            <p>The New Utility needed to explain residential solar and give interested homeowners a clear next step. We designed and built a responsive WordPress site that brings solar information, project examples, and an estimate request together. The work also included lead capture, CRM setup, and ongoing technical support.</p>
+            <a href={caseStudy}>Read The New Utility case study</a>
+          </div>
+        </article>
+        <div class="wp-designs">
+          <h3>More Design Examples</h3>
+          <div class="wp-work-grid" data-wp-reveal>
+            {designs.map(({ file, height, title, alt, copy }) => (
+              <figure>
+                <div class="wp-work-preview"><img src={sitePath(`/work/wordpress/${file}`)} width="500" height={height} alt={alt} loading="lazy" decoding="async" /></div>
+                <figcaption><strong>{title}</strong><span>{copy}</span></figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wp-section wp-tinted" id="wordpress-services" aria-labelledby="wp-services">
+      <div class="wrap-wide">
+        <header class="section-heading">
+          <h2 class="heading-accent" id="wp-services">WordPress <em>Development Services</em></h2>
+          <p>Work with one team for a new website, a WordPress website redesign, or custom development for the site you already run.</p>
+        </header>
+        {services.map(({ group, items }) => (
+          <div class="wp-service-group">
+            <p class="wp-group-title">{group}</p>
+            <div class="card-grid wp-service-list">
+              {items.map(([icon, name, copy, href]) => (
+                <article class="content-card">
+                  <span class="icon-tile"><LineIcon name={icon} /></span>
+                  <h3>{href ? <a href={href}>{name}</a> : name}</h3>
+                  <p>{copy}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))}
+        <div class="wp-service-cta">
+          <div><h3>Where Should You Start?</h3><p>Tell us what you want to change. We’ll help you work out whether it calls for a redesign, a focused fix, or a new build.</p></div>
+          <a class="button button-primary" href="#wordpress-project">Talk Through Your Options</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wp-section wp-ecosystem" aria-labelledby="wp-integrations">
+      <div class="wrap-wide">
+        <header class="section-heading">
+          <p class="wp-label">WordPress Integrations</p>
+          <h2 class="heading-accent" id="wp-integrations">Connect Your Website to <em>the Tools You Work In</em></h2>
+          <p>Decide what should happen after a sale or inquiry. We can connect WordPress to the tools that handle the next step and give your team a way to spot and resolve failed handoffs.</p>
+        </header>
+        <div class="card-grid wp-integrations">
+          {integrations.map(([icon, name, source, destination, copy]) => (
+            <article class="content-card">
+              <span class="icon-tile"><LineIcon name={icon} /></span>
+              <h3>{name}</h3>
+              <p class="wp-integration-flow"><span>{source}</span><span aria-label="to" role="img">→</span><span>{destination}</span></p>
+              <p>{copy}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="wp-section wp-tinted" aria-labelledby="wp-standards">
+      <div class="wrap-wide wp-split">
+        <header class="sticky-heading">
+          <div class="section-motif wp-standards-heading">
+            <h2 class="heading-accent" id="wp-standards">Built for Speed, Search, <em>Security, and Growth</em></h2>
+            <p>We review how your site works across devices, how search engines find it and what your team needs to keep it running. We agree on checks based on the pages and customer workflows that matter most to you.</p>
+          </div>
+        </header>
+        <div class="wp-standards" data-wp-reveal>
+          {standards.map(([name, copy]) => <article class="content-card brand-corner"><h3>{name}</h3><p>{copy}</p></article>)}
+          <article class="content-card brand-corner"><h3>Security and Recovery</h3><p>Review editor permissions and software dependencies, validate backups and agree on how patches and restores will be handled with your hosting or support team.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wp-section wp-process" aria-labelledby="wp-process">
+      <div class="wrap-wide wp-split">
+        <header class="sticky-heading">
+          <h2 class="heading-accent" id="wp-process">From Your First Brief <em>to Launch</em></h2>
+          <p>You’ll review the design, test the site on staging and know who is responsible for the site after it goes live.</p>
+        </header>
+        <ol data-wp-progress>
+          {process.map(([name, copy]) => <li><h3>{name}</h3><p>{copy}</p></li>)}
+        </ol>
+      </div>
+    </section>
+
+    <Industries title="WordPress Solutions by Industry" description="Explore how different teams can use WordPress to publish, sell and handle inquiries." useCases={industries} contactHref="#wordpress-project" />
+
+    <section class="wp-section" aria-labelledby="wp-partner">
+      <div class="wrap-wide wp-split wp-partner">
+        <div>
+          <h2 class="heading-accent" id="wp-partner">What It’s Like to Work <em>with JoomDev</em></h2>
+          <p class="type-lead">When you hire a WordPress development company, you should know who’s doing the work and who to ask when a decision comes up. At JoomDev, you work with the people designing and building your site.</p>
+          <ul class="wp-partner-points">
+            <li><strong>Review the Work as It Takes Shape</strong><p>We share designs and staging builds during the project so you can give feedback before launch.</p></li>
+            <li><strong>Understand What Your Site Needs</strong><p>When a requirement calls for custom work, we explain what the team will need to maintain and what an existing tool can handle.</p></li>
+            <li><strong>Know What You’re Taking Over</strong><p>At handover, we document the code, access, and third-party licenses covered by your scope. We also discuss who will handle updates and fixes after launch.</p></li>
+          </ul>
+          <a href={sitePath('/about-us/')}>Meet the JoomDev Team</a>
+        </div>
+        <div class="wp-team">
+          <figure>
+            <img src={sitePath('/about/chandan.webp')} width="520" height="400" loading="lazy" alt="" />
+            <figcaption><strong>Chandan Deep</strong><span>Senior Web Designer</span></figcaption>
+          </figure>
+          <figure>
+            <img src={sitePath('/about/ashish.webp')} width="520" height="400" loading="lazy" alt="" />
+            <figcaption><strong>Ashish Singh</strong><span>Senior PHP Developer</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <Testimonials />
+
+    <section class="wp-section" aria-labelledby="wp-engagements">
+      <div class="wrap-wide">
+        <header class="section-heading">
+          <h2 class="heading-accent" id="wp-engagements">Ways to Work with <em>Our WordPress Team</em></h2>
+          <p>Choose the kind of support that fits where you are today.</p>
+        </header>
+        <div class="wp-engagements">
+          {engagements.map(([name, copy], index) => (
+            <article class:list={['content-card', index === 0 ? 'wp-engagement-feature section-motif' : 'brand-corner']}>
+              <h3>{name}</h3>
+              <p>{copy}</p>
+              {index === 0 && <a class="button button-primary" href="#wordpress-project">Plan a New Website</a>}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="wp-section wp-tinted" aria-labelledby="wp-faq">
+      <div class="wrap-wide wp-split">
+        <header class="sticky-heading"><h2 class="heading-accent" id="wp-faq">WordPress Project <em>FAQs</em></h2><p>Start with cost, timing, and what you’ll get. If you’re ready to talk through your project, <a href="#wordpress-project">speak with a WordPress specialist</a>.</p></header>
+        <div class="disclosure-list">
+          {faq.map(([question, answer]) => <details class="content-card"><summary>{question}</summary><p>{answer}</p></details>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="wp-section" aria-labelledby="wp-resources">
+      <div class="wrap-wide">
+        <h2 class="heading-accent" id="wp-resources">WordPress Guides <em>and Resources</em></h2>
+        <div class="card-grid wp-resource-grid">
+          {resources.map(([name, copy, href]) => <article class="content-card"><span class="icon-tile"><LineIcon name="book" /></span><h3><a href={href}>{name}</a></h3><p>{copy}</p></article>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="wp-section wp-intake" id="wordpress-project" aria-labelledby="wp-contact" tabindex="-1">
+      <div class="wrap-wide wp-split">
+        <div>
+          <h2 class="heading-accent" id="wp-contact">Let’s Talk About <em>Your WordPress Project</em></h2>
+          <p class="type-lead">Tell us what you’d like to launch or improve. If you already have a site, send us the link and tell us what isn’t working. In the first conversation, we’ll talk through your priorities, what the work involves, and the next step that makes sense for your project.</p>
+          <ul class="wp-contact-links" aria-label="Talk to JoomDev">
+            <li><a href="mailto:info@joomdev.com"><span class="icon-tile"><LineIcon name="email" /></span><span><strong>Email</strong>info@joomdev.com</span></a></li>
+            <li><a href="tel:+18662761994"><span class="icon-tile"><LineIcon name="phone" /></span><span><strong>Phone</strong>+1 (866) 276-1994</span></a></li>
+          </ul>
+          <a href={sitePath('/contact/')}>More Contact Options</a>
+        </div>
+        <div class="wp-form"><ContactForm instanceId="wordpress" deferUntilVisible /></div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const timeline = document.querySelector<HTMLOListElement>('[data-wp-progress]');
+    if (timeline) {
+      gsap.to(timeline, {
+        '--timeline-progress': 1,
+        ease: 'none',
+        scrollTrigger: { trigger: timeline, start: 'top 65%', end: 'bottom 65%', scrub: true },
+      });
+    }
+
+    document.querySelectorAll('[data-wp-reveal]').forEach((group) => {
+      gsap.from(group.children, {
+        y: 10, duration: .4, stagger: .045, ease: 'power2.out',
+        clearProps: 'transform', immediateRender: false,
+        scrollTrigger: { trigger: group, start: 'top 90%', once: true },
+      });
+    });
+  });
+</script>

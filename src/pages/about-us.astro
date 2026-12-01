@@ -24,22 +24,22 @@ const team = [
         <p class="section-label type-label">About JoomDev</p>
         <h1 class="type-display" id="about-title">We build for the people <em>who do the work.</em></h1>
         <p class="type-lead">A first purchase, a mobile signup, a lead reaching the right person. We design and build websites, ecommerce stores, and apps around moments like these, then connect them to the CRM, automation, and AI tools your team uses to keep the work moving.</p>
-        <a class="button button-primary" href={sitePath('/services/')}>Explore our services <span aria-hidden="true">↗</span></a>
+        <a class="button button-primary" href={sitePath('/services/')}>Explore our services</a>
       </div>
       <div class="hero-photo"><Image src={collaboration} alt="" loading="eager" /></div>
     </div>
   </section>
 
-  <section class="vision" aria-labelledby="vision-title">
+  <section class="vision section-motif" aria-labelledby="vision-title">
     <div class="wrap split">
       <div>
         <p class="section-label type-label">Our vision</p>
-        <h2 id="vision-title">Make good software <em>easier to live with.</em></h2>
+        <h2 class="heading-accent" id="vision-title">Make good software <em>easier to live with.</em></h2>
       </div>
       <div class="vision-copy">
         <p class="type-lead">We want businesses to have software that customers can use with confidence, teams can run day to day, and the business can adapt as it grows.</p>
         <p>That takes care at both ends of a project. We pay attention to what a customer sees on a screen and what the team needs to happen after someone clicks, submits, or buys. That’s where a well-designed product can make the whole business easier to work with.</p>
-        <a href={sitePath('/#work-title')}>See the work in practice <span aria-hidden="true">↗</span></a>
+        <a href={sitePath('/#work-title')}>See the work in practice</a>
       </div>
     </div>
   </section>
@@ -83,7 +83,7 @@ const team = [
         <h2 id="journey-title">Be part of our journey.</h2>
         <p>Help us turn real problems into websites, apps, and tools people can use every day.</p>
       </div>
-      <a class="button button-primary" href="https://www.joomdev.com/career/">View open positions <span aria-hidden="true">↗</span></a>
+      <a class="button button-primary" href="https://www.joomdev.com/career/">View open positions</a>
     </div>
   </section>
 </BaseLayout>
@@ -104,12 +104,9 @@ const team = [
   .hero-photo::before { content: ''; position: absolute; z-index: -1; right: -6%; top: -12%; width: 58%; aspect-ratio: 1; border: 1px solid #6588dc; border-radius: 15%; transform: rotate(45deg); background: #203b77; }
   .hero-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); }
   .hero-copy .button { margin-top: 1.5rem; }
-  .vision { position: relative; isolation: isolate; overflow: hidden; background: var(--color-surface-tinted); }
-  .vision::before, .vision::after { content: ''; position: absolute; z-index: -1; left: max(-9rem, calc((100% - 78rem) / 2)); bottom: -55%; width: clamp(13rem, 32vw, 27rem); aspect-ratio: 1; border: 1px solid #c9daf6; border-radius: 18%; transform: rotate(45deg); }
-  .vision::after { translate: -2.25rem 1.65rem; background: #e3edff; z-index: -2; }
+  .vision { background: var(--color-surface-tinted); }
   .vision .split { align-items: start; }
   .vision h2, .founder h2 { max-width: 15ch; }
-  .vision h2 em { color: #244890; }
   .vision-copy { border-left: 2px solid #b5c9f2; padding-left: clamp(1.25rem, 3vw, 2.25rem); }
   .vision-copy p:first-child { font-weight: var(--weight-heading); }
   .vision-copy a { display: inline-block; margin-top: 1rem; font-weight: var(--weight-heading); }

@@ -2,16 +2,9 @@
 import { sitePath } from '../utils/site-path';
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ClientLogos from '../components/ClientLogos.astro';
 import HomeSections from '../components/HomeSections.astro';
 import artwork from '../assets/hero-art.png';
-const clients = [
-  { name: 'Orion High School', file: 'orion.png', width: 215, height: 50 },
-  { name: 'Build It Green', file: 'build-it-green.png', width: 153, height: 50 },
-  { name: 'Infinity Energy', file: 'newutility.png', width: 400, height: 130 },
-  { name: 'Surv', file: 'wesurv.svg', width: 126, height: 36 },
-  { name: 'FundKite', file: 'fundkite.svg', width: 301, height: 60 },
-  { name: 'Boston Vitality', file: 'boston.png', width: 1025, height: 86 },
-];
 ---
 <BaseLayout title="Web Design, App Development and Business Systems" description="JoomDev designs and develops websites, apps, and connected business systems." immersive>
   <section class="hero" aria-labelledby="hero-heading" data-hero>
@@ -19,7 +12,7 @@ const clients = [
       <h1 class="type-display" id="hero-heading">Websites and apps. <em>Built to work together.</em></h1>
       <p class="type-lead">Launch a new site or app, then connect it to your CRM, workflows, and AI tools.</p>
       <div class="actions">
-        <a class="button button-primary" href={sitePath('/contact/')}>Talk to our team <span aria-hidden="true">↗</span></a>
+        <a class="button button-primary" href={sitePath('/contact/')}>Talk to our team</a>
         <a class="button button-secondary" href={sitePath('/services/')}>Explore our services</a>
       </div>
       <nav class="service-links" aria-label="Explore by project type">
@@ -35,32 +28,14 @@ const clients = [
       <div class="light"></div>
     </div>
   </section>
-  <section class="client-proof" aria-labelledby="client-proof-heading">
-    <div class="proof-inner">
-      <div class="proof-heading">
-        <h2 class="type-card-title" id="client-proof-heading">Trusted by <em>120+ businesses</em> across industries &amp; platforms</h2>
-        <a href="https://www.joomdev.com/case-studies/">See our work <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="client-marquee" id="client-logos" tabindex="0" role="region" aria-label="Client logos">
-        <div class="client-track">
-          {[false, true].map((duplicate) => (
-            <ul class="client-list" aria-hidden={duplicate ? 'true' : undefined}>
-              {clients.map(({ name, file, width, height }) => (
-                <li><img src={sitePath(`/clients/${file}`)} alt={duplicate ? '' : name} width={width} height={height} loading="lazy" /></li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
+  <ClientLogos />
   <HomeSections />
 </BaseLayout>
 
 <style>
   .hero { --link-hover-color: var(--color-accent); position: relative; isolation: isolate; overflow: hidden; background: var(--color-hero); color: var(--color-text-inverse); }
   nav { justify-content: center; gap: clamp(.8rem, 3vw, 2rem); }
-  nav a { --link-color: currentColor; text-decoration: none; }
+  nav a { --link-color: currentColor; }
   a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
   .hero-copy { position: relative; z-index: 1; width: min(75rem, calc(100% - 2rem)); margin-inline: auto; padding-top: clamp(2.2rem, 4.5vh, 3.5rem); text-align: center; }
   h1 { max-width: none; margin: 0; }
@@ -68,37 +43,11 @@ const clients = [
   p { max-width: 50rem; margin: 1.1rem auto; color: #dce3f0; }
   .actions { display: flex; justify-content: center; gap: .75rem; flex-wrap: wrap; }
   .service-links { margin-top: 1rem; gap: .4rem .55rem; font-size: var(--size-caption); }
-  .service-links a { padding: .5rem .8rem; --link-color: #c7d9ef; border: 1px solid #a2c8f12e; border-radius: 2rem; background: #0a1425; text-decoration: none; }
-  .service-links a:hover { border-color: #7dace3; background: #122540; }
+  .service-links a { padding: .5rem .8rem; --link-color: #c7d9ef; border: 1px solid #a2c8f12e; border-radius: 2rem; background: #0a1425; }
   .art { position: relative; width: min(100%, 80rem); height: clamp(14rem, 29vw, 26rem); margin: -.45rem auto 0; pointer-events: none; overflow: hidden; }
   .art-image, .light { position: absolute; inset: 0; }
   .art img { width: 100%; height: 100%; object-fit: cover; object-position: center 85%; mask-image: radial-gradient(ellipse 53% 71% at 50% 53%, #000 46%, transparent 99%); display: block; }
   .light { inset: 16% -35% 0; opacity: 0; mix-blend-mode: screen; background: linear-gradient(112deg, transparent 43%, #81c5ff20 50%, transparent 56%); }
-  .client-proof { background: #f6f8fc; border-bottom: 1px solid #dce4f0; }
-  .proof-inner { width: min(70rem, calc(100% - 2rem)); margin-inline: auto; padding-block: clamp(1.8rem, 4vw, 3.3rem); }
-  .proof-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .6rem 1.25rem; margin-bottom: 1.5rem; }
-  .proof-heading h2 { margin: 0; color: #131e34; }
-  .proof-heading h2 em { color: #163da3; font: inherit; }
-  .proof-heading a { font-size: var(--size-small); font-weight: var(--weight-heading); }
-  .client-marquee { overflow-x: auto; }
-  .client-track { display: flex; width: max-content; }
-  .client-list { display: flex; align-items: center; list-style: none; margin: 0; padding: 0; }
-  .client-list[aria-hidden="true"] { display: none; }
-  .client-list li { display: grid; place-items: center; width: clamp(8.5rem, 15.5vw, 12rem); min-height: 4.2rem; padding-inline: .8rem; box-sizing: border-box; }
-  .client-list img { filter: grayscale(1); width: auto; height: auto; max-width: 100%; max-height: 2.15rem; display: block; }
-  .client-list img[src$="newutility.png"] { max-height: 2.75rem; }
-  .client-list img[src$="boston.png"] { width: 100%; }
-  .client-marquee:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
-  @media (hover: hover) {
-    .client-list img:hover { filter: grayscale(0); }
-  }
-  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-    .client-marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
-    .client-marquee .client-list[aria-hidden="true"] { display: flex; }
-    .client-marquee .client-track { animation: client-scroll 35s linear infinite; }
-    .client-marquee:hover .client-track, .client-marquee:focus-visible .client-track { animation-play-state: paused; }
-  }
-  @keyframes client-scroll { to { transform: translateX(-50%); } }
   @media (max-width: 720px) {
     .service-links { display: none; }
   }

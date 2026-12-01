@@ -22,6 +22,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title} | JoomDev</title>
     <meta name="description" content={description} />
     {indexable ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
+    <slot name="head" />
   </head>
   <body class:list={{ 'dark-intro': immersive }}>
     <a class="skip-link" href="#content">Skip to content</a>
