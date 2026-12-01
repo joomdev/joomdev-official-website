@@ -1,10 +1,12 @@
 ---
+import { externalLinkAttributes } from '../utils/external-link';
 interface Props {
   instanceId?: string;
+  externalLinksInNewTab?: boolean;
   deferUntilVisible?: boolean;
 }
 
-const { instanceId = 'contact', deferUntilVisible = false } = Astro.props;
+const { instanceId = 'contact', deferUntilVisible = false, externalLinksInNewTab = false } = Astro.props;
 const formId = 'VC28oR61U1aMdIc489LL';
 const iframeId = `inline-${formId}-${instanceId}`;
 const formUrl = `https://api.ghlhero.com/widget/form/${formId}`;
@@ -31,7 +33,7 @@ const embedUrl = 'https://api.ghlhero.com/js/form_embed.js';
     data-cookie-consent-provider="auto"
     height="1413"
   ></iframe>
-  {deferUntilVisible && <noscript><a href={formUrl}>Open the contact form</a></noscript>}
+  {deferUntilVisible && <noscript><a href={formUrl} {...externalLinkAttributes(formUrl, externalLinksInNewTab)}>Open the contact form</a></noscript>}
 </div>
 {!deferUntilVisible && <script is:inline src={embedUrl} defer></script>}
 

@@ -100,7 +100,7 @@ const cloudServices = [
             <p>{description}</p>
             <ul class="link-list">
               {links.map(([label, slug]) => (
-                <li><a href={slug === 'wordpress-development-services' ? sitePath(`/services/${slug}/`) : `${officialServices}/${slug}/`}>{label}</a></li>
+                <li><a href={['wordpress-development-services', 'joomla-development-services'].includes(slug) ? sitePath(`/services/${slug}/`) : `${officialServices}/${slug}/`}>{label}</a></li>
               ))}
             </ul>
           </div>

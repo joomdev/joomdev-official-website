@@ -1,5 +1,9 @@
 ---
+import { externalLinkAttributes } from '../utils/external-link';
 import { sitePath } from '../utils/site-path';
+interface Props { externalLinksInNewTab?: boolean; }
+const { externalLinksInNewTab = false } = Astro.props;
+const workUrl = 'https://www.joomdev.com/case-studies/';
 const clients = [
   { name: 'Orion High School', file: 'orion.png', width: 215, height: 50 },
   { name: 'Build It Green', file: 'build-it-green.png', width: 153, height: 50 },
@@ -13,7 +17,7 @@ const clients = [
     <div class="proof-inner">
       <div class="proof-heading">
         <h2 class="type-card-title" id="client-proof-heading">Trusted by <em>120+ businesses</em> across industries &amp; platforms</h2>
-        <a href="https://www.joomdev.com/case-studies/">See our work</a>
+        <a href={workUrl} {...externalLinkAttributes(workUrl, externalLinksInNewTab)}>See our work</a>
       </div>
       <div class="client-marquee" id="client-logos" tabindex="0" role="region" aria-label="Client logos">
         <div class="client-track">

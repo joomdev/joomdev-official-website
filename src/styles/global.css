@@ -234,3 +234,10 @@ main { padding-block: clamp(2rem, 7vw, 6rem); min-height: 55vh; }
   background: var(--motif-fill, #e3edff);
   z-index: -2;
 }
+
+.service-split { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(1.8rem, 6vw, 6rem); }
+.service-section { padding-block: clamp(3rem, 7vw, 6.5rem); background: var(--color-surface); }
+.service-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.65rem; }
+@media (max-width: 800px) {
+  .service-split { grid-template-columns: minmax(0, 1fr); }
+}

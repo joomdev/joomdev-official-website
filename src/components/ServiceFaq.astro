@@ -1,0 +1,12 @@
+---
+interface Props { items: readonly (readonly [string, string])[]; }
+const { items } = Astro.props;
+---
+<div class="disclosure-list">
+  {items.map(([question, answer]) => (
+    <details class="content-card">
+      <summary>{question}</summary>
+      <p>{answer}</p>
+    </details>
+  ))}
+</div>

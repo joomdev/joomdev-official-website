@@ -1,4 +1,5 @@
 ---
+import { externalLinkAttributes } from '../utils/external-link';
 import { sitePath } from '../utils/site-path';
 
 interface Quote {
@@ -15,6 +16,7 @@ interface Props {
   description?: string;
   quotes?: Quote[];
   showVideo?: boolean;
+  externalLinksInNewTab?: boolean;
 }
 const testimonials: Quote[] = [
   { before: 'We could not be more pleased with', highlight: 'the kind of services that JoomDev had provided us', after: '', name: 'Achilles Tzoulafis', attribution: 'Infinity Solar Systems', source: 'https://www.joomdev.com/' },
@@ -29,6 +31,7 @@ const {
   description = 'Trusted by 120+ businesses across industries and platforms. Here’s what a few of those teams say about working with JoomDev.',
   quotes = testimonials,
   showVideo = true,
+  externalLinksInNewTab = false,
 } = Astro.props;
 ---
 <section class="section testimonials" aria-labelledby="testimonials-title">
@@ -48,7 +51,7 @@ const {
       {quotes.map(({ before, highlight, after, name, attribution, source, photo }) => (
         <figure class="quote-tile">
           <blockquote cite={source}>“{before && before + ' '}<mark>{highlight}</mark>{after}”</blockquote>
-          <figcaption>{photo && <img src={sitePath(photo)} width="44" height="44" loading="lazy" alt="" />}<a href={source}>{name}</a><span>{attribution}</span></figcaption>
+          <figcaption>{photo && <img src={sitePath(photo)} width="44" height="44" loading="lazy" alt="" />}<a href={source} {...externalLinkAttributes(source, externalLinksInNewTab)}>{name}</a><span>{attribution}</span></figcaption>
         </figure>
       ))}
     </div>

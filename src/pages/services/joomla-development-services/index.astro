@@ -1,0 +1,286 @@
+---
+import { Image } from 'astro:assets';
+import ClientLogos from '../../../components/ClientLogos.astro';
+import ContactForm from '../../../components/ContactForm.astro';
+import Industries from '../../../components/Industries.astro';
+import LineIcon from '../../../components/LineIcon.astro';
+import ServiceBreadcrumbs from '../../../components/ServiceBreadcrumbs.astro';
+import ServiceFaq from '../../../components/ServiceFaq.astro';
+import ServiceTimeline from '../../../components/ServiceTimeline.astro';
+import Testimonials from '../../../components/Testimonials.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { faq, industries, integrations, joomlaUrl, migrationUrl, process, productHistory, resources, services, useCases } from '../../../data/joomla';
+import saasTemplate from '../../../assets/joomla/saas-template.png';
+import jdBuilder from '../../../assets/joomla/jd-builder.jpg';
+import { externalLinkAttributes } from '../../../utils/external-link';
+import { sitePath } from '../../../utils/site-path';
+import '../../../styles/joomla-service.css';
+
+const title = 'Joomla Development Services & Website Design';
+const description = 'Get help building, upgrading, or maintaining your Joomla website. JoomDev designs Joomla sites and builds custom features your team can use and manage.';
+const origin = new URL('/', joomlaUrl).href;
+const organization = { '@id': origin + '#organization', '@type': 'Organization', name: 'JoomDev', url: origin };
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    organization,
+    {
+      '@type': 'Service', '@id': joomlaUrl + '#service', name: 'Joomla Development Services',
+      serviceType: 'Joomla Website Development', url: joomlaUrl, description, provider: { '@id': organization['@id'] },
+    },
+    {
+      '@type': 'FAQPage', '@id': joomlaUrl + '#webpage', url: joomlaUrl, name: title, description,
+      about: { '@id': joomlaUrl + '#service' }, breadcrumb: { '@id': joomlaUrl + '#breadcrumbs' },
+      mainEntity: faq.map(([question, answer]) => ({
+        '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList', '@id': joomlaUrl + '#breadcrumbs',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: origin },
+        { '@type': 'ListItem', position: 2, name: 'Services', item: new URL('/services/', origin).href },
+        { '@type': 'ListItem', position: 3, name: 'Joomla Development Services', item: joomlaUrl },
+      ],
+    },
+  ],
+};
+const quotes = [
+  { before: '', highlight: 'got to work right away and solved the issue', after: '', name: 'Rob Adams', attribution: 'Fueling My Dreams', source: joomlaUrl },
+  { before: '', highlight: 'upgraded our eCommerce site, LMS, and business website to the latest Joomla version', after: '', name: 'Jordan Baron', attribution: 'Upwork review', source: migrationUrl },
+  { before: '', highlight: 'I have hired JoomDev for few of my Joomla Migration projects.', after: '', name: 'Daniel', attribution: 'Trustpilot review', source: migrationUrl },
+];
+const milestones = [
+  ['Review the Current Site', 'List the pages, accounts, and features you need to keep.'],
+  ['Check What Can Move', 'Confirm what will still work after the upgrade and what needs replacing.'],
+  ['Test a Private Copy', 'Try the upgrade and check that pages, logins, and forms work as expected.'],
+  ['Plan the Move', 'Agree on when to go live, what to check, and when to restore the previous version.'],
+];
+const standards = [
+  ['Supported Software', 'Confirm that the Joomla version, hosting, and add-ons still receive updates and work together.'],
+  ['Security and Recovery', 'Check who can access the site, test a backup restore, and agree on who will handle updates or a problem after launch.'],
+  ['Accessible, Findable Content', 'Check that visitors can use menus and forms with a keyboard and that search engines can still find important pages, including translated ones.'],
+  ['Easier Future Updates', 'Document where custom features live and how to test them so future updates are easier to plan.'],
+];
+---
+
+<BaseLayout title={title} description={description} immersive externalLinksInNewTab>
+  <Fragment slot="head">
+    <link rel="icon" type="image/svg+xml" href={sitePath('/joomdev-logo.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title + ' | JoomDev'} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={joomlaUrl} />
+    <meta property="og:image" content="https://www.joomdev.com/wp-content/uploads/2021/11/b2ap3_large_saas-1024x538.png" />
+    <meta property="og:image:alt" content="JoomDev’s SaaS template kit for Joomla" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </Fragment>
+  <div class="joomla-service">
+    <header class="jl-hero">
+      <div class="wrap-wide">
+        <ServiceBreadcrumbs current="Joomla Development" />
+        <div class="service-split jl-hero-layout">
+          <div>
+            <p class="type-label jl-kicker">Joomla Development Company</p>
+            <h1 class="heading-accent">Joomla Development Services <em>for New and Existing Sites</em></h1>
+            <p class="type-lead">Need a new Joomla website or help with the one you already have? We design and build Joomla sites, upgrade older versions, and add features that make everyday work easier for your team.</p>
+            <div class="service-actions">
+              <a class="button button-primary" href="#joomla-project">Discuss Your Joomla Project</a>
+              <a class="button button-secondary" href="#joomla-services">Explore Joomla Services</a>
+            </div>
+          </div>
+          <div class="jl-studio" role="img" aria-label="Illustration of a Joomla publishing workspace. Articles, menus, and access settings feed a responsive public website.">
+            <div class="jl-console" aria-hidden="true">
+              <div class="jl-console-bar"><span></span><span></span><span></span><b>Joomla Workspace</b></div>
+              <div class="jl-console-body">
+                <div class="jl-console-menu"><span><LineIcon name="book" /> Articles</span><span><LineIcon name="layout" /> Menus</span><span><LineIcon name="plug" /> Extensions</span><span><LineIcon name="people" /> Access</span></div>
+                <div class="jl-browser"><div class="jl-browser-top"><i></i><i></i><i></i></div><div class="jl-browser-art"><span>Website Preview</span><i></i><i></i></div><div class="jl-browser-widgets"><i></i><i></i><i></i></div></div>
+              </div>
+            </div>
+            <div class="jl-languages" aria-hidden="true"><LineIcon name="layers" /> Language Associations</div>
+            <div class="jl-roles" aria-hidden="true"><LineIcon name="shield" /> Editorial Access</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <ClientLogos externalLinksInNewTab />
+
+    <nav class="wrap-wide jl-jump" aria-label="Explore this page">
+      <a href="#joomla-services">Services</a><a href="#joomla-migration">Migration</a><a href="#joomla-work">Work</a><a href="#joomla-process">Process</a><a href="#joomla-faq">FAQs</a><a href="#joomla-project">Contact</a>
+    </nav>
+
+    <section class="service-section section-motif jl-intro" aria-labelledby="joomla-expertise">
+      <div class="wrap-wide service-split">
+        <header class="section-heading"><span class="icon-tile"><LineIcon name="layers" /></span><h2 class="heading-accent" id="joomla-expertise">Make Your Joomla Site <em>Easier to Run</em></h2></header>
+        <div class="jl-editorial">
+          <p class="type-lead">Your team should be able to update a page without calling a developer. And when Joomla needs an update, you should know whether the features your customers rely on will keep working.</p>
+          <p>We ask your staff to show us where they get stuck. That might mean a branch manager can’t update opening hours, or the calendar has to be replaced before the site can be upgraded. We work out what Joomla already handles and where a custom feature would make a real difference.</p>
+          <p>JoomDev developed the original Astroid framework and JD Builder. Our founder spoke with Joomla Community Magazine about what it took to keep those tools working through major Joomla updates. That experience helps us spot what an upgrade could break before we touch your live site.</p>
+          <a href={productHistory} {...externalLinkAttributes(productHistory)}>Read the Joomla Community Magazine Interview</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="service-section jl-tinted" id="joomla-services" aria-labelledby="joomla-services-title">
+      <div class="wrap-wide">
+        <header class="section-heading"><h2 class="heading-accent" id="joomla-services-title">Joomla Development Services <em>for Every Stage</em></h2><p>Start with what you need today. We can build a site from scratch, fix a problem on an existing one, or take care of updates over time.</p></header>
+        <div class="jl-service-grid">
+          {services.map(([icon, name, copy, href, label], index) => (
+            <article class:list={['content-card', index < 2 && 'jl-feature']}>
+              <span class="icon-tile"><LineIcon name={icon} /></span>
+              <h3>{name}</h3><p>{copy}</p>
+              {href && <a href={href} {...externalLinkAttributes(href)}>{label}</a>}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="service-section jl-dark" id="joomla-migration" aria-labelledby="joomla-migration-title">
+      <div class="wrap-wide service-split jl-migration">
+        <div>
+          <p class="type-label jl-kicker">Joomla Migration and Modernization</p>
+          <h2 class="heading-accent" id="joomla-migration-title">Upgrade Your Joomla Site <em>With a Clear Plan</em></h2>
+          <p>An old design, an add-on with no updates, or a hosting change can make a Joomla upgrade more involved than it looks. We check what your site depends on, explain what can be kept, and test the upgrade on a private copy.</p>
+          <p>Joomla 5.4 has a documented path to Joomla 6. Older sites may need several steps or a rebuild. Before scheduling the move, we check that customers can still find familiar pages, sign in, and use the features they depend on.</p>
+          <a class="button button-soft" href={migrationUrl} {...externalLinkAttributes(migrationUrl)}>Explore Joomla Migration Services</a>
+        </div>
+        <ol class="jl-migration-board" data-joomla-migration>
+          {milestones.map(([name, copy]) => <li><strong>{name}</strong><span>{copy}</span></li>)}
+        </ol>
+      </div>
+    </section>
+
+    <section class="service-section" id="joomla-work" aria-labelledby="joomla-work-title">
+      <div class="wrap-wide">
+        <header class="section-heading"><h2 class="heading-accent" id="joomla-work-title">Past Joomla <em>Product Work</em></h2><p>These two past projects show how we made Joomla sites easier to design and update.</p></header>
+        <div class="jl-showcase">
+          <article class="content-card">
+            <Image src={saasTemplate} alt="JoomDev’s archived SaaS Joomla template kit with desktop page previews" widths={[480, 760, 1024]} sizes="(max-width: 800px) 92vw, 44vw" format="webp" loading="lazy" />
+            <div><h3>SaaS Template Kit</h3><p>We designed a set of pages that helped software companies explain what their product did and show pricing in a format the team could update.</p></div>
+          </article>
+          <article class="content-card">
+            <Image src={jdBuilder} alt="JD Builder Pro editing controls and a sample website layout" widths={[480, 768]} sizes="(max-width: 800px) 92vw, 44vw" format="webp" loading="lazy" />
+            <div><h3>JD Builder</h3><p>We built JD Builder so editors could arrange page sections and preview their work without editing template files.</p><a href={productHistory} {...externalLinkAttributes(productHistory)}>Read the JD Builder Development Story</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="service-section jl-tinted" aria-labelledby="joomla-use-cases">
+      <div class="wrap-wide service-split">
+        <header class="section-heading"><h2 class="heading-accent" id="joomla-use-cases">What You Can Build <em>With Joomla</em></h2><p>Joomla can be a good fit when you have hundreds of listings, several teams publishing content, or customers who need to browse in different languages.</p></header>
+        <div class="disclosure-list">
+          {useCases.map(([name, copy, features], index) => (
+            <details class="content-card" name="joomla-use-case" open={index === 0}>
+              <summary>{name}</summary><p>{copy}</p>
+              <ul class="jl-feature-list" aria-label="Example features">{features.map((feature) => <li>{feature}</li>)}</ul>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="service-section" aria-labelledby="joomla-integrations-title">
+      <div class="wrap-wide">
+        <header class="section-heading"><h2 class="heading-accent" id="joomla-integrations-title">Connect Joomla With <em>Your Business Tools</em></h2><p>When someone sends an inquiry or places an order, your team should see the information in the tools they already use. We connect Joomla to those tools and test what happens when something goes wrong.</p></header>
+        <div class="card-grid jl-integrations">
+          {integrations.map(([icon, name, source, destination, copy]) => (
+            <article class="content-card">
+              <span class="icon-tile"><LineIcon name={icon} /></span><h3>{name}</h3>
+              <p class="jl-flow">{source} <span aria-label="to" role="img">→</span> {destination}</p><p>{copy}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="service-section jl-tinted" aria-labelledby="joomla-standards">
+      <div class="wrap-wide service-split">
+        <header class="sticky-heading"><h2 class="heading-accent" id="joomla-standards">What We Check <em>Before Launch</em></h2><p>We check that visitors can use the site, your team can update it, and you have a plan for keeping it running after launch.</p></header>
+        <div class="jl-checks">{standards.map(([name, copy]) => <article class="content-card brand-corner"><h3>{name}</h3><p>{copy}</p></article>)}</div>
+      </div>
+    </section>
+
+    <section class="service-section" aria-labelledby="joomla-process">
+      <div class="wrap-wide service-split">
+        <header class="sticky-heading"><h2 class="heading-accent" id="joomla-process">What to Expect <em>From Start to Launch</em></h2><p>You’ll know what we need from you, what you can review at each stage, and who will look after the site once it’s live.</p></header>
+        <ServiceTimeline steps={process} />
+      </div>
+    </section>
+
+    <Industries title="Joomla Solutions by Industry" description="See how Joomla can support the tasks your customers and staff handle every day." useCases={industries} contactHref="#joomla-project" />
+
+    <section class="service-section" aria-labelledby="joomla-team">
+      <div class="wrap-wide service-split jl-team">
+        <header class="section-heading"><h2 class="heading-accent" id="joomla-team">Why Hire JoomDev <em>for Joomla Development?</em></h2></header>
+        <div class="jl-editorial">
+          <p>An older Joomla site often holds years of content and features your team still relies on. We find out what matters before proposing changes, whether it’s a directory staff update every week or a form that brings in most of your inquiries.</p>
+          <p>You’ll hear early if part of the site needs replacing or if an upgrade takes more than one step. We explain your options in plain language, then show your team how to handle everyday changes once the work is done.</p>
+          <a href={sitePath('/about-us/')}>Meet the JoomDev Team</a>
+        </div>
+      </div>
+    </section>
+
+    <Testimonials description="Clients sharing their experiences with JoomDev’s Joomla support and migration work." quotes={quotes} showVideo={false} externalLinksInNewTab />
+
+    <section class="service-section" aria-labelledby="joomla-engagement-title">
+      <div class="wrap-wide">
+        <header class="section-heading"><h2 class="heading-accent" id="joomla-engagement-title">Ways to Work With <em>Our Joomla Developers</em></h2></header>
+        <div class="jl-engagements">
+          <article class="content-card section-motif jl-dark"><h3>Plan a Build or Redesign</h3><p>Tell us what you want the site to do and what your team needs to manage. We’ll help you plan the design, build, and handover.</p><a class="button button-primary" href="#joomla-project">Talk to a Joomla Developer</a></article>
+          <div class="jl-checks">
+            <article class="content-card"><h3>Hire a Dedicated Joomla Developer</h3><p>Need extra help on a Joomla project? Share the work you need done and how you’d like to review it. We’ll discuss who’s available and what they can take on.</p></article>
+            <article class="content-card"><h3>Get Help With an Existing Site</h3><p>Get help with an overdue upgrade, a site that’s stopped working properly, or the updates your team hasn’t had time to handle.</p><a href="#joomla-project">Discuss Joomla Support</a></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="service-section jl-tinted" aria-labelledby="joomla-faq">
+      <div class="wrap-wide service-split">
+        <header class="sticky-heading"><h2 class="heading-accent" id="joomla-faq">Joomla Project <em>FAQs</em></h2><p>Find out what affects cost and timing, what an upgrade involves, and what your team can manage after launch.</p></header>
+        <ServiceFaq items={faq} />
+      </div>
+    </section>
+
+    <section class="service-section" aria-labelledby="joomla-resources">
+      <div class="wrap-wide">
+        <header class="section-heading"><h2 class="heading-accent" id="joomla-resources">Joomla <em>Guides and Resources</em></h2></header>
+        <div class="card-grid">{resources.map(([name, copy, href]) => <article class="content-card"><span class="icon-tile"><LineIcon name="book" /></span><h3><a href={href} {...externalLinkAttributes(href)}>{name}</a></h3><p>{copy}</p></article>)}</div>
+      </div>
+    </section>
+
+    <section class="service-section jl-dark jl-intake" id="joomla-project" aria-labelledby="joomla-contact" tabindex="-1">
+      <div class="wrap-wide service-split">
+        <div><h2 class="heading-accent" id="joomla-contact">Tell Us About <em>Your Joomla Project</em></h2>
+          <p class="type-lead">Tell us what you’d like to launch, fix, or improve. If you have a site, send us the link and describe what isn’t working. A deadline or the Joomla version can help. We’ll use that information to talk through your options.</p>
+          <ul class="jl-contact">
+            <li><a href="mailto:info@joomdev.com"><LineIcon name="email" /> info@joomdev.com</a></li>
+            <li><a href="tel:+18662761994"><LineIcon name="phone" /> +1 (866) 276-1994</a></li>
+          </ul>
+        </div>
+        <div class="jl-form"><ContactForm instanceId="joomla" deferUntilVisible externalLinksInNewTab /></div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const board = document.querySelector('[data-joomla-migration]');
+    if (board) {
+      gsap.from(board.children, {
+        y: 10, duration: .38, stagger: .08, ease: 'power2.out',
+        immediateRender: false, clearProps: 'transform',
+        scrollTrigger: { trigger: board, start: 'top 88%', once: true },
+      });
+    }
+  });
+</script>
