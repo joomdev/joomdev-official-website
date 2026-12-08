@@ -1,21 +1,17 @@
 ---
-import { externalLinkAttributes } from '../utils/external-link';
 interface Props {
   instanceId?: string;
-  externalLinksInNewTab?: boolean;
-  deferUntilVisible?: boolean;
 }
 
-const { instanceId = 'contact', deferUntilVisible = false, externalLinksInNewTab = false } = Astro.props;
+const { instanceId = 'contact' } = Astro.props;
 const formId = 'VC28oR61U1aMdIc489LL';
 const iframeId = `inline-${formId}-${instanceId}`;
 const formUrl = `https://api.ghlhero.com/widget/form/${formId}`;
 const embedUrl = 'https://api.ghlhero.com/js/form_embed.js';
 ---
-<div data-deferred-form={deferUntilVisible ? embedUrl : undefined}>
+<div>
   <iframe
-    src={deferUntilVisible ? undefined : formUrl}
-    data-src={deferUntilVisible ? formUrl : undefined}
+    src={formUrl}
     id={iframeId}
     title="Contact Form"
     data-layout='{"id":"INLINE"}'
@@ -33,31 +29,9 @@ const embedUrl = 'https://api.ghlhero.com/js/form_embed.js';
     data-cookie-consent-provider="auto"
     height="1413"
   ></iframe>
-  {deferUntilVisible && <noscript><a href={formUrl} {...externalLinkAttributes(formUrl, externalLinksInNewTab)}>Open the contact form</a></noscript>}
 </div>
-{!deferUntilVisible && <script is:inline src={embedUrl} defer></script>}
-
-<script>
-  document.querySelectorAll<HTMLElement>('[data-deferred-form]').forEach((container) => {
-    const frame = container.querySelector<HTMLIFrameElement>('iframe[data-src]');
-    const formUrl = frame?.dataset.src;
-    const embedUrl = container.dataset.deferredForm;
-    if (!frame || !formUrl || !embedUrl) return;
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      frame.src = formUrl;
-      const script = document.createElement('script');
-      script.src = embedUrl;
-      container.after(script);
-    }, { rootMargin: '400px' });
-
-    observer.observe(container);
-  });
-</script>
+<script is:inline src={embedUrl} defer></script>
 
 <style>
   iframe { display: block; width: 100%; border: 0; border-radius: 30px; }
-  iframe:not([src]) { display: none; }
 </style>

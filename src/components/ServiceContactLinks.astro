@@ -1,0 +1,13 @@
+---
+import LineIcon from './LineIcon.astro';
+---
+<ul class="service-contact-links" aria-label="Talk to JoomDev">
+  <li><a href="mailto:info@joomdev.com"><span class="icon-tile"><LineIcon name="email" /></span><span><strong>Email</strong>info@joomdev.com</span></a></li>
+  <li><a href="tel:+18662761994"><span class="icon-tile"><LineIcon name="phone" /></span><span><strong>Phone</strong>+1 (866) 276-1994</span></a></li>
+</ul>
+<style>
+  .service-contact-links { display: grid; gap: .8rem; margin-block: 1.5rem; padding: 0; list-style: none; }
+  a { display: inline-flex; align-items: center; gap: .75rem; }
+  strong { display: block; font-size: var(--size-small); color: var(--color-text-inverse); }
+  .icon-tile { --icon-background: #233e66; --icon-border: #52729d; --icon-color: var(--color-accent); flex: none; }
+</style>

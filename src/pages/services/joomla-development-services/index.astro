@@ -4,6 +4,7 @@ import ClientLogos from '../../../components/ClientLogos.astro';
 import ContactForm from '../../../components/ContactForm.astro';
 import Industries from '../../../components/Industries.astro';
 import LineIcon from '../../../components/LineIcon.astro';
+import ServiceContactLinks from '../../../components/ServiceContactLinks.astro';
 import ServiceBreadcrumbs from '../../../components/ServiceBreadcrumbs.astro';
 import ServiceFaq from '../../../components/ServiceFaq.astro';
 import ServiceTimeline from '../../../components/ServiceTimeline.astro';
@@ -257,12 +258,9 @@ const standards = [
       <div class="wrap-wide service-split">
         <div><h2 class="heading-accent" id="joomla-contact">Tell Us About <em>Your Joomla Project</em></h2>
           <p class="type-lead">Tell us what you’d like to launch, fix, or improve. If you have a site, send us the link and describe what isn’t working. A deadline or the Joomla version can help. We’ll use that information to talk through your options.</p>
-          <ul class="jl-contact">
-            <li><a href="mailto:info@joomdev.com"><LineIcon name="email" /> info@joomdev.com</a></li>
-            <li><a href="tel:+18662761994"><LineIcon name="phone" /> +1 (866) 276-1994</a></li>
-          </ul>
+          <ServiceContactLinks />
         </div>
-        <div class="jl-form"><ContactForm instanceId="joomla" deferUntilVisible externalLinksInNewTab /></div>
+        <div class="jl-form"><ContactForm instanceId="joomla" /></div>
       </div>
     </section>
   </div>

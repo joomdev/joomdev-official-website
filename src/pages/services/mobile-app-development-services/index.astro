@@ -1,0 +1,320 @@
+---
+import { Image } from 'astro:assets';
+import ClientLogos from '../../../components/ClientLogos.astro';
+import ContactForm from '../../../components/ContactForm.astro';
+import Industries from '../../../components/Industries.astro';
+import LineIcon from '../../../components/LineIcon.astro';
+import ServiceContactLinks from '../../../components/ServiceContactLinks.astro';
+import ServiceBreadcrumbs from '../../../components/ServiceBreadcrumbs.astro';
+import ServiceFaq from '../../../components/ServiceFaq.astro';
+import ServiceIcon from '../../../components/ServiceIcon.astro';
+import ServiceTimeline from '../../../components/ServiceTimeline.astro';
+import Testimonials from '../../../components/Testimonials.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { capabilities, faq, industries, integrations, juiceCase, mobileUrl, platforms, process, resources, technology } from '../../../data/mobile-app';
+import infinityApp from '../../../assets/mobile-app/infinity.webp';
+import juiceApp from '../../../assets/mobile-app/juice.png';
+import momentumApp from '../../../assets/mobile-app/momentum.webp';
+import { externalLinkAttributes } from '../../../utils/external-link';
+import { sitePath } from '../../../utils/site-path';
+import '../../../styles/mobile-app-service.css';
+
+const title = 'Mobile App Development Services | iOS & Android';
+const description = 'JoomDev designs and builds custom iOS, Android, cross-platform, and web apps, from the first prototype through integrations, launch, and ongoing support.';
+const home = new URL('/', mobileUrl).href;
+const organizationId = home + '#organization';
+const shareImage = home + 'wp-content/uploads/2023/05/juice-landing-img-2.png';
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': organizationId, name: 'JoomDev', url: home },
+    {
+      '@type': 'Service', '@id': mobileUrl + '#service', name: 'Mobile App Development Services',
+      serviceType: 'Custom Mobile App Development', url: mobileUrl, description, provider: { '@id': organizationId },
+    },
+    {
+      '@type': 'FAQPage', '@id': mobileUrl + '#webpage', url: mobileUrl, name: title, description,
+      about: { '@id': mobileUrl + '#service' }, breadcrumb: { '@id': mobileUrl + '#breadcrumbs' },
+      mainEntity: faq.map(([question, answer]) => ({
+        '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList', '@id': mobileUrl + '#breadcrumbs',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: home },
+        { '@type': 'ListItem', position: 2, name: 'Services', item: new URL('/services/', home).href },
+        { '@type': 'ListItem', position: 3, name: 'Mobile App Development Services', item: mobileUrl },
+      ],
+    },
+  ],
+};
+const projects = [
+  { name: 'Juice Financial', sector: 'Fintech', heading: 'Card Management From a Phone', image: juiceApp, alt: 'Juice Financial mobile app screen from the published case study', copy: 'Cardholders needed a simpler way to see transactions and manage their accounts. JoomDev designed and developed the mobile experience and connected it to the systems that supply account data.', href: juiceCase },
+  { name: 'Infinity Energy', sector: 'Solar Sales', heading: 'Customer Information for Field Reps', image: infinityApp, alt: 'Infinity Energy mobile app visual published by JoomDev', copy: 'The sales team needed access to up-to-date customer information on site. The mobile app connected field reps with the records they needed during solar sales conversations.' },
+  { name: 'Momentum Solar', sector: 'Solar Operations', heading: 'Track What Happens After a Sale', image: momentumApp, alt: 'Momentum Solar installation management app visual published by JoomDev', copy: 'Coordinators needed visibility into what stood between a sale and installation. The app brought permit and approval tracking, scheduling, and customer updates into one workflow.' },
+] as const;
+const quotes = [
+  { before: '', highlight: 'connect field reps with real-time data', after: '', name: 'Achilles', attribution: 'Infinity Energy', source: mobileUrl },
+  { before: '', highlight: 'Post-launch, their support has been outstanding', after: '', name: 'Moshe', attribution: 'JuiceFin', source: mobileUrl },
+  { before: '', highlight: 'From tracking approvals and permits to scheduling and customer updates', after: '', name: 'Jaime', attribution: 'Momentum Solar', source: mobileUrl },
+];
+const standards = [
+  ['speed', 'Performance on Real Devices', 'Measure startup and important screens. Test slower connections and decide what users should still be able to do when the app can’t reach the server.'],
+  ['shield', 'Access and Data Protection', 'Decide what information each role can see or change. Test sign-in, account recovery, and permission limits before release.'],
+  ['people', 'Accessible Everyday Tasks', 'Check key screens for readable text, clear focus, usable touch targets, and support for assistive technology.'],
+  ['maintenance', 'Room for Updates', 'Plan monitoring, error reporting, and releases so the team can diagnose issues and update the app as usage grows.'],
+] as const;
+---
+
+<BaseLayout title={title} description={description} immersive externalLinksInNewTab>
+  <Fragment slot="head">
+    <link rel="icon" type="image/svg+xml" href={sitePath('/joomdev-logo.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title + ' | JoomDev'} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={mobileUrl} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:alt" content="Juice Financial mobile application" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </Fragment>
+  <div class="mobile-service">
+    <header class="ma-hero">
+      <div class="wrap-wide">
+        <ServiceBreadcrumbs current="Mobile App Development" />
+        <div class="service-split ma-hero-grid">
+          <div>
+            <p class="type-label ma-kicker">Mobile App Development Company</p>
+            <h1 class="heading-accent">Custom Mobile App <em>Development Services</em></h1>
+            <p class="type-lead">Our mobile app development services cover iOS, Android, cross-platform, and web apps. Whether customers need an easier way to book or your field team needs job details on a phone, we can design, build, and support the app.</p>
+            <div class="service-actions">
+              <a class="button button-primary" href="#app-project">Discuss Your App Project</a>
+              <a class="button button-secondary" href="#app-work">Explore Our App Portfolio</a>
+            </div>
+          </div>
+          <figure class="ma-hero-project content-card">
+            <Image src={juiceApp} alt="Juice Financial mobile app screen" format="webp" loading="eager" fetchpriority="high" />
+            <figcaption>
+              <p class="type-label ma-kicker">Client Project</p>
+              <h2>Juice Financial</h2>
+              <p>JoomDev designed and built a mobile app that lets cardholders view transactions and manage their accounts from their phones.</p>
+              <a href={juiceCase} {...externalLinkAttributes(juiceCase)}>Read the Juice Financial Case Study</a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </header>
+
+    <ClientLogos externalLinksInNewTab />
+
+    <nav class="wrap-wide ma-jump" aria-label="Explore this page">
+      <a href="#app-work">App Portfolio</a><a href="#app-services">Platforms</a><a href="#app-ai">AI Integration</a><a href="#app-process">Process</a><a href="#app-cost">Cost</a><a href="#app-faq">FAQs</a><a href="#app-project">Contact</a>
+    </nav>
+
+    <section class="service-section ma-dark" id="app-work" aria-labelledby="app-work-title">
+      <div class="wrap-wide">
+        <header class="section-heading"><h2 class="heading-accent" id="app-work-title">Mobile Applications <em>We’ve Built</em></h2><p>See what the apps do for cardholders, sales reps, and installation teams.</p></header>
+        <div class="ma-work-controls" data-app-work-controls hidden>
+          <button class="button button-secondary" type="button" data-work-previous aria-controls="app-portfolio-track">Previous Project</button>
+          <button class="button button-secondary" type="button" data-work-next aria-controls="app-portfolio-track">Next Project</button>
+          <p class="type-label" data-work-status aria-live="polite"></p>
+        </div>
+        <div class="ma-work-grid" id="app-portfolio-track" data-app-work role="region" aria-label="App projects" tabindex="0">
+          {projects.map((project) => (
+            <article class="content-card ma-work-card" data-project={project.name}>
+              <div class="ma-work-image"><Image src={project.image} alt={project.alt} width={project.image.width} format="webp" loading="lazy" /></div>
+              <div class="ma-work-copy"><p class="type-label ma-kicker">{project.sector} · {project.name}</p><h3>{project.heading}</h3><p>{project.copy}</p>
+                {'href' in project && <a href={project.href} {...externalLinkAttributes(project.href)}>Read the Juice Financial Case Study</a>}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="service-section" id="app-services" aria-labelledby="app-services-title">
+      <div class="wrap-wide">
+        <header class="section-heading"><h2 class="heading-accent" id="app-services-title">App Development Services <em>for iOS, Android, and Web</em></h2><p>Start with the devices your users have and the tasks they need to complete. We’ll help you decide which platform makes sense for the first release.</p></header>
+        <div class="ma-platform-grid">
+          {platforms.map((platform) => (
+            <article class="content-card ma-platform">
+              <ServiceIcon kind={platform.icon} />
+              <div><h3>{platform.name}</h3><p>{platform.copy}</p>
+                {'href' in platform
+                  ? <a href={platform.href} {...externalLinkAttributes(platform.href)}>Explore {platform.name === 'Hybrid and Cross-Platform App Development' ? 'Hybrid App Development' : platform.name} Services</a>
+                  : <a href="#app-project">Discuss Web App Development</a>}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="service-section" aria-labelledby="app-capabilities">
+      <div class="wrap-wide">
+        <header class="section-heading"><h2 class="heading-accent" id="app-capabilities">Mobile App Design and Development <em>From Prototype to Launch</em></h2><p>Bring us an idea, a prototype, or an app that needs work. We can help with the whole project or the part your team needs to get moving.</p></header>
+        <div class="ma-capabilities">
+          {capabilities.map(([icon, name, copy], index) => <article class:list={['content-card', { 'ma-capability-feature': index < 3 }]}><span class="icon-tile"><LineIcon name={icon} /></span><div><h3>{name}</h3><p>{copy}</p></div></article>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="service-section" id="app-cost" aria-labelledby="app-cost-title">
+      <div class="wrap-wide service-split">
+        <header class="section-heading"><h2 class="heading-accent" id="app-cost-title">What Does It Cost <em>to Build an App?</em></h2><p>Custom mobile app development costs depend on the platforms you need and what users will do. A prototype for one workflow is a different scope from an iOS and Android app that takes payments, works offline, and connects to your existing systems.</p><a class="button button-primary" href="#app-project">Get an App Development Estimate</a></header>
+        <div class="ma-cost">
+          <article class="content-card"><h3>Start With an MVP</h3><p>Release one core workflow to a defined user group. Use their feedback to decide where to spend next.</p></article>
+          <article class="content-card"><h3>Build or Modernize a Product</h3><p>Plan the screens, backend, and integrations together. For an existing app, review the parts you can retain and how you’ll update active users.</p></article>
+          <article class="content-card"><h3>Add Developers or Ongoing Support</h3><p>Share your existing codebase, backlog, and how your team reviews work. We’ll discuss availability and agree who handles development, testing, and releases.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="service-section ma-dark ma-ai section-motif" aria-labelledby="app-ai">
+      <div class="wrap-wide">
+        <div class="service-split ma-ai-top">
+          <header class="section-heading">
+            <p class="type-label ma-kicker">AI Integration for Mobile Apps</p>
+            <h2 class="heading-accent" id="app-ai">Put AI to Work <em>Inside Your App</em></h2>
+            <p>Give customers a way to find an answer in the app or help staff turn notes into a completed task. We can build AI into a new app or add it to one people already use.</p>
+            <div class="service-actions"><a class="button button-primary" href="#app-project">Discuss AI Features for Your App</a></div>
+          </header>
+          <figure class="ma-ai-example">
+            <figcaption class="type-label">Example · Field Service</figcaption>
+            <ol>
+              <li><span class="icon-tile"><LineIcon name="phone" /></span><div><strong>Record a Site Note</strong><p>Replaced the filter. Follow-up visit needed next week.</p></div></li>
+              <li><span class="icon-tile"><LineIcon name="automation" /></span><div><strong>Draft a Job Update</strong><p>Work completed: filter replacement. Follow-up: schedule a visit next week.</p></div></li>
+              <li><span class="icon-tile"><LineIcon name="shield" /></span><div><strong>Review and Save</strong><p>The technician checks the draft before it’s added to the job record.</p></div></li>
+            </ol>
+          </figure>
+        </div>
+        <div class="card-grid ma-ai-uses">
+          <article class="content-card"><span class="icon-tile"><LineIcon name="search" /></span><h3>Find Answers in the App</h3><p>Search approved help content, show users where an answer came from, and give them a way to reach support when the answer is uncertain.</p></article>
+          <article class="content-card"><span class="icon-tile"><LineIcon name="layout" /></span><h3>Turn Photos and Documents Into Drafts</h3><p>Pull useful details from an uploaded document or photo into a form staff can check and correct.</p></article>
+          <article class="content-card"><span class="icon-tile"><LineIcon name="automation" /></span><h3>Reduce Manual Follow-Up</h3><p>Draft a reply or suggest the next step using the customer’s request and the information your app is allowed to access.</p></article>
+        </div>
+        <p class="ma-ai-safeguards">Before release, we agree on what data the feature can use, who reviews its output, how to test its accuracy, and what it will cost to run.</p>
+      </div>
+    </section>
+
+    <section class="service-section" aria-labelledby="app-connected">
+      <div class="wrap-wide">
+        <header class="section-heading"><h2 class="heading-accent" id="app-connected">Connect Your App <em>to the Tools You Use</em></h2><p>Decide what happens after someone places an order, updates a job, or requests help.</p></header>
+        <div class="card-grid ma-linked">{integrations.map(([icon, name, copy]) => <article class="content-card"><span class="icon-tile"><LineIcon name={icon} /></span><h3>{name}</h3><p>{copy}</p></article>)}</div>
+      </div>
+    </section>
+
+    <section class="service-section ma-tint" aria-labelledby="app-technology">
+      <div class="wrap-wide service-split">
+        <header class="section-heading"><h2 class="heading-accent" id="app-technology">Technology That Fits <em>Your Product</em></h2><p>We consider the devices you support, existing code, integrations, and who will maintain the app before choosing a stack.</p></header>
+        <dl class="ma-tech">{technology.map(([name, tools]) => <div><dt>{name}</dt><dd>{tools}</dd></div>)}</dl>
+      </div>
+    </section>
+
+    <section class="service-section ma-tint" aria-labelledby="app-process">
+      <div class="wrap-wide service-split">
+        <header class="sticky-heading"><h2 class="heading-accent" id="app-process">From the First Sketch <em>to the First Release</em></h2><p>You’ll see the design before development and have a chance to try working builds before launch.</p></header>
+        <ServiceTimeline steps={process} />
+      </div>
+    </section>
+
+    <Industries title="Mobile App Solutions by Industry" description="See how an app can support the work your customers and staff do every day." useCases={industries} contactHref="#app-project" externalLinksInNewTab />
+
+    <section class="service-section" aria-labelledby="app-standards">
+      <div class="wrap-wide service-split">
+        <header class="sticky-heading"><h2 class="heading-accent" id="app-standards">What We Check <em>Before Your App Launches</em></h2><p>Before release, we test the app on the devices your users carry and check that people can finish the tasks they came to do, from signing in to placing an order.</p></header>
+        <div class="ma-checks">{standards.map(([icon, name, copy]) => <article class="content-card brand-corner"><span class="icon-tile"><LineIcon name={icon} /></span><div><h3>{name}</h3><p>{copy}</p></div></article>)}</div>
+      </div>
+    </section>
+
+    <section class="service-section ma-tint section-motif" aria-labelledby="app-team">
+      <div class="wrap-wide service-split">
+        <header class="section-heading"><h2 class="heading-accent" id="app-team">Why Work <em>With JoomDev?</em></h2></header>
+        <div class="ma-editorial">
+          <p class="type-lead">When you work with JoomDev, you can ask the designers and mobile app developers building your product how a feature will work and what it will take to maintain.</p>
+          <p>We’ve built for cardholders who need clear account information and for solar teams that need answers away from a desk. In both cases, what matters is whether the app gives people the information they need at the right time. We discuss those decisions with you during the work and document what your team will need after launch.</p>
+          <a href={sitePath('/about-us/')}>Meet the JoomDev Team</a>
+        </div>
+      </div>
+    </section>
+
+    <Testimonials description="Client feedback from JoomDev’s published mobile app projects." quotes={quotes} showVideo={false} externalLinksInNewTab />
+
+    <section class="service-section ma-tint" aria-labelledby="app-faq">
+      <div class="wrap-wide service-split">
+        <header class="sticky-heading"><h2 class="heading-accent" id="app-faq">Mobile App Development <em>FAQs</em></h2><p>What to know about cost, platform choices, and what happens after launch.</p></header>
+        <ServiceFaq items={faq} />
+      </div>
+    </section>
+
+    <section class="service-section" aria-labelledby="app-resources">
+      <div class="wrap-wide">
+        <header class="section-heading"><h2 class="heading-accent" id="app-resources">App Development <em>Guides and Resources</em></h2></header>
+        <div class="card-grid ma-linked">{resources.map(([name, copy, href]) => <article class="content-card"><span class="icon-tile"><LineIcon name="book" /></span><h3><a href={href} {...externalLinkAttributes(href)}>{name}</a></h3><p>{copy}</p></article>)}</div>
+      </div>
+    </section>
+
+    <section class="service-section ma-dark ma-contact" id="app-project" aria-labelledby="app-contact-title" tabindex="-1">
+      <div class="wrap-wide service-split">
+        <div><h2 class="heading-accent" id="app-contact-title">Let’s Talk About <em>Your App Project</em></h2>
+          <p class="type-lead">Tell us who will use the app, what they need to do, and what you already have.</p>
+          <p>After you submit the form, we’ll review your brief and follow up to discuss scope, timing, and what we need to prepare an estimate.</p>
+          <ServiceContactLinks />
+        </div>
+        <div class="ma-form"><ContactForm instanceId="mobile-app" /></div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  const track = document.querySelector<HTMLElement>('[data-app-work]');
+  const controls = document.querySelector<HTMLElement>('[data-app-work-controls]');
+
+  if (track && controls) {
+    const slides = Array.from(track.querySelectorAll<HTMLElement>('[data-project]'));
+    const previous = controls.querySelector<HTMLButtonElement>('[data-work-previous]');
+    const next = controls.querySelector<HTMLButtonElement>('[data-work-next]');
+    const status = controls.querySelector<HTMLElement>('[data-work-status]');
+    if (slides.length > 1 && previous && next && status) {
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      const offset = (slide: HTMLElement) => slide.offsetLeft;
+      let current = 0;
+
+      const update = () => {
+        current = slides.reduce((closest, slide, index) =>
+          Math.abs(offset(slide) - track.scrollLeft) < Math.abs(offset(slides[closest]) - track.scrollLeft)
+            ? index
+            : closest, 0);
+        previous.setAttribute('aria-disabled', String(current === 0));
+        next.setAttribute('aria-disabled', String(current === slides.length - 1));
+        const label = `${current + 1} of ${slides.length} · ${slides[current].dataset.project}`;
+        if (status.textContent !== label) status.textContent = label;
+      };
+
+      const move = (direction: number) => {
+        const slide = slides[current + direction];
+        if (slide) track.scrollTo({ left: offset(slide), behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+      };
+
+      previous.addEventListener('click', () => move(-1));
+      next.addEventListener('click', () => move(1));
+      track.addEventListener('scroll', update, { passive: true });
+      controls.hidden = false;
+      update();
+    }
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const featuredProject = track?.querySelector('.ma-work-card > .ma-work-image');
+    if (track && featuredProject) gsap.from(featuredProject, {
+      y: 10, duration: .42, clearProps: 'transform', immediateRender: false,
+      scrollTrigger: { trigger: track, start: 'top 88%', once: true },
+    });
+  });
+</script>

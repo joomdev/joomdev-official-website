@@ -113,8 +113,6 @@
   .jl-engagements .section-motif { --motif-left: 45%; --motif-bottom: -11rem; --motif-width: 22rem; --motif-border: #395b8b; --motif-fill: #172e55; align-content: center; }
   .jl-engagements a { display: inline-flex; margin-top: 1rem; }
   .jl-intake { background: radial-gradient(ellipse at 12% 35%, #1d3870, transparent 50%), var(--color-navy); }
-  .jl-contact { display: grid; gap: .6rem; padding: 0; list-style: none; }
-  .jl-contact a { display: inline-flex; align-items: center; gap: .55rem; }
   .jl-form { min-width: 0; padding: clamp(.6rem, 2vw, 1.25rem); border-radius: var(--radius-card); background: var(--color-surface); }
 
   @media (max-width: 1000px) {

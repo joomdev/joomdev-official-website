@@ -1,11 +1,13 @@
 ---
 import IndustryIllustration from './IndustryIllustration.astro';
+import { externalLinkAttributes } from '../utils/external-link';
 import { sitePath } from '../utils/site-path';
 
 interface Props {
   title?: string;
   description?: string;
   contactHref?: string;
+  externalLinksInNewTab?: boolean;
   useCases?: Record<string, { title: string; copy: string; link?: string }>;
 }
 
@@ -14,6 +16,7 @@ const {
   description = 'Explore what JoomDev can build for your industry, from customer-facing websites and apps to the systems behind them.',
   contactHref = sitePath('/contact/'),
   useCases,
+  externalLinksInNewTab = false,
 } = Astro.props;
 const projectBase = 'https://www.joomdev.com/case-studies/';
 const industries = [
@@ -54,7 +57,7 @@ const items = useCases
               <div class="industry-badge"><IndustryIllustration industry={index} /></div>
             </div>
             <div class="industry-copy"><h3>{title}</h3><p>{copy}</p>
-              <a href={link ? projectBase + link + '/' : contactHref}>{link ? 'Read the Case Study' : 'Discuss a Project'}</a>
+              <a href={link ? projectBase + link + '/' : contactHref} {...externalLinkAttributes(link ? projectBase + link + '/' : contactHref, externalLinksInNewTab)}>{link ? 'Read the Case Study' : 'Discuss a Project'}</a>
             </div>
           </div>
         </details>
