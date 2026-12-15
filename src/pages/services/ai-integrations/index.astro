@@ -1,0 +1,661 @@
+---
+import Testimonials from '../../../components/Testimonials.astro';
+import ContactForm from '../../../components/ContactForm.astro';
+import LineIcon from '../../../components/LineIcon.astro';
+import AiWorkflow from '../../../components/AiWorkflow.astro';
+import ServiceBreadcrumbs from '../../../components/ServiceBreadcrumbs.astro';
+import ServiceFaq from '../../../components/ServiceFaq.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { sitePath } from '../../../utils/site-path';
+import '../../../styles/ai-service.css';
+
+const title = 'AI Integration & Custom AI Development Services';
+const description =
+  'Integrate AI with your CRM and business software. JoomDev builds custom AI agents to qualify leads, answer calls and book appointments. Get a free consultation.';
+const home = 'https://www.joomdev.com/';
+const url = home + 'services/ai-integrations/';
+const service = home + 'services/';
+const campaign = 'https://services.joomdev.com/ai-integration';
+const quotes = [
+  { name: 'Alex Shvarts', attribution: 'FundKite', highlight: 'The team brought our ideas to life' },
+  {
+    name: 'Matthew Hildebrand',
+    attribution: 'Infinity Roofing',
+    highlight: 'high professionalism, excellent communication, and timely project updates.',
+  },
+  {
+    name: 'Achilles Tzoulafis',
+    attribution: 'Infinity Solar Systems',
+    highlight: 'I would certainly recommend hiring JoomDev',
+  },
+].map((quote) => ({ ...quote, before: '', after: '', source: campaign }));
+const services = [
+  [
+    'Connect',
+    'plug',
+    'AI Integration With Existing Software',
+    'Connect your CRM, databases and internal tools so a new inquiry reaches the right person without anyone retyping the details.',
+    [
+      'CRM and custom software integration',
+      'AI-powered lead qualification',
+      'Automated CRM updates and follow-ups',
+    ],
+    'Discuss My Integration',
+  ],
+  [
+    'Build',
+    'automation',
+    'Custom AI Agent Development',
+    'Give an agent access to approved documents and tools so it can find answers, process requests and flag exceptions for staff.',
+    ['Internal knowledge assistants', 'Sales and customer support agents', 'Custom AI applications'],
+    'Discuss My AI Agent',
+  ],
+  [
+    'Converse',
+    'phone',
+    'AI Receptionists & Voice Agents',
+    'Give callers a way to get answers, schedule a visit or reach a person when your team is busy or the office is closed.',
+    ['After-hours call answering', 'Appointment booking and handoffs', 'Consent-based outbound follow-ups'],
+    'Discuss My AI Receptionist',
+  ],
+] as const;
+const examples = [
+  [
+    'AI Workflow Integration',
+    'From website form to sales task',
+    'Connect Your Work',
+    'Turn Website Inquiries Into Qualified CRM Leads',
+    'Website inquiries pile up in a shared inbox while reps check locations, services and deadlines by hand.',
+    'AI reads the request. Your rules check the service area and route qualified leads to the right rep in your CRM.',
+    'Reps see who needs a follow-up. Staff can review incomplete requests before creating a record.',
+  ],
+  [
+    'AI Receptionist',
+    'From after-hours call to confirmed visit',
+    'Connect Your Calls',
+    'Answer Customer Calls Even When Your Team Is Busy',
+    'Calls come in while your team is busy or away. Customers still need an answer or an appointment.',
+    'An AI receptionist checks available times, confirms the booking and passes the call to staff when needed.',
+    'Your team gets the appointment and call notes together, ready for the next conversation.',
+  ],
+  [
+    'AI Inside Your CRM',
+    'From call notes to a draft reply',
+    'Connect Your Customer Data',
+    'Get Call Summaries and Follow-Ups Inside Your CRM',
+    'A rep has to search through notes, emails and call history to pick up a conversation.',
+    'An assistant summarizes recent activity, suggests a record update and drafts a reply inside your CRM.',
+    'The rep can check the source and approve the next step without opening several tools.',
+  ],
+];
+const steps = [
+  ['Map the Opportunity', 'Walk through one task, the tools involved and the outcome you want.'],
+  ['Define the Solution', 'Agree on the workflow, system access and decisions that need a person.'],
+  ['Build & Test Together', 'Connect your systems and test everyday requests, exceptions and handoffs.'],
+  ['Launch With a Plan', 'Train your team, monitor the results and refine the workflow as needs change.'],
+];
+const faq = [
+  [
+    'Can you work with our existing CRM or software?',
+    'Yes. We review the APIs, permissions and data available in your current systems, including custom-built software, before recommending how to connect them.',
+  ],
+  [
+    'Can you integrate AI with GoHighLevel, Salesforce or Quickbase?',
+    'Yes, where your plan and permissions allow it. We check which records your account can read and update, then test a specific action, such as adding a call summary to an existing contact.',
+  ],
+  [
+    'Can you build a complete AI solution for us?',
+    'Yes. We can build an agent, a voice workflow or a custom application. We agree on the job it should do, which tools it can use and when it should ask a person for help.',
+  ],
+  [
+    'Can an AI assistant use our internal documents and knowledge base?',
+    'Yes. We can connect approved sources, limit what each employee can access and include links to the original documents. If the sources conflict, the assistant can flag the question for a colleague.',
+  ],
+  [
+    'What’s the difference between an AI agent and a chatbot?',
+    'A chatbot might explain your return policy. An AI agent with the right permissions can also look up the order, check the return window and open a ticket. If your team only needs answers to common questions, a chatbot may be enough.',
+  ],
+  [
+    'Can an AI receptionist answer my small business phone after hours?',
+    'Yes, if your phone service supports call routing. You can send only after-hours or unanswered calls to the receptionist. It can answer routine questions, take a message and leave a callback task for the morning team.',
+  ],
+  [
+    'Can an AI receptionist book appointments on our existing calendar?',
+    'With a supported calendar, it can check staff availability, appointment length and time zones before offering a slot. If the time is taken before the caller confirms, it can offer another opening or ask a staff member to follow up.',
+  ],
+  [
+    'How much does a custom AI receptionist cost?',
+    'Setup costs depend on your call flows, booking rules and CRM connections. Monthly costs depend on call volume, average call length and provider rates. A typical month of call counts and minutes helps us estimate both.',
+  ],
+  [
+    'How does AI lead qualification work with our CRM?',
+    'AI can pull details such as location, service and timing from an inquiry. Your rules determine which leads go to sales. If a detail is missing or two customer records match, the workflow can flag the inquiry for review before updating the CRM.',
+  ],
+  [
+    'What if we don’t know exactly what we need?',
+    'Bring an example of a repetitive task or a missed opportunity. We’ll trace the steps with you and suggest a small first test.',
+  ],
+  [
+    'Can we start with one AI workflow and expand later?',
+    'Yes. For instance, start with draft call summaries and have reps check them for accuracy. Once the team is happy with the results, add CRM updates or follow-up tasks.',
+  ],
+  [
+    'How much does a project cost, and how long does it take?',
+    'The number of integrations, access to test data and complexity of the workflow affect both cost and timing. We scope the build separately from recurring costs such as model usage and phone minutes.',
+  ],
+  [
+    'How do you protect customer data when integrating AI?',
+    'We identify which fields the workflow needs, who can access them and what data goes to each provider. We can restrict access by role, exclude sensitive fields and review retention settings with your team before launch.',
+  ],
+  [
+    'Will our team still be able to review and take over?',
+    'Yes. We can require approval before a record changes or a message goes out. A caller can ask for staff, and unresolved requests can go to a review queue with the conversation attached.',
+  ],
+] as const;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': home + '#organization', name: 'JoomDev', url: home },
+    {
+      '@type': 'WebSite',
+      '@id': home + '#website',
+      url: home,
+      name: 'JoomDev',
+      publisher: { '@id': home + '#organization' },
+    },
+    {
+      '@type': 'Service',
+      '@id': url + '#service',
+      name: title,
+      url,
+      description,
+      provider: { '@id': home + '#organization' },
+    },
+    {
+      '@type': ['WebPage', 'FAQPage'],
+      '@id': url + '#webpage',
+      url,
+      name: title,
+      description,
+      isPartOf: { '@id': home + '#website' },
+      about: { '@id': url + '#service' },
+      breadcrumb: { '@id': url + '#breadcrumbs' },
+      mainEntity: faq.map(([name, text]) => ({
+        '@type': 'Question',
+        name,
+        acceptedAnswer: { '@type': 'Answer', text },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': url + '#breadcrumbs',
+      itemListElement: [home, service, url].map((item, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item,
+        name: ['Home', 'Services', 'AI Integration'][i],
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} immersive>
+  <Fragment slot="head">
+    <link rel="icon" href={sitePath('/joomdev-logo.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title + ' | JoomDev'} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={home + 'wp-content/uploads/2024/08/ai-inegration.webp'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </Fragment>
+  <div class="ai-service">
+    <header class="ai-hero ai-night section-motif">
+      <div class="wrap-wide">
+        <ServiceBreadcrumbs current="AI Integration" />
+        <div class="service-split">
+          <div>
+            <p class="type-label">AI Integration &amp; Custom AI Development Services</p>
+            <h1>
+              Your Business.
+              <br />
+              Your Systems.
+              <br />
+              <em>Now With AI.</em>
+            </h1>
+            <p class="type-lead">
+              JoomDev connects AI to your existing CRM and business software. We build custom AI agents and
+              receptionists that qualify leads, answer calls and book appointments.
+            </p>
+            <figure class="ai-map">
+              <figcaption>
+                Your Systems, Working Together
+                <button type="button" class="ai-playback" hidden aria-label="Pause workflow animation">Ⅱ</button>
+              </figcaption>
+              <div class="ai-wires">
+                <svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+                  {[
+                    'M90 27 Q145 27 200 60',
+                    'M90 93 Q145 93 200 60',
+                    'M200 60 Q255 27 310 27',
+                    'M200 60 Q255 93 310 93',
+                  ].map((d) => (
+                    <g>
+                      <path d={d} />
+                      <path class="ai-signal" d={d} pathLength="100" />
+                    </g>
+                  ))}
+                </svg>
+                <button type="button" disabled aria-label="Inbox workflow">
+                  <LineIcon name="email" /> Inbox
+                </button>
+                <button type="button" disabled aria-label="Calls workflow">
+                  <LineIcon name="phone" /> Calls
+                </button>
+                <strong>
+                  <b aria-hidden="true">✳</b>Your AI<small>Connected by JoomDev</small>
+                </strong>
+                <span>
+                  <LineIcon name="people" /> Your CRM
+                </span>
+                <span>
+                  <LineIcon name="layout" /> Calendar
+                </span>
+              </div>
+              <p aria-live="polite" aria-atomic="true">
+                One call can update your CRM and reserve a time.
+              </p>
+            </figure>
+            <ul class="ai-checks">
+              <li>Keep the software your team already knows</li>
+              <li>Spend less time copying details between tools</li>
+              <li>Choose when AI acts and when staff take over</li>
+            </ul>
+            <a href="#services">See What We Can Build</a>
+          </div>
+          <div id="project" class="ai-form" tabindex="-1">
+            <p class="type-label">Free AI Consultation</p>
+            <h2>
+              What Would You Like <em>AI to Do for You?</em>
+            </h2>
+            <p>
+              Tell us which tools you use and one task you’d like to automate. During your free consultation, we’ll
+              explore what’s possible, which systems need to connect and where to start.
+            </p>
+            <ContactForm instanceId="ai-integration" />
+            <p>
+              Prefer to talk? <a href="tel:+18662761994">+1 (866) 276-1994</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="ai-tools wrap-wide">
+      <strong>Platforms our team works with</strong>
+      {(
+        [
+          ['people', 'GoHighLevel'],
+          ['layers', 'Salesforce'],
+          ['layout', 'Quickbase'],
+          ['automation', 'Make & Zapier'],
+        ] as const
+      ).map(([icon, label]) => (
+        <span>
+          <LineIcon name={icon} />
+          {label}
+        </span>
+      ))}
+    </div>
+    <section id="services" class="service-section ai-muted">
+      <div class="wrap-wide">
+        <header class="ai-heading">
+          <div>
+            <p class="type-label">AI Integration &amp; Development Services</p>
+            <h2>
+              Connect What You Have.
+              <br />
+              <em>Build What You Need.</em>
+            </h2>
+          </div>
+          <p>
+            Start with the work that slows your team down. We’ll help you decide whether to connect existing tools,
+            build a custom agent or automate part of a call.
+          </p>
+        </header>
+        <div class="card-grid ai-offers">
+          {services.map(([label, icon, title, copy, items, cta], i) => (
+            <article class="content-card">
+              <p class="type-label">
+                0{i + 1} / {label}
+              </p>
+              <span class="icon-tile">
+                <LineIcon name={icon} />
+              </span>
+              <h3>{title}</h3>
+              <p>{copy}</p>
+              <ul class="ai-checks">
+                {items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              <a href="#project">{cta}</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+    <AiWorkflow />
+    <section class="service-section ai-muted">
+      <div class="wrap-wide">
+        <header class="ai-heading">
+          <div>
+            <p class="type-label">Three Ways to Put AI to Work</p>
+            <h2>
+              What Could AI Automate <br />
+              <em>in Your Business?</em>
+            </h2>
+          </div>
+          <p>
+            These examples show where AI could save your team a manual step and where a person still makes the
+            decision.
+          </p>
+        </header>
+        <div class="card-grid ai-examples">
+          {examples.map(([name, caption, label, title, problem, solution, result], i) => (
+            <article class="content-card">
+              <figure>
+                <strong>
+                  0{i + 1} / {name}
+                </strong>
+                <div class="ai-mini" data-example={(['inquiry', 'call', 'workspace'] as const)[i]}>
+                  {i === 0 && (
+                    <>
+                      <strong>
+                        <LineIcon name="email" /> New project inquiry
+                      </strong>
+                      <hr />
+                      <small>AI extracted</small>
+                      <div>Contact · Need · Next step</div>
+                      <b>✓ Task ready for your team</b>
+                    </>
+                  )}
+                  {i === 1 && (
+                    <>
+                      <strong>
+                        <LineIcon name="phone" /> AI receptionist
+                      </strong>
+                      <svg viewBox="0 0 240 44" aria-hidden="true">
+                        {Array.from({ length: 48 }, (_, n) => (
+                          <path
+                            d={`M${n * 5 + 2} 22v${18 * Math.sin(n * 1.94)} M${n * 5 + 2} 22v${-18 * Math.sin(n * 1.94)}`}
+                          />
+                        ))}
+                      </svg>
+                      <div>“I can help you find a time.”</div>
+                      <b>✓ Calendar and CRM updated</b>
+                    </>
+                  )}
+                  {i === 2 && (
+                    <>
+                      <strong>
+                        <LineIcon name="people" /> Customer workspace
+                      </strong>
+                      <div>
+                        Notes　 <mark>AI summary</mark>　 Tasks
+                      </div>
+                      <hr />
+                      <b>✓ Follow-up draft ready to review</b>
+                    </>
+                  )}
+                </div>
+                <figcaption>{caption}</figcaption>
+              </figure>
+              <div class="ai-details">
+                <p class="type-label">{label}</p>
+                <h3>{title}</h3>
+                <dl>
+                  {[problem, solution, result].map((text, j) => (
+                    <>
+                      <dt>{['The challenge', 'What we could build', 'The intended outcome'][j]}</dt>
+                      <dd>{text}</dd>
+                    </>
+                  ))}
+                </dl>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div class="service-actions ai-examples-action">
+          <a class="button button-primary" href="#project">
+            Explore My Automation Options
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="service-section wrap-wide ai-process">
+      <header class="ai-heading">
+        <div>
+          <p class="type-label">From Idea to Implementation</p>
+          <h2>
+            A Clear Path.
+            <br />
+            <em>No AI Guesswork.</em>
+          </h2>
+        </div>
+      </header>
+      <ol>
+        {steps.map(([name, copy], i) => (
+          <li>
+            <span>0{i + 1}</span>
+            <h3>{name}</h3>
+            <p>{copy}</p>
+          </li>
+        ))}
+      </ol>
+      <aside class="content-card">
+        <span class="icon-tile">
+          <LineIcon name="code" />
+        </span>
+        <div>
+          <h3>Using a Custom-Built CRM?</h3>
+          <p>We’ll review your system’s access and integration options before recommending an approach.</p>
+        </div>
+        <a href="#project">Discuss My CRM</a>
+      </aside>
+    </section>
+    <section class="wrap-wide service-split ai-proof" aria-labelledby="why-joomdev">
+      <div>
+        <p class="type-label">Why JoomDev?</p>
+        <h2 id="why-joomdev">
+          We Understand the Software <em>Behind Your AI</em>
+        </h2>
+        <p>
+          A call summary only helps if it lands on the right customer record. We map how your team identifies
+          customers, handles duplicate records and approves changes before we connect an AI agent to your systems.
+        </p>
+        <nav aria-label="Related JoomDev services">
+          <a href={service + 'crm-consulting-services/'}>CRM Consulting</a>
+          <a href={service + 'api-development-services/'}>API Development</a>
+          <a href={service + 'business-process-automation/'}>Business Process Automation</a>
+        </nav>
+      </div>
+      <article class="content-card">
+        <p class="type-label">Infinity Energy · Workflow Automation</p>
+        <h3>Appointment Attendance Rose From 60% to 85%</h3>
+        <p>
+          After each booking, staff had to copy details from CallTools into Quickbase and schedule reminders. We
+          used Make to connect the dialer, CRM, email and SMS. Infinity Energy reported higher attendance after the
+          switch.
+        </p>
+        <a href={home + 'case-studies/transformed-infinity-energys-sales-pipeline/'}>
+          Read the Infinity Energy Case Study
+        </a>
+      </article>
+    </section>
+    <Testimonials
+      quotes={quotes}
+      showVideo={false}
+      description="What clients say about working with JoomDev on their software and web projects."
+    />
+    <section class="service-section service-split wrap-wide ai-faq">
+      <div class="sticky-heading">
+        <p class="type-label">AI Integration FAQs</p>
+        <h2>
+          Your Questions.
+          <br />
+          <em>Clear Answers.</em>
+        </h2>
+        <p>Planning your first AI integration? Start with the questions our team can help you work through.</p>
+      </div>
+      <ServiceFaq items={faq} />
+    </section>
+    <section class="service-section ai-night ai-final section-motif">
+      <div class="wrap-wide">
+        <span aria-hidden="true">✳</span>
+        <p class="type-label">Start With One Process. See What’s Possible.</p>
+        <h2>
+          What Could Your Team Do
+          <br />
+          <em>With Less Manual Work?</em>
+        </h2>
+        <p>
+          Tell us about one task your team handles manually. We’ll explore how AI could help, which systems need to
+          connect and what it would take to get started.
+        </p>
+        <a class="button button-primary" href="#project">
+          Get My Free Consultation
+        </a>
+        <small>No technical brief required.</small>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import gsap from 'gsap';
+  const map = document.querySelector<HTMLElement>('.ai-map')!;
+  const inputs = map.querySelectorAll<HTMLButtonElement>('.ai-wires button');
+  const playback = map.querySelector<HTMLButtonElement>('.ai-playback')!;
+  const outputs = map.querySelectorAll('.ai-wires span');
+  const signals = map.querySelectorAll('.ai-signal');
+  const status = map.querySelector('p')!;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const routes = [
+    { request: 'New email · “Could I get a quote?”', result: 'Inquiry saved in your CRM for follow-up.' },
+    { request: 'Incoming call · “Is Thursday open?”', result: 'Visit booked for Thursday at 2:30 PM.' },
+  ];
+  let visible = false;
+  let paused = false;
+  let selected = 0;
+  let flow: gsap.core.Timeline | undefined;
+
+  function playRoute(index: number, manual = false) {
+    selected = index;
+    flow?.revert();
+    flow = undefined;
+    status.setAttribute('aria-live', manual ? 'polite' : 'off');
+    const route = routes[index];
+    inputs.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    outputs.forEach((output) => output.classList.remove('received'));
+    const complete = () => {
+      outputs[index].classList.add('received');
+      status.textContent = route.result;
+    };
+    if (motion.matches || paused) {
+      complete();
+      return;
+    }
+    status.textContent = route.request;
+    flow = gsap
+      .timeline({ paused: !visible })
+      .fromTo(signals[index], { strokeDashoffset: 10 }, { strokeDashoffset: -48, duration: 0.65, ease: 'none' })
+      .fromTo(map.querySelector('.ai-wires b'), { rotation: 0 }, { rotation: 90, duration: 0.48 }, 0.38)
+      .fromTo(
+        map.querySelector('.ai-wires strong'),
+        { scale: 1 },
+        { scale: 1.045, yoyo: true, repeat: 1, duration: 0.23 },
+        0.38,
+      )
+      .fromTo(
+        signals[index + 2],
+        { strokeDashoffset: -48 },
+        { strokeDashoffset: -101, duration: 0.65, ease: 'none' },
+        0.68,
+      )
+      .call(complete, [], 1.25)
+      .call(() => playRoute((index + 1) % routes.length), [], 4);
+  }
+
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    flow?.paused(!visible);
+  });
+  observer.observe(map);
+  inputs.forEach((button, index) => {
+    button.disabled = false;
+    button.onclick = () => playRoute(index, true);
+  });
+  playback.onclick = () => {
+    paused = !paused;
+    playback.textContent = paused ? '▶' : 'Ⅱ';
+    playback.setAttribute('aria-label', paused ? 'Resume workflow animation' : 'Pause workflow animation');
+    playRoute(selected);
+  };
+  function syncMotion() {
+    playback.hidden = motion.matches;
+    playRoute(selected);
+  }
+  motion.addEventListener('change', syncMotion);
+  syncMotion();
+
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const animations = new Map<Element, gsap.core.Timeline>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const mini = entry.target as HTMLElement;
+          const visible = entry.intersectionRatio >= 0.55;
+          const existing = animations.get(mini);
+          if (existing) {
+            existing.paused(!visible);
+            continue;
+          }
+          if (!visible) continue;
+
+          const animation = gsap.timeline({
+            defaults: { duration: 0.45, ease: 'power2.out' },
+            repeat: -1,
+            repeatDelay: 2.5,
+          });
+          animations.set(mini, animation);
+          if (mini.dataset.example === 'call') {
+            animation.from(mini.querySelectorAll(':scope > svg path'), {
+              scaleY: 0.15,
+              transformOrigin: 'center',
+              duration: 0.28,
+              stagger: 0.012,
+              repeat: 2,
+              yoyo: true,
+            });
+          } else {
+            animation.from(mini.querySelector('hr'), { scaleX: 0, transformOrigin: 'left' });
+            if (mini.dataset.example === 'inquiry') {
+              animation.from(mini.querySelectorAll('small,div'), { y: 5, opacity: 0, stagger: 0.18 });
+            } else {
+              animation.from(mini.querySelector('mark'), { backgroundColor: 'transparent', duration: 0.7 });
+            }
+          }
+          animation.from(mini.querySelector('b'), { opacity: 0, y: 6 }, '+=.15');
+        }
+      },
+      { threshold: 0.55 },
+    );
+    document.querySelectorAll('.ai-mini').forEach((mini) => observer.observe(mini));
+    return () => {
+      observer.disconnect();
+      animations.forEach((animation) => animation.revert());
+    };
+  });
+</script>
