@@ -1,0 +1,441 @@
+---
+import { categories, menuGroups } from '../data/services';
+import { sitePath } from '../utils/site-path';
+import LineIcon from './LineIcon.astro';
+import ServiceIcon from './ServiceIcon.astro';
+
+const current = Astro.url.pathname;
+const directory = sitePath('/services/');
+---
+
+<details class="services-menu">
+  <summary class:list={{ current: current.startsWith(directory) }}>Services</summary>
+  <div class="flyout">
+    <div class="surface">
+      <div class="groups">
+        {categories.map(({ id, title, icon }, index) => (
+          <>
+            <button type="button" class="category" style={`--row:${index + 1}`} aria-controls={`nav-${id}`}>
+              <ServiceIcon kind={icon} />
+              {title}
+            </button>
+            <div class="offerings" id={`nav-${id}`}>
+              <strong>{title}</strong>
+              <div class="service-links">
+                {menuGroups[id].map((item) => (
+                  <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>
+                    <span class="icon-tile">
+                      <LineIcon name={item.icon} />
+                    </span>
+                    <span>
+                      {item.title}
+                      <small>{item.description}</small>
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </>
+        ))}
+      </div>
+      <div class="menu-foot">
+        <a href={directory} aria-current={current === directory ? 'page' : undefined}>
+          View All Services
+        </a>
+        <span>
+          Not sure where to start? <a href={sitePath('/contact/')}>Talk to Our Team</a>
+        </span>
+      </div>
+    </div>
+  </div>
+</details>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.services-menu')!;
+  const trigger = menu.querySelector('summary')!;
+  const buttons = Array.from(menu.querySelectorAll<HTMLButtonElement>('.category'));
+  const panels = menu.querySelectorAll<HTMLElement>('.offerings');
+  const desktop = matchMedia('(min-width: 721px)');
+  const hover = matchMedia('(hover: hover) and (pointer: fine)');
+  const initial = Array.from(panels).findIndex((panel) => panel.querySelector('[aria-current]'));
+  let selected = -1;
+  let hoverTimer = 0;
+  let closeTimer = 0;
+  let openedByHover = false;
+
+  function select(index: number) {
+    selected = index;
+    panels.forEach((panel, i) => {
+      panel.hidden = i !== index;
+      buttons[i].setAttribute('aria-expanded', String(i === index));
+    });
+  }
+  function reset() {
+    select(desktop.matches ? Math.max(0, initial) : -1);
+    menu.querySelector('.surface')!.scrollTop = 0;
+  }
+  reset();
+  menu.classList.add('ready');
+
+  buttons.forEach((button, index) => {
+    button.onclick = () => {
+      clearTimeout(hoverTimer);
+      select(!desktop.matches && selected === index ? -1 : index);
+      if (!desktop.matches && selected === index) button.scrollIntoView({ block: 'nearest' });
+    };
+    button.onpointerenter = (e) => {
+      if (!desktop.matches || !hover.matches || e.pointerType !== 'mouse') return;
+      clearTimeout(hoverTimer);
+      hoverTimer = window.setTimeout(() => {
+        if (!menu.querySelector('.offerings:focus-within')) select(index);
+      }, 120);
+    };
+    button.onpointerleave = () => clearTimeout(hoverTimer);
+    button.onkeydown = (e) => {
+      if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+      e.preventDefault();
+      const next =
+        e.key === 'Home'
+          ? 0
+          : e.key === 'End'
+            ? buttons.length - 1
+            : (index + (e.key === 'ArrowDown' ? 1 : -1) + buttons.length) % buttons.length;
+      if (desktop.matches) select(next);
+      buttons[next].focus();
+    };
+  });
+
+  trigger.onkeydown = (event) => {
+    if (event.key !== 'ArrowDown') return;
+    event.preventDefault();
+    clearTimeout(hoverTimer);
+    menu.open = true;
+    buttons[Math.max(0, selected)].focus();
+  };
+  menu.onpointerenter = (e) => {
+    clearTimeout(closeTimer);
+    if (!desktop.matches || !hover.matches || e.pointerType !== 'mouse' || menu.open) return;
+    hoverTimer = window.setTimeout(() => {
+      menu.open = true;
+      openedByHover = true;
+    }, 130);
+  };
+  menu.onpointerleave = () => {
+    clearTimeout(hoverTimer);
+    if (desktop.matches && openedByHover) {
+      closeTimer = window.setTimeout(() => {
+        if (!menu.matches(':focus-within')) menu.open = false;
+      }, 220);
+    }
+  };
+  trigger.onclick = (e) => {
+    clearTimeout(hoverTimer);
+    if (openedByHover && e.detail > 0) e.preventDefault();
+    openedByHover = false;
+  };
+  menu.ontoggle = () => {
+    if (!menu.open) {
+      openedByHover = false;
+      clearTimeout(hoverTimer);
+      clearTimeout(closeTimer);
+      reset();
+    }
+  };
+  desktop.addEventListener('change', () => {
+    menu.open = false;
+    reset();
+  });
+</script>
+
+<style>
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    list-style: none;
+    cursor: pointer;
+    min-height: 2.75rem;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after,
+  .category::after {
+    content: '';
+    width: 0.38rem;
+    height: 0.38rem;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-0.1rem) rotate(45deg);
+  }
+  summary.current,
+  summary:hover,
+  details[open] summary {
+    color: var(--color-accent);
+  }
+  details[open] summary::after {
+    transform: translateY(0.1rem) rotate(225deg);
+  }
+  summary:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  .flyout {
+    position: absolute;
+    top: calc(100% - 0.9rem);
+    inset-inline: 0;
+    padding-top: 1.5rem;
+    --link-color: var(--color-text);
+    --link-hover-color: var(--color-primary);
+    color: var(--color-text);
+  }
+  .surface {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: calc(var(--radius-card) * 1.35);
+    box-shadow:
+      0 24px 64px #04102d38,
+      0 4px 12px #04102d12;
+    overflow: auto;
+    overscroll-behavior: contain;
+    max-height: calc(100dvh - 9rem);
+  }
+  .category {
+    display: none;
+  }
+  .ready .groups {
+    --rail: clamp(15rem, 25vw, 18.5rem);
+    display: grid;
+    grid-template-columns: var(--rail) 1fr;
+    grid-template-rows: repeat(5, 4.1rem) auto;
+    padding-block: 1rem;
+    background: linear-gradient(to right, var(--color-surface-muted) var(--rail), transparent var(--rail));
+  }
+  .ready .category {
+    grid-column: 1;
+    grid-row: var(--row);
+    align-self: center;
+    display: flex;
+    gap: 0.65rem;
+    align-items: center;
+    font: inherit;
+    font-size: clamp(0.875rem, 1.3vw, 1rem);
+    font-weight: var(--weight-heading);
+    text-align: left;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 0.85rem;
+    padding: 0.5rem 0.85rem;
+    margin: 0 0.8rem;
+  }
+  .category :global(.service-icon) {
+    margin: 0;
+    flex: none;
+    zoom: 0.78;
+  }
+  .category::after {
+    margin-left: auto;
+    transform: rotate(-45deg);
+    flex: none;
+  }
+  .ready .category:hover {
+    color: var(--color-primary);
+  }
+  .ready .category[aria-expanded='true'] {
+    color: var(--color-link-strong);
+    background: white;
+    border-color: var(--color-border);
+    box-shadow:
+      inset 3px 0 var(--color-primary),
+      0 4px 12px #1231690a;
+  }
+  .ready .category:focus-visible,
+  .flyout a:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 1px;
+  }
+  .offerings {
+    grid-area: 1 / 2 / -1 / 3;
+    padding: 0.7rem clamp(1rem, 2.25vw, 2rem);
+  }
+  .offerings > strong {
+    display: block;
+    font-size: var(--size-card-title);
+    letter-spacing: var(--tracking-subheading);
+    margin: 0 0.65rem 0.65rem;
+  }
+  .service-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem 0.65rem;
+  }
+  .service-links a {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem 0.65rem;
+    font-size: clamp(0.9rem, 1.25vw, 1rem);
+    line-height: 1.35;
+    font-weight: var(--weight-heading);
+    border-radius: 0.85rem;
+  }
+  .service-links a:hover,
+  .service-links a:focus-visible,
+  .service-links a[aria-current] {
+    background: var(--color-surface-muted);
+    --icon-color: var(--color-primary);
+  }
+  .service-links small {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--color-text-muted);
+    font-size: var(--size-small);
+    font-weight: var(--weight-regular);
+  }
+  .icon-tile {
+    flex: none;
+    width: 2.3rem;
+    border-color: transparent;
+    --icon-color: var(--color-link);
+    --icon-background: var(--color-surface-tinted);
+  }
+  .icon-tile :global(svg) {
+    width: 1.2rem;
+  }
+  .service-links a:nth-child(4n + 2) .icon-tile {
+    --icon-background: #e2f6f0;
+    --icon-color: #10614f;
+  }
+  .service-links a:nth-child(4n + 3) .icon-tile {
+    --icon-background: #f0edff;
+    --icon-color: #5343a4;
+  }
+  .service-links a:nth-child(4n) .icon-tile {
+    --icon-background: #fff1dc;
+    --icon-color: #8a4d13;
+  }
+  .menu-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.75rem;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: var(--size-small);
+    --link-color: var(--color-link);
+  }
+  .menu-foot a {
+    font-weight: var(--weight-heading);
+  }
+  .menu-foot span a {
+    margin-left: 0.35rem;
+  }
+  @media (min-width: 721px) and (max-width: 940px) {
+    .ready .groups {
+      --rail: 14rem;
+    }
+    .ready .category {
+      gap: 0.35rem;
+      padding: 0.5rem;
+      margin-inline: 0.5rem;
+    }
+    .offerings {
+      padding: 0.5rem 0.65rem;
+    }
+    .service-links {
+      column-gap: 0;
+    }
+    .service-links a {
+      gap: 0.45rem;
+      padding: 0.65rem 0.45rem;
+    }
+    .service-links small {
+      font-size: var(--size-caption);
+    }
+    .icon-tile {
+      width: 1.8rem;
+    }
+  }
+  @media (max-width: 720px) {
+    summary {
+      padding-inline: 0.75rem;
+      justify-content: space-between;
+    }
+    .flyout {
+      position: static;
+      padding-top: 0.25rem;
+    }
+    .surface {
+      max-height: none;
+      overflow: clip;
+      border-radius: 0.85rem;
+      box-shadow: none;
+    }
+    .ready .groups {
+      display: block;
+      background: white;
+      padding: 0.25rem;
+    }
+    .ready .category {
+      width: 100%;
+      margin: 0;
+      font-size: var(--size-small);
+      padding: 0.5rem;
+      gap: 0.5rem;
+    }
+    .category::after {
+      transform: rotate(45deg);
+    }
+    .ready .category[aria-expanded='true'] {
+      background: var(--color-surface-muted);
+      box-shadow: none;
+    }
+    .category[aria-expanded='true']::after {
+      transform: rotate(225deg);
+    }
+    .offerings {
+      padding: 0.35rem;
+    }
+    .ready .offerings > strong,
+    .menu-foot span {
+      display: none;
+    }
+    .service-links {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .service-links a {
+      padding: 0.6rem 0.35rem;
+      gap: 0.6rem;
+    }
+    .service-links small {
+      font-size: var(--size-caption);
+    }
+    .icon-tile {
+      width: 1.95rem;
+    }
+    .menu-foot {
+      padding: 0.8rem 1rem;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .surface {
+      animation: open-services 0.18s ease-out;
+    }
+    .icon-tile {
+      transition: transform 0.18s;
+    }
+    .service-links a:hover .icon-tile {
+      transform: translateY(-2px);
+    }
+    @keyframes open-services {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+    }
+  }
+</style>

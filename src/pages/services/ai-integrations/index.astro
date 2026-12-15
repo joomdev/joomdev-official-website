@@ -31,6 +31,7 @@ const quotes = [
 ].map((quote) => ({ ...quote, before: '', after: '', source: campaign }));
 const services = [
   [
+    'software-integration',
     'Connect',
     'plug',
     'AI Integration With Existing Software',
@@ -43,6 +44,7 @@ const services = [
     'Discuss My Integration',
   ],
   [
+    'custom-ai-agents',
     'Build',
     'automation',
     'Custom AI Agent Development',
@@ -51,6 +53,7 @@ const services = [
     'Discuss My AI Agent',
   ],
   [
+    'ai-receptionists',
     'Converse',
     'phone',
     'AI Receptionists & Voice Agents',
@@ -325,8 +328,8 @@ const schema = {
           </p>
         </header>
         <div class="card-grid ai-offers">
-          {services.map(([label, icon, title, copy, items, cta], i) => (
-            <article class="content-card">
+          {services.map(([id, label, icon, title, copy, items, cta], i) => (
+            <article id={id} class="content-card">
               <p class="type-label">
                 0{i + 1} / {label}
               </p>
