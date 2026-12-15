@@ -1,0 +1,482 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ServiceBreadcrumbs from '../../../components/ServiceBreadcrumbs.astro';
+import ClientLogos from '../../../components/ClientLogos.astro';
+import ContactForm from '../../../components/ContactForm.astro';
+import Industries from '../../../components/Industries.astro';
+import LineIcon from '../../../components/LineIcon.astro';
+import ServiceContactLinks from '../../../components/ServiceContactLinks.astro';
+import ServiceFaq from '../../../components/ServiceFaq.astro';
+import ServiceTimeline from '../../../components/ServiceTimeline.astro';
+import Testimonials from '../../../components/Testimonials.astro';
+import astroid from '../../../assets/joomla/astroid-framework.jpg';
+import { migrationUrl as url, joomlaPath, joomlaUrl, productHistory, services } from '../../../data/joomla';
+import {
+  compatibility,
+  faq,
+  industries,
+  quotes,
+  reading,
+  benefits,
+  costs,
+  faqGroups,
+  steps,
+} from '../../../data/joomla-migration';
+import { externalLinkAttributes } from '../../../utils/external-link';
+import { sitePath } from '../../../utils/site-path';
+import '../../../styles/joomla-service.css';
+import '../../../styles/joomla-migration.css';
+
+const title = 'Joomla Migration Services | Upgrade to Joomla 6';
+const description =
+  'Upgrade to Joomla 6 with a private test site, data checks and a launch plan that minimizes downtime. Get a free Joomla migration estimate from JoomDev.';
+const home = new URL('/', url).href;
+const pillar = sitePath(joomlaPath);
+const parent = { name: 'Joomla Development', path: joomlaPath };
+const crumbs = [
+  ['Home', home],
+  ['Services', home + 'services/'],
+  [parent.name, joomlaUrl],
+  ['Joomla Migration', url],
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': home + '#organization', name: 'JoomDev', url: home },
+    {
+      '@type': 'WebSite',
+      '@id': home + '#website',
+      url: home,
+      name: 'JoomDev',
+      publisher: { '@id': home + '#organization' },
+    },
+    {
+      '@type': 'Service',
+      '@id': url + '#service',
+      name: 'Joomla Migration Services',
+      url,
+      description,
+      serviceType: 'Joomla migration and upgrade services',
+      provider: { '@id': home + '#organization' },
+    },
+    {
+      '@type': ['WebPage', 'FAQPage'],
+      '@id': url + '#webpage',
+      url,
+      name: title,
+      description,
+      isPartOf: { '@id': home + '#website' },
+      about: { '@id': url + '#service' },
+      breadcrumb: { '@id': url + '#breadcrumbs' },
+      mainEntity: faq.map(([name, text]) => ({
+        '@type': 'Question',
+        name,
+        acceptedAnswer: { '@type': 'Answer', text },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': url + '#breadcrumbs',
+      itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+    },
+  ],
+};
+const promises = [
+  ['shield', 'Verified backups'],
+  ['refresh', 'Minimal disruption'],
+  ['speed', 'Security and speed checks'],
+  ['email', 'Free initial estimate'],
+] as const;
+const related = services.filter(([key]) => ['layout', 'code', 'maintenance', 'shield', 'speed'].includes(key));
+---
+
+<BaseLayout title={title} description={description} immersive externalLinksInNewTab>
+  <Fragment slot="head">
+    <link rel="icon" type="image/svg+xml" href={sitePath('/joomdev-logo.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title + ' | JoomDev'} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={home + 'joomla-migration.jpg'} />
+    <meta property="og:image:alt" content="JoomDev Joomla migration services and a sample Joomla 6 site preview" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </Fragment>
+  <div class="joomla-service jm">
+    <header class="jl-hero">
+      <div class="wrap-wide">
+        <ServiceBreadcrumbs current="Joomla Migration" parent={parent} />
+        <div class="service-split jl-hero-layout">
+          <div>
+            <h1 class="heading-accent">
+              Joomla Migration Services <em>Upgrade to Joomla 6</em>
+            </h1>
+            <p class="type-lead">
+              Keep taking orders, publishing articles and serving members while we upgrade a private copy of your
+              site. You can try it yourself before we go live.
+            </p>
+            <div class="service-actions">
+              <a class="button button-primary" href="#estimate">
+                Get a Free Migration Estimate
+              </a>
+              <a class="button button-secondary" href="#process">
+                See Our Process
+              </a>
+            </div>
+          </div>
+          <div
+            class="jm-visual"
+            role="img"
+            aria-label="Sample migration from an older site with outdated extensions to a tested Joomla 6 site, via a backup and staging copy."
+          >
+            <div aria-hidden="true">
+              <div class="jm-old">
+                <span>Current site</span>
+                <b>Review extensions</b>
+              </div>
+              <div class="jl-console">
+                <div class="jl-console-bar">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <b>Joomla 6 · Sample preview</b>
+                </div>
+                <div class="jm-site">
+                  <div class="jm-legacy">
+                    <span>Current Site · Control Panel</span>
+                    <div>Articles</div>
+                    <div>Menus</div>
+                    <div>Modules</div>
+                    <div>Extensions</div>
+                  </div>
+                  <svg viewBox="0 0 460 220" preserveAspectRatio="xMidYMid slice">
+                    <defs>
+                      <linearGradient id="sky" x2="0" y2="1">
+                        <stop stop-color="#669afa" />
+                        <stop offset=".7" stop-color="#ffdfbd" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="460" height="220" fill="url(#sky)" />
+                    <circle cx="333" cy="79" r="42" fill="#fff3cd" />
+                    <path
+                      d="M0 135L65 94 90 107 168 45 238 122 275 91 349 132 419 65 460 97V220H0"
+                      fill="#849ada"
+                    />
+                    <path
+                      d="M120 84L168 45 217 99 171 72 161 82 159 68Z M387 96L419 65 460 97 425 84 415 89 415 79Z"
+                      fill="#f0f7ff"
+                    />
+                    <path d="M0 95L95 148 181 106 258 152 321 124 367 141 460 91V220H0" fill="#395ab0" />
+                    <path d="M0 129Q89 127 205 171T460 115V220H0" fill="#163476" />
+                    <path d="M0 168L460 164V220H0" fill="#87c6ff" />
+                    <path d="M0 132L199 188 43 195 160 220H0M460 114L315 181 428 186 221 220H460" fill="#102453" />
+                    <path d="M262 178h57m-141 15h85m-49 10h65" stroke="#e6f5ff" stroke-width="2" />
+                  </svg>
+                  <b>Alpine Journal</b>
+                </div>
+                <div class="jm-bar">
+                  {['Backup', 'Transfer', 'Testing'].map((label) => (
+                    <span>{label}</span>
+                  ))}
+                </div>
+              </div>
+              <div class="jm-seal">
+                <LineIcon name="shield" /> Ready for review
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="jm-trust">
+          {promises.map(([icon, label]) => (
+            <span>
+              <LineIcon name={icon} />
+              {label}
+            </span>
+          ))}
+        </div>
+      </div>
+    </header>
+    <ClientLogos externalLinksInNewTab />
+    <section class="service-section section-motif" id="benefits">
+      <div class="wrap-wide service-split">
+        <header class="section-heading sticky-heading">
+          <h2 class="heading-accent">
+            Is a PHP Update <em>Breaking Your Joomla Site?</em>
+          </h2>
+          <p class="type-lead">
+            Your host updates PHP. Suddenly the contact form stops sending inquiries, checkout fails or the site
+            goes blank.
+          </p>
+          <p>
+            We trace the problem to the template, extension or custom code behind it. Then we move your site to
+            Joomla 6 so you can keep up with hosting changes and security updates without giving up the features
+            your customers use.
+          </p>
+          <a class="button button-primary" href="#estimate">
+            Get Help With My Joomla Site
+          </a>
+        </header>
+        <div class="jm-records">
+          {benefits.map(([icon, name, copy]) => (
+            <div>
+              <span class="icon-tile">
+                <LineIcon name={icon} />
+              </span>
+              <div>
+                <h3>{name}</h3>
+                <p>{copy}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="service-section jl-dark">
+      <div class="wrap-wide service-split jm-center">
+        <header class="section-heading">
+          <h2 class="heading-accent">
+            Why Choose JoomDev <em>for Your Joomla 6 Upgrade?</em>
+          </h2>
+          <p>
+            We built the original Astroid Framework to give Joomla site owners control over their layouts. That
+            work taught us how a template, its overrides and third-party extensions interact.
+          </p>
+          <p>
+            If an upgrade breaks your menu or hides a booking form, we can trace the code behind it. We’ll explain
+            what we can keep, what needs changing and where a simpler fix could save you a rebuild.
+          </p>
+          <a class="jm-link" href={productHistory} {...externalLinkAttributes(productHistory)}>
+            Read Our Joomla Community Magazine Interview
+          </a>
+        </header>
+        <figure class="jm-history">
+          <Image
+            src={astroid}
+            alt="Original Astroid Framework layout builder and Joomla template controls"
+            widths={[400, 640, 860, 1088]}
+            sizes="(max-width:800px) 92vw, 46vw"
+            loading="lazy"
+            format="webp"
+          />
+          <figcaption>Astroid Framework · From JoomDev’s product archive</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="service-section jl-tinted">
+      <div class="wrap-wide service-split">
+        <header class="section-heading">
+          <h2 class="heading-accent">
+            Can You Keep Your <em>Extensions and Template?</em>
+          </h2>
+          <p>
+            We check installed versions, developer support, PHP requirements and custom changes. Then we test each
+            feature with your own data, even when Joomla’s pre-update check shows no issues.
+          </p>
+          <a class="jm-link" href={pillar + '#joomla-service-code'}>
+            Explore Custom Joomla Development
+          </a>
+        </header>
+        <div class="disclosure-list jm-audit">
+          <strong>Sample Compatibility Review</strong>
+          {compatibility.map(([name, status, copy], i) => (
+            <details class="content-card" name="jm-audit" open={i === 0}>
+              <summary>
+                {name}
+                <span>{status}</span>
+              </summary>
+              <p>{copy}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="service-section">
+      <div class="wrap-wide service-split jm-center">
+        <header class="section-heading">
+          <h2 class="heading-accent">
+            Keep Valuable Links <em>Working After Launch</em>
+          </h2>
+          <p>
+            We inventory existing URLs and, with permission, review search traffic to find priority pages. We keep
+            established paths where possible and map changed ones to the closest relevant page.
+          </p>
+          <p>
+            We check metadata, canonicals, image alt text, structured data, internal links and hreflang across
+            languages. Staging stays private.
+          </p>
+          <p>
+            At launch we verify robots rules and XML sitemaps, look for broken links and redirect chains, and
+            monitor indexing in Search Console when authorized. Rankings can still fluctuate.
+          </p>
+        </header>
+        <div class="jm-map content-card">
+          <span class="type-label">Sample URL Map · example.com</span>
+          <div>
+            <b>Article and Metadata</b>
+            <code>/guides/alpine-trails</code>
+            <span>200 · Same address and page title</span>
+          </div>
+          <div>
+            <b>Incoming Link From a Partner</b>
+            <code>/index.php?option=com_content&amp;id=42</code>
+            <span>301 · Permanent redirect</span>
+            <code>/guides/alpine-trails</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="service-section jl-tinted" id="process">
+      <div class="wrap-wide service-split">
+        <header class="section-heading sticky-heading">
+          <h2 class="heading-accent">
+            Your Joomla 6 Migration <em>in Three Steps</em>
+          </h2>
+          <p>
+            We plan the switch around your business hours and give you a chance to review the upgraded site before
+            launch.
+          </p>
+          <a class="button button-primary" href="#estimate">
+            Discuss My Migration
+          </a>
+        </header>
+        <ServiceTimeline steps={steps} />
+      </div>
+    </section>
+    <Testimonials
+      quotes={quotes}
+      description="Clients on Joomla migration, templates and extensions."
+      showVideo={false}
+      externalLinksInNewTab
+    />
+
+    <section class="service-section jl-tinted" id="cost">
+      <div class="wrap-wide service-split jm-center">
+        <header class="section-heading">
+          <h2 class="heading-accent">
+            How Much Does a <em>Joomla 6 Migration Cost?</em>
+          </h2>
+          <p class="type-lead">
+            The biggest cost is often the feature that needs rebuilding. A single custom checkout can take more
+            work than moving a large library of articles.
+          </p>
+          <p>
+            Send us your URL and a short list of the features you depend on. We’ll help you separate essential
+            migration work from optional improvements and recurring costs.
+          </p>
+          <a class="button button-primary" href="#estimate">
+            Get My Free Estimate
+          </a>
+        </header>
+        <div class="content-card jm-cost">
+          <h3>What to Look for in Your Quote</h3>
+          {costs.map(([label, copy]) => (
+            <div>
+              <strong>{label}</strong>
+              <p>{copy}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+    <Industries
+      title="Joomla Migration by Industry"
+      description="Explore the checks we plan around each team’s day-to-day work."
+      useCases={industries}
+      contactHref="#estimate"
+    />
+
+    <section class="service-section section-motif jl-tinted" id="faqs">
+      <div class="wrap-wide service-split">
+        <header class="section-heading sticky-heading">
+          <h2 class="heading-accent">
+            Joomla 6 Migration <em>FAQs</em>
+          </h2>
+          <nav class="jm-topics" aria-label="FAQ topics">
+            {faqGroups.map(({ title }, i) => (
+              <a href={'#jm-topic-' + i}>{title}</a>
+            ))}
+          </nav>
+          <a class="jm-link" href="#estimate">
+            Ask a Joomla Specialist
+          </a>
+        </header>
+        <div class="jm-questions">
+          {faqGroups.map(({ title, items }, i) => (
+            <div>
+              <h3 id={'jm-topic-' + i} tabindex="-1">
+                {title}
+              </h3>
+              <ServiceFaq items={items} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="service-section">
+      <div class="wrap-wide service-split jm-links">
+        <div>
+          <h2>Related Joomla Services</h2>
+          <a href={pillar}>Joomla Development Services</a>
+          {related.map(([key, name]) => (
+            <a href={pillar + '#joomla-service-' + key}>{name}</a>
+          ))}
+        </div>
+        <div>
+          <h2>Migration Resources</h2>
+          {reading.map(([name, href]) => (
+            <a href={href} {...externalLinkAttributes(href)}>
+              {name}
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="service-section jl-dark jl-intake" id="estimate" tabindex="-1">
+      <div class="wrap-wide service-split">
+        <header class="section-heading sticky-heading">
+          <h2 class="heading-accent">
+            Get Your Free <em>Joomla Migration Estimate</em>
+          </h2>
+          <p class="type-lead">
+            Include your public URL, what your site does and any deadline in the message. We’ll review the likely
+            migration route, compatibility issues and cost. There’s no obligation.
+          </p>
+          <p>Please leave out passwords, access keys and private customer data.</p>
+          <ServiceContactLinks />
+        </header>
+        <div class="jl-form">
+          <ContactForm instanceId="joomla-migration" loading="lazy" />
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    gsap
+      .timeline()
+      .fromTo(
+        '.jm-legacy',
+        { visibility: 'visible', clipPath: 'inset(0% 0% 0% 0%)' },
+        { clipPath: 'inset(0% 0% 0% 100%)', duration: 1.15, ease: 'power2.inOut' },
+        0.65,
+      )
+      .from('.jm-site svg', { scale: 1.08, duration: 1.8, ease: 'power2.out' }, 0)
+      .from('.jm-bar span', { y: 7, opacity: 0.85, stagger: 0.38, duration: 0.4 }, 0)
+      .from('.jm-seal', { scale: 0.86, opacity: 0, duration: 0.45, ease: 'back.out(1.4)' });
+
+    gsap.from('.jm-records .icon-tile', {
+      y: 8,
+      scale: 0.88,
+      stagger: 0.1,
+      duration: 0.45,
+      scrollTrigger: { trigger: '.jm-records', start: 'top 80%', once: true },
+    });
+  });
+</script>

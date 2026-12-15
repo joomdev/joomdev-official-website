@@ -1,9 +1,10 @@
 ---
 interface Props {
   instanceId?: string;
+  loading?: 'eager' | 'lazy';
 }
 
-const { instanceId = 'contact' } = Astro.props;
+const { instanceId = 'contact', loading } = Astro.props;
 const formId = 'VC28oR61U1aMdIc489LL';
 const iframeId = `inline-${formId}-${instanceId}`;
 const formUrl = `https://api.ghlhero.com/widget/form/${formId}`;
@@ -12,6 +13,7 @@ const embedUrl = 'https://api.ghlhero.com/js/form_embed.js';
 <div>
   <iframe
     src={formUrl}
+    loading={loading}
     id={iframeId}
     title="Contact Form"
     data-layout='{"id":"INLINE"}'
@@ -30,7 +32,28 @@ const embedUrl = 'https://api.ghlhero.com/js/form_embed.js';
     height="1413"
   ></iframe>
 </div>
-<script is:inline src={embedUrl} defer></script>
+{loading === 'lazy' ? (
+  <script is:inline define:vars={{ iframeId, embedUrl }}>
+    // The embed script moves the iframe offscreen until it loads. Observe its wrapper first.
+    const frame = document.getElementById(iframeId);
+    function activate() {
+      frame.loading = 'eager';
+      const script = document.createElement('script');
+      script.src = embedUrl;
+      document.head.append(script);
+    }
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        activate();
+      }, { rootMargin: '1200px' });
+      observer.observe(frame.parentElement);
+    } else {
+      activate();
+    }
+  </script>
+) : <script is:inline src={embedUrl} defer></script>}
 
 <style>
   iframe { display: block; width: 100%; border: 0; border-radius: 30px; }

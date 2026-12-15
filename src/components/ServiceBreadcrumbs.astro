@@ -1,12 +1,13 @@
 ---
 import { sitePath } from '../utils/site-path';
-interface Props { current: string; }
-const { current } = Astro.props;
+interface Props { current: string; parent?: { name: string; path: string }; }
+const { current, parent } = Astro.props;
 ---
 <nav class="service-breadcrumbs" aria-label="Breadcrumb">
   <ol>
     <li><a href={sitePath('/')}>Home</a></li>
     <li><a href={sitePath('/services/')}>Services</a></li>
+    {parent && <li><a href={sitePath(parent.path)}>{parent.name}</a></li>}
     <li><span aria-current="page">{current}</span></li>
   </ol>
 </nav>
