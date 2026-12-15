@@ -10,7 +10,7 @@ import ServiceFaq from '../../../components/ServiceFaq.astro';
 import ServiceTimeline from '../../../components/ServiceTimeline.astro';
 import Testimonials from '../../../components/Testimonials.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { faq, industries, integrations, joomlaUrl, migrationUrl, process, productHistory, resources, services, useCases } from '../../../data/joomla';
+import { faq, industries, integrations, joomlaUrl, migrationPath, migrationUrl, process, productHistory, resources, services, useCases } from '../../../data/joomla';
 import saasTemplate from '../../../assets/joomla/saas-template.png';
 import jdBuilder from '../../../assets/joomla/jd-builder.jpg';
 import { externalLinkAttributes } from '../../../utils/external-link';
@@ -129,7 +129,7 @@ const standards = [
         <header class="section-heading"><h2 class="heading-accent" id="joomla-services-title">Joomla Development Services <em>for Every Stage</em></h2><p>Start with what you need today. We can build a site from scratch, fix a problem on an existing one, or take care of updates over time.</p></header>
         <div class="jl-service-grid">
           {services.map(([icon, name, copy, href, label], index) => (
-            <article class:list={['content-card', index < 2 && 'jl-feature']}>
+            <article id={`joomla-service-${icon}`} class:list={['content-card', index < 2 && 'jl-feature']}>
               <span class="icon-tile"><LineIcon name={icon} /></span>
               <h3>{name}</h3><p>{copy}</p>
               {href && <a href={href} {...externalLinkAttributes(href)}>{label}</a>}
@@ -146,7 +146,7 @@ const standards = [
           <h2 class="heading-accent" id="joomla-migration-title">Upgrade Your Joomla Site <em>With a Clear Plan</em></h2>
           <p>An old design, an add-on with no updates, or a hosting change can make a Joomla upgrade more involved than it looks. We check what your site depends on, explain what can be kept, and test the upgrade on a private copy.</p>
           <p>Joomla 5.4 has a documented path to Joomla 6. Older sites may need several steps or a rebuild. Before scheduling the move, we check that customers can still find familiar pages, sign in, and use the features they depend on.</p>
-          <a class="button button-soft" href={migrationUrl} {...externalLinkAttributes(migrationUrl)}>Explore Joomla Migration Services</a>
+          <a class="button button-soft" href={sitePath(migrationPath)}>Explore Joomla Migration Services</a>
         </div>
         <ol class="jl-migration-board" data-joomla-migration>
           {milestones.map(([name, copy]) => <li><strong>{name}</strong><span>{copy}</span></li>)}

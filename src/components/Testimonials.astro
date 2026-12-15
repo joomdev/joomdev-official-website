@@ -8,7 +8,7 @@ interface Quote {
   after: string;
   name: string;
   attribution: string;
-  source: string;
+  source?: string;
   photo?: string;
 }
 
@@ -51,7 +51,7 @@ const {
       {quotes.map(({ before, highlight, after, name, attribution, source, photo }) => (
         <figure class="quote-tile">
           <blockquote cite={source}>“{before && before + ' '}<mark>{highlight}</mark>{after}”</blockquote>
-          <figcaption>{photo && <img src={sitePath(photo)} width="44" height="44" loading="lazy" alt="" />}<a href={source} {...externalLinkAttributes(source, externalLinksInNewTab)}>{name}</a><span>{attribution}</span></figcaption>
+          <figcaption>{photo && <img src={sitePath(photo)} width="44" height="44" loading="lazy" alt="" />}{source ? <a href={source} {...externalLinkAttributes(source, externalLinksInNewTab)}>{name}</a> : <strong>{name}</strong>}<span>{attribution}</span></figcaption>
         </figure>
       ))}
     </div>

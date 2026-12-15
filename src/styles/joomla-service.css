@@ -128,3 +128,5 @@
     .jl-languages { left: .45rem; }
   }
 }
+
+.joomla-service .jl-service-grid article[id] { scroll-margin-top: 8rem; }

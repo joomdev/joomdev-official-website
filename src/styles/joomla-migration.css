@@ -1,0 +1,314 @@
+.jm {
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+  .jm-center {
+    align-items: center;
+  }
+  .service-split .section-heading {
+    margin: 0;
+  }
+  .section-heading .button,
+  .jm-link {
+    display: inline-flex;
+    margin-top: 1.3rem;
+  }
+  .jm-link {
+    font-weight: var(--weight-heading);
+  }
+  .jl-hero {
+    padding-bottom: 2rem;
+  }
+  .jl-hero h1 {
+    max-width: 16ch;
+  }
+  .jl-hero h1 em {
+    font-size: 0.86em;
+    margin-top: 0.2em;
+  }
+  .jm-visual {
+    position: relative;
+    padding: 2.85rem 0 1.4rem 2rem;
+    isolation: isolate;
+  }
+  .jm-old,
+  .jm-seal,
+  .jm-trust span {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .jm-old,
+  .jm-seal {
+    position: absolute;
+    font-size: var(--size-small);
+    font-weight: var(--weight-heading);
+  }
+  .jm-old {
+    inset: 0 12% auto 0;
+    justify-content: space-between;
+    border-radius: var(--radius-card);
+    padding: 0.8rem 1rem 4rem;
+    background: #263a60;
+    border: 1px solid #617cae;
+    z-index: -1;
+  }
+  .jm-old b {
+    color: #ffdfae;
+  }
+  .jm-seal {
+    bottom: 0;
+    right: 1.25rem;
+    border-radius: var(--radius-pill);
+    padding: 0.65rem 0.95rem;
+    background: #c2f7e3;
+    color: #104634;
+    box-shadow: 0 6px 30px #06152c42;
+  }
+  .jm-site {
+    position: relative;
+    overflow: hidden;
+    margin: 0.9rem 0.9rem 0;
+    border-radius: 0.65rem;
+  }
+  .jm-legacy {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    visibility: hidden;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.4rem;
+    padding: 0.7rem;
+    background: #e1e8f4;
+    color: #21395c;
+    font-size: var(--size-small);
+  }
+  .jm-legacy span {
+    grid-column: 1/-1;
+    font-weight: var(--weight-bold);
+  }
+  .jm-legacy div {
+    background: white;
+    border: 1px solid #bccde3;
+    padding: 0.4rem;
+    display: grid;
+    place-items: center;
+  }
+  .jm-site svg {
+    width: 100%;
+    height: clamp(10rem, 18vw, 15rem);
+    display: block;
+  }
+  .jm-site b {
+    position: absolute;
+    inset: auto auto 1rem 1rem;
+    font: italic clamp(1.7rem, 3vw, 2.7rem) var(--font-accent);
+    text-shadow:
+      0 2px 8px #09173d,
+      0 0 24px #09173d;
+  }
+  .jm-bar,
+  .jm-trust {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    font-size: var(--size-small);
+  }
+  .jm-bar {
+    padding: 1rem 1.35rem 2.3rem;
+  }
+  .jm-bar span::before {
+    content: '';
+    display: inline-block;
+    width: 0.45rem;
+    aspect-ratio: 1;
+    margin-right: 0.35rem;
+    border-radius: 50%;
+    background: #79e0c1;
+  }
+  .jm-trust {
+    margin-top: clamp(2rem, 5vw, 4.2rem);
+    border-top: 1px solid var(--color-border-inverse);
+    padding-top: 1.5rem;
+    color: var(--color-text-inverse-muted);
+  }
+  .jm-trust svg {
+    color: var(--color-accent);
+  }
+  .service-section:not(.jl-dark) .button:focus-visible {
+    outline: 3px solid var(--color-link);
+    outline-offset: 3px;
+  }
+  .jm-map {
+    box-shadow: 0 1rem 3rem #173b730e;
+    padding: clamp(1rem, 3vw, 2.2rem);
+  }
+  .jm-map .type-label {
+    color: var(--color-link);
+  }
+  .jm-history figcaption {
+    color: var(--color-text-inverse-muted);
+  }
+  .jm-records > div {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .jm-records .icon-tile {
+    flex: none;
+  }
+  .jm-records h3 {
+    margin: 0 0 0.25rem;
+    font-size: var(--size-card-title);
+  }
+  .jm-records p {
+    margin: 0;
+  }
+  .jm-audit summary span {
+    background: var(--color-surface-tinted);
+    color: var(--color-link-strong);
+    border-radius: 0.4rem;
+    font-size: var(--size-caption);
+    padding: 0.25rem 0.5rem;
+    margin-left: auto;
+  }
+  .jm-audit details:first-of-type summary span,
+  .jm-map div span {
+    color: #12604a;
+    background: #dff7ef;
+  }
+  .jm-map > div {
+    margin-top: 1.3rem;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .jm-map code {
+    overflow-wrap: anywhere;
+    padding: 0.7rem;
+    background: var(--color-surface-tinted);
+    border-radius: 0.55rem;
+  }
+  .jm-map div span {
+    justify-self: start;
+    padding: 0.2rem 0.55rem;
+    font-size: var(--size-small);
+    border-radius: 0.4rem;
+  }
+  .jm-map > div:last-child span {
+    color: var(--color-link-strong);
+    background: white;
+    border-left: 2px solid #85a8dc;
+    border-radius: 0;
+    margin-left: 0.65rem;
+  }
+  .jm-history {
+    margin: 0;
+  }
+  .jm-history img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-card);
+  }
+  .jm-history figcaption {
+    margin-top: 0.5rem;
+    font-size: var(--size-small);
+  }
+  .jm-links h2 {
+    font-size: var(--size-subheading);
+    margin-top: 0;
+  }
+  .jm-links a {
+    display: block;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .jm-cost {
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    box-shadow: 0 1rem 3rem #173b730e;
+  }
+  .jm-cost > div {
+    border-top: 1px solid var(--color-border);
+    padding-top: 1rem;
+    margin-top: 1rem;
+  }
+  .jm-cost strong {
+    display: block;
+    color: var(--color-link-strong);
+    margin-bottom: 0.25rem;
+  }
+  .jm-topics {
+    display: grid;
+    margin-top: 1.5rem;
+  }
+  .jm-topics a {
+    border-bottom: 1px solid #ccd9ee;
+    padding: 0.65rem 0;
+  }
+  .jm-questions h3 {
+    margin: 0 0 1rem;
+    scroll-margin-top: 7rem;
+  }
+  .jm-questions > div + div {
+    margin-top: 2.25rem;
+  }
+  .jm-records > div:first-child {
+    padding-top: 0;
+  }
+  .jm-records > div:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  @media (max-width: 1000px) {
+    .jm-trust {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 800px) {
+    .jm-visual {
+      width: min(100%, 32rem);
+      margin: auto;
+      box-sizing: border-box;
+    }
+    .jl-hero h1 {
+      max-width: 18ch;
+    }
+    .jl-hero .type-lead {
+      max-width: 52ch;
+    }
+  }
+  @media (max-width: 560px) {
+    .jm-visual {
+      padding-left: 0.65rem;
+    }
+    .jm-old {
+      right: 4%;
+    }
+    .jm-bar {
+      padding-inline: 0.8rem;
+      font-size: var(--size-caption);
+    }
+    .service-actions .button {
+      width: 100%;
+      text-align: center;
+    }
+    .jm-trust {
+      font-size: var(--size-caption);
+      gap: 0.85rem;
+    }
+    .jm-records .icon-tile {
+      display: none;
+    }
+    .jm-audit summary {
+      gap: 0.45rem;
+      padding: 0.85rem 0.65rem;
+    }
+  }
+}

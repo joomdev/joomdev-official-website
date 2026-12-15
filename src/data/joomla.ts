@@ -1,13 +1,16 @@
+import { sitePath } from '../utils/site-path';
+
 const site = 'https://www.joomdev.com';
 export const joomlaPath = '/services/joomla-development-services/';
 export const joomlaUrl = site + joomlaPath;
-export const migrationUrl = site + '/services/joomla-migration/';
+export const migrationPath = '/services/joomla-migration/';
+export const migrationUrl = site + migrationPath;
 export const productHistory = 'https://magazine.joomla.org/issues/2021/august-2021/getting-extensions-ready-for-joomla-4-chetan-madaan-joomdev';
 
 export const services = [
   ['layout', 'Joomla Website Design', 'Help customers find what they need and take the next step, whether that’s requesting a quote, booking an appointment, or making a purchase. We design for phones as well as desktops and make everyday updates easy for your team.', '#joomla-project', 'Discuss a Website Design'],
   ['code', 'Custom Joomla Development', 'When Joomla needs to do something specific to your business, we build it around the way your staff already works. A searchable staff directory, for example, can give each department control over its own profiles.', '#joomla-project', 'Discuss Custom Development'],
-  ['migration', 'Joomla Migration Services', 'If your Joomla site is overdue for an upgrade, we’ll check what can move with it, from pages and accounts to the features you rely on. We test the move on a private copy before scheduling any changes to your live site.', migrationUrl, 'Explore Joomla Migration Services'],
+  ['migration', 'Joomla Migration Services', 'If your Joomla site is overdue for an upgrade, we’ll check what can move with it, from pages and accounts to the features you rely on. We test the move on a private copy before scheduling any changes to your live site.', sitePath(migrationPath), 'Explore Joomla Migration Services'],
   ['maintenance', 'Joomla Maintenance and Support', 'Get help with updates, backups, and problems your team can’t solve in-house. We check that important features such as forms and checkout still work after updates.', '#joomla-project', 'Discuss Ongoing Support'],
   ['shield', 'Hacked Joomla Website Recovery', 'If you suspect someone has compromised your site, we’ll help you work out what’s affected and whether cleanup or restoring a backup is the better option. We can coordinate with your host and help address the issue that allowed the compromise.', '#joomla-project', 'Get Help With Recovery'],
   ['plug', 'Joomla Extension Development', 'Add the feature your site is missing, such as a searchable directory or a tool that sends form entries to your sales system. We can build a Joomla extension for your site or adapt one you already use.'],
