@@ -2,6 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ServiceBreadcrumbs from '../../../components/ServiceBreadcrumbs.astro';
 import ClientLogos from '../../../components/ClientLogos.astro';
+import CommercePlanner from '../../../components/CommercePlanner.astro';
 import Storefront from '../../../components/Storefront.astro';
 import RevenueCalculator from '../../../components/RevenueCalculator.astro';
 import LineIcon from '../../../components/LineIcon.astro';
@@ -108,7 +109,7 @@ const quotes = [
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </Fragment>
-  <div class="shopify">
+  <div class="commerce shopify">
     <noscript>
       <style is:global>
         .shopify :is(.project, #scenario, #growth, #ask, .morrow button, .morrow select) {
@@ -197,19 +198,7 @@ const quotes = [
           </h2>
           <p>Choose a goal and select what you need. We’ll add your choices to the inquiry form.</p>
         </header>
-        <div class="service-split project">
-          <div class="choices">
-            {goals.map(([name], i) => (
-              <button aria-pressed={i === 0}>{name}</button>
-            ))}
-          </div>
-          <div class="ink brief">
-            <div id="needs" aria-live="polite"></div>
-            <a id="discuss" class="button button-soft" href={contact}>
-              Add to My Inquiry
-            </a>
-          </div>
-        </div>
+        <CommercePlanner {goals} {contact} service="Shopify development" />
       </div>
     </section>
     <section class="service-section section-motif" id="shop-services">
@@ -425,7 +414,7 @@ const quotes = [
             Passwords, saved payments, gift cards and subscriptions need separate checks. We’ll flag any required
             customer action and downtime risks before the move.
           </p>
-          <a href={home + 'services/woocommerce-development-services/'}>Explore WooCommerce development</a>
+          <a href={sitePath('/services/woocommerce-development-services/')}>Explore WooCommerce development</a>
         </div>
         <StorePanel kind="migration" items={migration} />
       </div>
@@ -827,31 +816,10 @@ const quotes = [
   </div>
   <script>
     import { goals } from '../../../data/shopify';
+    import { setupPlanner } from '../../../utils/commerce-planner';
+    setupPlanner(goals);
     import { ScrollTrigger } from 'gsap/ScrollTrigger';
     const get = (id: string) => document.getElementById(id)!;
-    const choices = document.querySelectorAll<HTMLButtonElement>('.project button');
-    let goal = 0;
-    function draw(i: number) {
-      goal = i;
-      choices.forEach((btn, j) => btn.setAttribute('aria-pressed', String(i === j)));
-      const [, copy, ...features] = goals[i];
-      const p = document.createElement('p');
-      p.textContent = copy;
-      get('needs').replaceChildren(
-        p,
-        ...features.map((text) => {
-          const label = document.createElement('label'),
-            input = document.createElement('input');
-          input.type = 'checkbox';
-          input.value = text;
-          label.append(input, text);
-          return label;
-        }),
-      );
-    }
-    choices.forEach((btn, i) => (btn.onclick = () => draw(i)));
-    draw(0);
-    get('ongoing').onclick = () => draw(goals.findIndex(([name]) => name === 'Get Ongoing Help'));
     const weight = document.querySelector<HTMLElement>('.weight')!;
     weight.onchange = () => {
       const left =
@@ -868,57 +836,6 @@ const quotes = [
       get('ask').hidden = true;
       get('suggest').focus();
     };
-    const frame = document.querySelector<HTMLIFrameElement>('#shopify-contact iframe')!;
-    let editing = false;
-    // Wait for the current embed to initialize before replacing a pending brief.
-    let ready = false;
-    let queued = '';
-    function loadBrief(url: string) {
-      ready = false;
-      frame.src = url;
-    }
-    frame.addEventListener('load', () => {
-      ready = true;
-      if (queued) {
-        loadBrief(queued);
-        queued = '';
-      } else {
-        frame.inert = false;
-      }
-    });
-    window.addEventListener('blur', () => {
-      if (document.activeElement === frame) editing = true;
-    });
-    function prefill(message: string) {
-      if (message === get('selection').textContent) return true;
-      if (editing && !confirm('Changing the brief will clear existing form entries. Continue?')) return false;
-      const src = new URL(frame.src);
-      src.searchParams.set('project_requirements', message + ' · ' + location.origin + location.pathname);
-      if (ready || frame.loading === 'lazy') loadBrief(src.href);
-      else {
-        queued = src.href;
-        frame.inert = true;
-      }
-      get('selection').textContent = message;
-      editing = false;
-      return true;
-    }
-    prefill('Shopify development');
-    for (const a of document.querySelectorAll<HTMLAnchorElement>('.shopify a[href="#shopify-contact"]')) {
-      a.onclick = (event) => {
-        let brief = 'Shopify development';
-        if (a.id === 'discuss')
-          brief = [
-            brief,
-            goals[goal][0],
-            ...Array.from(document.querySelectorAll<HTMLInputElement>('#needs input:checked'), (x) => x.value),
-          ].join(' · ');
-        else if (a.id === 'growth') brief += ' · Store growth';
-        else if (a.dataset.interest) brief += ' · ' + a.dataset.interest;
-        else return;
-        if (!prefill(brief)) event.preventDefault();
-      };
-    }
     new ResizeObserver(() => ScrollTrigger.refresh()).observe(document.querySelector('.shopify')!);
   </script>
 </BaseLayout>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 390">
+<defs>
+ <linearGradient id="violet"><stop stop-color="#5940d2"/><stop offset="1" stop-color="#a870f8"/></linearGradient>
+ <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#c0a5ff"/><stop offset="1" stop-color="#8254e7"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#664cc5" stop-opacity=".58"/><stop offset="1" stop-color="#1b2d60" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#b4ccff" opacity=".24"/></pattern>
+ <g id="tile"><rect width="136" height="94" rx="18" fill="#192d55" stroke="#476698"/><path d="M20 2H116" stroke="#afc4ff" opacity=".4"/></g>
+ <path id="wire" d="M146 74H179Q200 74 200 94V126Q200 151 227 151H280"/>
+ <g id="plane"><path d="M176 192L280 143 384 192 280 244Z"/><path d="M176 192V205L280 257 384 205V192L280 244Z" fill="#4534a3"/></g>
+</defs>
+<rect width="560" height="390" fill="url(#grid)"/><ellipse cx="280" cy="195" rx="270" ry="195" fill="url(#halo)"/>
+<g stroke="#9c9afd" fill="none" stroke-width="2" stroke-dasharray="5 5"><use href="#wire"/><use href="#wire" transform="translate(560) scale(-1 1)"/><use href="#wire" transform="translate(0 390) scale(1 -1)"/><use href="#wire" transform="translate(560 390) scale(-1)"/></g>
+<g fill="#98f7dc"><circle cx="200" cy="105" r="5"/><circle cx="360" cy="105" r="5"/><circle cx="200" cy="297" r="5"/><circle cx="360" cy="297" r="5"/></g>
+<use href="#plane" fill="#6341b8" y="54"/><use href="#plane" fill="url(#violet)" y="32"/><use href="#plane" fill="#c9c1ff" y="10"/>
+<path d="M212 118H348V205H212Z" fill="#fff7e9"/><path d="M213 112L229 76H331L347 112Z" fill="#e3deff"/>
+<path d="M210 112L228 76H331L350 112V126Q336 143 322 126Q308 143 294 126Q280 143 266 126Q252 143 238 126Q224 143 210 126Z" fill="url(#roof)"/>
+<path d="M238 112L249 76H269L266 112V126Q252 143 238 126ZM294 112L291 76H311L322 112V126Q308 143 294 126Z" fill="#fbecff"/>
+<path fill="#252453" d="M225 145H260V205H225ZM270 145H334V190H270Z"/>
+<path fill="#a7f2da" d="M299 157H311L313 175H297ZM283 164H293V175H283Z"/><path stroke="#a7f2da" d="M302 158Q305 147 309 158" fill="none"/>
+<circle cx="254" cy="175" r="2" fill="white"/>
+<use href="#tile" x="10" y="27"/><use href="#tile" x="414" y="27"/><use href="#tile" x="10" y="269"/><use href="#tile" x="414" y="269"/>
+<g stroke="#a2f4dc" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M61 56H95L98 81H58ZM70 60V54A8 8 0 0 1 86 54V60"/>
+<rect x="461" y="48" width="42" height="30" rx="5"/><path d="M462 57H502M469 69H478"/>
+<path d="M58 301L78 291 98 301V320L78 330 58 320ZM58 301L78 311 98 301M78 311V330M68 296L88 306V316"/>
+<circle cx="482" cy="299" r="9"/><path d="M464 326Q464 312 482 312T500 326Z"/>
+</g>
+<g fill="white" font-family="system-ui,sans-serif" text-anchor="middle" font-weight="600" font-size="17"><text x="78" y="106">Products</text><text x="482" y="106">Payments</text><text x="78" y="350">Inventory</text><text x="482" y="350">Customers</text><text x="280" y="283" font-size="20">WooCommerce</text></g>
+</svg>

@@ -1,0 +1,130 @@
+---
+const flows = [
+  [
+    'Retail',
+    'Contact email',
+    'Shipping address',
+    'Standard shipping · $30',
+    'Card or wallet',
+    'Desk + delivery · $350',
+  ],
+  [
+    'Local Delivery',
+    'Delivery address',
+    'Thursday · 2–4 pm',
+    'Leave at reception',
+    'Pay on delivery',
+    'Desk + local delivery · $335',
+  ],
+  [
+    'Wholesale',
+    'Company and tax ID',
+    'Purchase order number',
+    'Manager approval',
+    'Approved accounts · Net 30',
+    '5 desks · $1,600 before freight',
+  ],
+  [
+    'Subscription',
+    'Desk care kit',
+    'Monthly delivery',
+    'Renews until canceled',
+    'Recurring payment consent',
+    '$15 today · $15 each month',
+  ],
+];
+const outcomes = [
+  ['Approved', 'Paid', 'Processing', 'Send receipt and release stock for packing.'],
+  ['Declined', 'Failed', 'Retry available', 'Keep the cart and let the shopper choose another method.'],
+  [
+    'Authentication',
+    'Action needed',
+    'Awaiting payment',
+    'Return from the bank challenge and verify the final status.',
+  ],
+  ['Pending', 'Unconfirmed', 'On hold', 'Wait for confirmation before dispatching anything.'],
+  ['Refunded', 'Full refund confirmed', 'Refunded', 'Record the refund once and notify the customer.'],
+];
+---
+
+<div class="checkout-preview" data-switch>
+  <div class="switches" data-controls hidden role="group" aria-label="Checkout type">
+    {flows.map(([type]) => (
+      <button data-switch-key>{type}</button>
+    ))}
+  </div>
+  {flows.map(([type, ...fields]) => (
+    <div data-switch-panel>
+      <div class="receipt-head">
+        <strong>{type} Checkout</strong>
+        <small>Demo</small>
+      </div>
+      <ol>
+        {fields.slice(0, 4).map((x) => (
+          <li>{x}</li>
+        ))}
+      </ol>
+      <div class="receipt-total">
+        <b>{fields[4]}</b>
+      </div>
+    </div>
+  ))}
+  <details class="pay-details">
+    <summary>Payment Gateway Integration</summary>
+    <p>
+      A shopper pays, but the order still says “Pending.” Should your team ship it? We match payment confirmations
+      to orders so staff know when to pack, wait or investigate.
+    </p>
+    <p>
+      We check which options Stripe, PayPal or your local provider supports in your country and currency, then test
+      refunds, delays and repeat notifications.
+    </p>
+    <div class="payment-preview">
+      <label>
+        Test a Card Payment
+        <select>
+          {outcomes.map(([name]) => (
+            <option>{name}</option>
+          ))}
+        </select>
+      </label>
+      <div aria-live="polite">
+        {outcomes.map(([, provider, status, action], i) => (
+          <div hidden={i !== 0}>
+            <div class="pay-path">
+              <span>
+                Checkout<b>Card</b>
+              </span>
+              <span>
+                Gateway<b>{provider}</b>
+              </span>
+              <span>
+                WooCommerce<b>{status}</b>
+              </span>
+            </div>
+            <p>{action}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+    <p>
+      <a href="#woocommerce-contact" data-interest="WooCommerce payment integration">
+        Discuss My Payment Provider
+      </a>
+    </p>
+  </details>
+</div>
+<script>
+  import gsap from 'gsap';
+  const choice = document.querySelector<HTMLSelectElement>('.payment-preview select')!;
+  const paths = document.querySelectorAll<HTMLElement>('.payment-preview [aria-live]>div');
+  choice.onchange = () => {
+    paths.forEach((path, i) => (path.hidden = i !== choice.selectedIndex));
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+      gsap.fromTo(
+        paths[choice.selectedIndex].querySelectorAll('span'),
+        { y: -8, opacity: 0.45 },
+        { y: 0, opacity: 1, duration: 0.24, stagger: 0.1, overwrite: true },
+      );
+  };
+</script>

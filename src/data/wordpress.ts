@@ -1,3 +1,4 @@
+import { sitePath } from '../utils/site-path';
 const site = 'https://www.joomdev.com';
 export const publishedPage = site + '/services/wordpress-development-services/';
 export const caseStudy = site + '/case-studies/transformed-the-new-utilitys-website/';
@@ -15,7 +16,7 @@ export const services = [
   {
     group: 'Commerce and Integrations',
     items: [
-      ['store', 'WooCommerce Development', 'Launching a store or improving an existing one? We build product pages and checkout around how you sell, then configure payments, shipping, and taxes. Before launch, we test what happens when a customer places an order, from payment to confirmation and fulfillment.', site + '/services/woocommerce-development-services/'],
+      ['store', 'WooCommerce Development', 'Launching a store or improving an existing one? We build product pages and checkout around how you sell, then configure payments, shipping, and taxes. Before launch, we test what happens when a customer places an order, from payment to confirmation and fulfillment.', sitePath('/services/woocommerce-development-services/')],
       ['plug', 'WordPress Plugin Development', 'We build custom plugins and extend existing ones for functionality such as integrations, internal workflows and connections to external data. Keeping business logic in a plugin can make future theme changes easier.', site + '/services/wordpress-plugin-development-services/'],
       ['migration', 'WordPress Migration', 'We map pages, media and structured content to the new site. A staging import makes it possible to check content and links, test redirects and agree on how to handle changes made during the cutover.', site + '/how-to-migrate-your-joomla-site-to-wordpress/'],
     ],

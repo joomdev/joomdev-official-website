@@ -3,6 +3,8 @@ import { Image } from 'astro:assets';
 import elementor from '../assets/plugins/elementor.png';
 import bundles from '../assets/plugins/bundles.png';
 import reviews from '../assets/plugins/reviews.png';
+interface Props { introduction?: string }
+const { introduction } = Astro.props;
 const products = [
   {
     key: 'Product Bundles',
@@ -38,8 +40,7 @@ const products = [
         WordPress Products <em>We’ve Built</em>
       </h2>
       <p class="type-lead">
-        Our team built these Mighty Themes plugins to help store owners sell related products, reward reviews and
-        give editors more control over Elementor pages.
+        {introduction ?? 'Our team built these Mighty Themes plugins to help store owners sell related products, reward reviews and give editors more control over Elementor pages.'}
       </p>
     </header>
     <div data-switch>

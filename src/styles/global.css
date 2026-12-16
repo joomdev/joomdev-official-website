@@ -241,3 +241,328 @@ main { padding-block: clamp(2rem, 7vw, 6rem); min-height: 55vh; }
 @media (max-width: 800px) {
   .service-split { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Shared product portfolio and commerce controls */
+:is(.plugin-page,.woo) {
+  .switches {
+    display: flex;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  .switches button {
+    border: 1px solid var(--color-border);
+    padding: 0.7rem 1.15rem;
+    background: white;
+    border-radius: var(--radius-pill);
+    font-size: var(--size-small);
+    color: var(--color-link-strong);
+    font-weight: 650;
+  }
+  .switches button[aria-pressed='true'] {
+    background: var(--color-primary);
+    border-color: transparent;
+    color: white;
+  }
+  .product-art {
+    background: var(--color-surface-tinted);
+    border-radius: var(--radius-card);
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1.36;
+    overflow: hidden;
+  }
+  .product-art img {
+    width: 96%;
+    height: 100%;
+    object-fit: contain;
+    min-height: 0;
+  }
+}
+.commerce {
+  [hidden] {
+    display: none;
+  }
+  .ink {
+    background: var(--color-navy);
+    color: var(--color-text-inverse);
+    --link-color: var(--color-accent);
+    --link-hover-color: white;
+  }
+  .ink p {
+    color: var(--color-text-inverse-muted);
+  }
+  .ink em,
+  .ink .type-label {
+    color: var(--color-accent);
+  }
+  .wash,
+  .editor {
+    background: var(--color-surface-muted);
+  }
+  h2 {
+    margin-top: 0;
+  }
+  button,
+  select,
+  input {
+    font: inherit;
+    cursor: pointer;
+  }
+  input[type='checkbox'] {
+    width: 1.1rem;
+    height: 1.1rem;
+    vertical-align: middle;
+    margin: 0 0.55rem 0 0;
+  }
+  button:not(.button),
+  select {
+    background: white;
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: 0.65rem;
+    min-height: 44px;
+    padding: 0.4rem 0.75rem;
+  }
+  button:not(.button):hover,
+  summary:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+  button:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+  .row:not([hidden]) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .service-section p a {
+    font-weight: 700;
+  }
+  .choices button[aria-pressed='true'] {
+    color: white;
+    background: var(--color-primary);
+  }
+  .measure {
+    display: block;
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--color-border);
+    font-size: var(--size-small);
+    color: var(--color-link-strong);
+  }
+  .migration dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.9rem 1rem;
+    margin-bottom: 0;
+  }
+  .migration dt {
+    color: var(--color-link-strong);
+    font-weight: 700;
+  }
+  .migration dd {
+    margin: 0;
+  }
+  .choices,
+  .inputs,
+  .stories {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .choices button {
+    text-align: left;
+    padding: 1rem;
+    font-weight: 650;
+  }
+  .brief,
+  .chat,
+  .editor,
+  .forecast,
+  .stories article {
+    border-radius: var(--radius-card);
+    padding: clamp(1.1rem, 3vw, 2rem);
+  }
+  .brief label {
+    display: block;
+    margin: 0.75rem 0;
+    cursor: pointer;
+  }
+  .brief p {
+    margin-top: 0;
+  }
+  .brief a {
+    margin-top: 1rem;
+  }
+  .inputs label:first-child,
+  .inputs button {
+    grid-column: 1/-1;
+  }
+  .inputs input {
+    display: block;
+    width: 100%;
+    border-radius: 0.6rem;
+    background: white;
+    color: var(--color-text);
+    border: none;
+    cursor: text;
+    padding: 0.6rem;
+    margin-top: 0.3rem;
+  }
+  .forecast,
+  .chat {
+    background: #16274a;
+    border: 1px solid var(--color-border-inverse);
+  }
+  .forecast {
+    display: grid;
+    align-content: center;
+    gap: 1.2rem;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .forecast strong {
+    display: block;
+    font-size: var(--size-subheading);
+  }
+  .meter {
+    background: var(--color-accent);
+    height: 0.7rem;
+    border-radius: var(--radius-pill);
+    margin-top: 0.5rem;
+    transform-origin: left;
+  }
+  .forecast div:nth-child(2) .meter {
+    background: #86efd0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .meter {
+      animation: shopBar 0.32s ease-out;
+    }
+  }
+  #scenario + p {
+    max-width: 90ch;
+  }
+  #scenario .inputs {
+    gap: 1.4rem 1.65rem;
+  }
+  .inputs input {
+    box-sizing: border-box;
+    min-width: 0;
+    margin-top: 0.5rem;
+    padding: 0.8rem;
+  }
+  .inputs label {
+    display: grid;
+    align-content: space-between;
+    min-width: 0;
+  }
+  #scenario + p {
+    font-size: var(--size-small);
+    margin: 1.5rem 0;
+  }
+  .journey,
+  .weight {
+    align-self: center;
+    background: var(--color-surface-muted);
+    padding: clamp(1rem, 2.5vw, 2rem);
+    border-radius: var(--radius-card);
+  }
+  .journey .line-icon {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+  .stops {
+    display: grid;
+    gap: 0.45rem;
+  }
+  .journey .stops button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    position: relative;
+    font-weight: 650;
+  }
+  .journey .stops button[aria-pressed='true'] {
+    background: var(--color-primary);
+    color: white;
+  }
+  .funnel {
+    background: white;
+    box-shadow: 0 14px 50px #163d7a0d;
+  }
+  .funnel .stops button {
+    min-height: 3.2rem;
+
+    margin: auto;
+    width: 100%;
+  }
+  .funnel button:nth-child(2) {
+    width: 89%;
+  }
+  .funnel button:nth-child(3) {
+    width: 78%;
+  }
+  .funnel button:nth-child(4) {
+    width: 67%;
+  }
+  .funnel .stops button:not([aria-pressed='true']) {
+    background: var(--color-surface-tinted);
+    border-color: transparent;
+  }
+  .readout h3 {
+    margin: 1.4rem 0 0.4rem;
+  }
+  .readout p {
+    margin: 0;
+  }
+  .migration label {
+    font-weight: 650;
+  }
+  .migration select {
+    display: block;
+    width: 100%;
+    margin-top: 0.65rem;
+    box-sizing: border-box;
+  }
+  .route {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    justify-content: space-evenly;
+    gap: 0.5rem;
+    padding: 1.5rem 0.4rem;
+    background: white;
+    border-radius: 0.8rem;
+    margin-top: 1rem;
+    font-size: var(--size-small);
+    overflow-wrap: anywhere;
+  }
+  .route span {
+    color: var(--color-primary);
+    flex: none;
+    min-width: 1.6rem;
+  }
+  .funnel .stops span {
+    position: absolute;
+    left: 0.75rem;
+    font-size: var(--size-caption);
+  }
+  .route span {
+    font-size: 1.5rem;
+    text-align: center;
+  }
+
+@media(max-width:520px){#scenario .inputs{gap:1.1rem .85rem}}
+}
+@keyframes shopBar {
+  from {
+    transform: scaleX(0);
+  }
+}

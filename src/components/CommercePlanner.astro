@@ -1,0 +1,22 @@
+---
+interface Props {
+  goals: string[][];
+  contact: string;
+  service: string;
+}
+const { goals, contact, service } = Astro.props;
+---
+
+<div class="service-split project" data-service={service}>
+  <div class="choices">
+    {goals.map(([name], i) => (
+      <button aria-pressed={i === 0}>{name}</button>
+    ))}
+  </div>
+  <div class="ink brief">
+    <div id="needs" aria-live="polite"></div>
+    <a id="discuss" class="button button-soft" href={contact}>
+      Add to My Inquiry
+    </a>
+  </div>
+</div>

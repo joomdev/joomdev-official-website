@@ -1,0 +1,245 @@
+<div class="desk-store" id="desk" tabindex="-1">
+  <div class="row desk-brand">
+    <b>
+      Forma<span>.</span>
+    </b>
+    <small>Demo store · USD</small>
+    <button id="viewport" aria-pressed="false">
+      Mobile view
+    </button>
+  </div>
+  <div class="desk-photo">
+    <svg
+      viewBox="0 0 560 245"
+      role="img"
+      aria-label="Custom wooden writing desk with a task lamp, books and a potted plant"
+    >
+      <defs>
+        <linearGradient id="wall" x2=".8" y2="1">
+          <stop stop-color="#b3c4ae" />
+          <stop offset="1" stop-color="#e4e5ce" />
+        </linearGradient>
+        <linearGradient id="wood" x2="1" y2=".3">
+          <stop stop-color="var(--timber)" />
+          <stop offset=".58" stop-color="var(--grain)" />
+          <stop offset="1" stop-color="var(--timber)" />
+        </linearGradient>
+        <linearGradient id="ceramic">
+          <stop stop-color="#ad4c32" />
+          <stop offset="1" stop-color="#fa9360" />
+        </linearGradient>
+        <pattern id="lines" width="160" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(5)">
+          <path d="M0 2Q32 5 75 2T160 2M0 5H113" fill="none" stroke="#542708" opacity=".17" />
+        </pattern>
+        <g id="stand" fill="var(--metal)">
+          <path d="M0 0h11v110H0zM48 -23h10v110H48z" />
+          <path d="M0 108l55 -27 8 4 -55 29 -16 -2Z" />
+          <path d="M0 0h5v109H0" fill="#fff" opacity=".2" />
+        </g>
+      </defs>
+      <rect width="560" height="245" fill="url(#wall)" />
+      <path d="M0 147L560 197V245H0Z" fill="#ead5b8" />
+      <path d="M471 0h89v74L325 176l-120 -11ZM319 0h131L175 163l-125 -10Z" fill="#fff8d7" opacity=".59" />
+      <path d="M0 147L560 197" stroke="#fff9e7" stroke-width="7" />
+      <path d="M0 221l199 -58 248 40 -148 42H0Z" fill="#72563f" opacity=".15" />
+      <g transform="translate(69 137)">
+        <g fill="#345745">
+          <path d="M0 0Q-50 -9 -40 -64Q0 -55 0 0M0 -10Q-28 -80 6 -103Q30 -62 0 -10M1 -6Q4 -66 51 -68Q47 -19 1 -6Z" />
+          <path fill="#75915a" d="M0 0Q-48 5 -55 -23Q-13 -30 0 0M0 0Q10 -41 43 -28Q35 -4 0 0" />
+        </g>
+        <path d="M-29 -6H29L21 46H-21Z" fill="url(#ceramic)" />
+        <ellipse cy="-6" rx="29" ry="5" fill="#813e28" />
+      </g>
+      <g id="desk-shape">
+        <use href="#stand" x="161" y="92" />
+        <use href="#stand" x="391" y="115" />
+        <path d="M150 100L403 125V130L150 105Z" fill="var(--metal)" />
+        <path id="tray" visibility="hidden" d="M245 104l102 10 -10 19 -90 -9Z" fill="var(--metal)" />
+        <path d="M130 79L201 51 494 77 421 109Z" fill="url(#wood)" />
+        <path d="M130 79L201 51 494 77 421 109Z" fill="url(#lines)" />
+        <path d="M130 79L421 109 494 77V89L421 121 130 91Z" fill="var(--timber)" />
+        <path d="M421 109L494 77V89L421 121Z" fill="#36220b" opacity=".32" />
+        <g transform="translate(214 72)">
+          <ellipse rx="22" ry="5" fill="#284541" />
+          <path d="M0 0V-37L32 -52" stroke="#284541" stroke-width="5" fill="none" />
+          <path d="M27 -52Q48 -70 57 -39L25 -32Z" fill="#c34f28" />
+          <path d="M25 -32l32 -7" stroke="#fff2bb" stroke-width="4" />
+        </g>
+        <path d="M270 78l38 -14 62 7 -36 16Z" fill="#263d3d" />
+        <path d="M272 75l35 -14 61 7 -34 14Z" fill="#f5efdb" />
+        <g id="riser" visibility="hidden" fill="var(--metal)">
+          <path d="M344 75V49L434 57V81h-8V62l-74 -7v20Z" />
+        </g>
+        <path d="M385 69h18l-2 17h-14Z" fill="#faf7e3" />
+        <ellipse cx="394" cy="69" rx="9" ry="3" fill="#65422d" />
+      </g>
+    </svg>
+  </div>
+  <div class="desk-controls">
+    <div class="row">
+      <strong>Studio Desk</strong>
+      <b id="desk-price" role="status">
+        $320
+      </b>
+    </div>
+    <div id="customize">
+      <div class="config">
+        {[
+          ['Width', '120 cm', '150 cm +$60'],
+          ['Surface', 'Oak', 'Walnut +$45'],
+          ['Frame', 'Ink', 'Ivory'],
+        ].map(([name, ...options]) => (
+          <label>
+            {name}
+            <select>
+              {options.map((x) => (
+                <option>{x}</option>
+              ))}
+            </select>
+          </label>
+        ))}
+      </div>
+      <div class="row extras">
+        <label>
+          <input type="checkbox" id="tray-choice" />
+          Cable tray +$20
+        </label>
+        <label>
+          <input type="checkbox" id="assembly" />
+          Assembly +$40
+        </label>
+      </div>
+      <button class="button button-primary" id="add-desk">
+        Add to Cart
+      </button>
+    </div>
+    <div hidden id="desk-cart">
+      <div class="row">
+        <label>
+          Quantity{' '}
+          <select id="units">
+            {[1, 2, 3, 4, 5].map((x) => (
+              <option>{x}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          <input id="stand-choice" type="checkbox" />
+          Monitor stand +$55
+        </label>
+      </div>
+      <progress aria-label="Free delivery at $400" max="400" value="320"></progress>
+      <small id="freight"></small>
+      <button class="button button-primary" id="review-desk">
+        Review Checkout
+      </button>
+    </div>
+    <div id="desk-summary" hidden>
+      <p id="order-detail"></p>
+      <button class="button button-primary" id="place-desk">
+        Simulate Payment
+      </button>
+    </div>
+    <p id="desk-done" hidden>
+      Test payment approved. The warehouse has the configuration and the customer record shows the order. No charge
+      was made.
+    </p>
+    <button id="edit-desk" hidden>
+      Back
+    </button>
+  </div>
+  <div class="order-ledger">
+    <strong>WooCommerce</strong>
+    <span id="ledger" role="status">
+      No order yet · 12 desks in stock
+    </span>
+  </div>
+</div>
+<script>
+  import gsap from 'gsap';
+  const desk = document.querySelector<HTMLElement>('#desk')!;
+  const el = (id: string) => desk.querySelector<HTMLElement>('#' + id)!;
+  const [width, finish, frame, qty] = desk.querySelectorAll('select');
+  const [tray, assembly, riser] = desk.querySelectorAll('input');
+  let stage = 0;
+  const money = (v: number) => '$' + v.toLocaleString('en-US');
+  function render() {
+    const unit =
+      320 +
+      width.selectedIndex * 60 +
+      finish.selectedIndex * 45 +
+      Number(tray.checked) * 20 +
+      Number(assembly.checked) * 40;
+    const count = stage ? Number(qty.value) : 1;
+    const sub = count * unit + Number(stage > 0 && riser.checked) * 55;
+    const shipping = sub >= 400 ? 0 : 30;
+    desk.style.setProperty('--timber', finish.selectedIndex ? '#80492e' : '#ca8e50');
+    desk.style.setProperty('--grain', finish.selectedIndex ? '#b57652' : '#f3cb93');
+    desk.style.setProperty('--metal', frame.selectedIndex ? '#fdf6df' : '#243332');
+    el('desk-shape').setAttribute('transform', width.selectedIndex ? 'translate(-51 0) scale(1.16 1)' : '');
+    el('tray').setAttribute('visibility', tray.checked ? 'visible' : 'hidden');
+    el('riser').setAttribute('visibility', stage && riser.checked ? 'visible' : 'hidden');
+    ['customize', 'desk-cart', 'desk-summary', 'desk-done'].forEach((id, i) => (el(id).hidden = i !== stage));
+    el('desk-price').textContent = (stage > 1 ? 'Total ' : '') + money(sub + (stage > 1 ? shipping : 0));
+    el('edit-desk').hidden = !stage;
+    el('edit-desk').textContent = stage === 3 ? 'Start Again' : 'Back';
+    desk.querySelector('progress')!.value = Math.min(400, sub);
+    el('freight').textContent = shipping
+      ? money(400 - sub) + ' to free delivery · Shipping $30'
+      : 'Free delivery on orders of $400+';
+    el('order-detail').textContent = [
+      count + ' × ' + width.value,
+      finish.value.split(' ')[0],
+      frame.value + ' frame',
+      tray.checked ? 'Cable tray' : '',
+      assembly.checked ? 'Assembly' : '',
+      riser.checked ? '1 stand' : '',
+      'Subtotal ' + money(sub),
+      'Shipping ' + money(shipping),
+      'Demo only · Tax excluded',
+    ]
+      .filter(Boolean)
+      .join(' · ');
+    el('ledger').textContent = [
+      'No order yet · 12 desks in stock',
+      'Cart · ' + count + (count === 1 ? ' desk' : ' desks') + ' · Stock unchanged',
+      'Awaiting payment · Stock unchanged',
+      'Processing · ' + (12 - count) + ' in stock · CRM updated',
+    ][stage];
+  }
+  function go(n: number) {
+    stage = n;
+    render();
+    desk.focus({ preventScroll: true });
+    desk.scrollIntoView({ block: 'nearest' });
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+      gsap.fromTo(el('ledger'), { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.35 });
+  }
+  desk.onchange = render;
+  el('viewport').onclick = () => {
+    const mobile = desk.classList.toggle('compact');
+    el('viewport').setAttribute('aria-pressed', String(mobile));
+    el('viewport').textContent = mobile ? 'Full width' : 'Mobile view';
+  };
+  el('add-desk').onclick = () => go(1);
+  el('review-desk').onclick = () => go(2);
+  el('place-desk').onclick = () => go(3);
+  el('edit-desk').onclick = () => {
+    if (stage === 3) {
+      desk.querySelectorAll('select').forEach((x) => (x.selectedIndex = 0));
+      desk.querySelectorAll('input').forEach((x) => (x.checked = false));
+      go(0);
+    } else go(stage - 1);
+  };
+  document.querySelector('#desk-help')!.addEventListener('click', () => {
+    width.selectedIndex = 0;
+    finish.selectedIndex = 0;
+    frame.selectedIndex = 0;
+    tray.checked = true;
+    assembly.checked = false;
+    qty.selectedIndex = 0;
+    riser.checked = false;
+    go(0);
+  });
+  render();
+</script>

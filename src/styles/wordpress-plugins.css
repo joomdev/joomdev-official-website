@@ -147,40 +147,6 @@
   .readout p {
     margin: 0.25rem 0 0;
   }
-  .switches {
-    display: flex;
-    gap: 0.55rem;
-    flex-wrap: wrap;
-    margin-bottom: 2rem;
-  }
-  .switches button {
-    border: 1px solid var(--color-border);
-    padding: 0.7rem 1.15rem;
-    background: white;
-    border-radius: var(--radius-pill);
-    font-size: var(--size-small);
-    color: var(--color-link-strong);
-    font-weight: 650;
-  }
-  .switches button[aria-pressed='true'] {
-    background: var(--color-primary);
-    border-color: transparent;
-    color: white;
-  }
-  .product-art {
-    background: var(--color-surface-tinted);
-    border-radius: var(--radius-card);
-    display: grid;
-    place-items: center;
-    aspect-ratio: 1.36;
-    overflow: hidden;
-  }
-  .product-art img {
-    width: 96%;
-    height: 100%;
-    object-fit: contain;
-    min-height: 0;
-  }
   .product-panel,
   .connection {
     margin-top: 1.75rem;

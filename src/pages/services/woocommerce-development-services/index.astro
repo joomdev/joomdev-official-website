@@ -1,0 +1,727 @@
+---
+import { Image } from 'astro:assets';
+import packing from '../../../assets/woocommerce/packing.png';
+import studio from '../../../assets/woocommerce/desk.png';
+import network from '../../../assets/woocommerce/store-network.svg?url';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ServiceBreadcrumbs from '../../../components/ServiceBreadcrumbs.astro';
+import ClientLogos from '../../../components/ClientLogos.astro';
+import CommercePlanner from '../../../components/CommercePlanner.astro';
+import DeskStore from '../../../components/DeskStore.astro';
+import WooCheckout from '../../../components/WooCheckout.astro';
+import PluginProducts from '../../../components/PluginProducts.astro';
+import RevenueCalculator from '../../../components/RevenueCalculator.astro';
+import LineIcon from '../../../components/LineIcon.astro';
+import StorePanel from '../../../components/StorePanel.astro';
+import ServiceTimeline from '../../../components/ServiceTimeline.astro';
+import ServiceFaq from '../../../components/ServiceFaq.astro';
+import ServiceContactLinks from '../../../components/ServiceContactLinks.astro';
+import ContactForm from '../../../components/ContactForm.astro';
+import Industries from '../../../components/Industries.astro';
+import Testimonials from '../../../components/Testimonials.astro';
+import { sitePath } from '../../../utils/site-path';
+import {
+  steps,
+  industries,
+  faq,
+  services,
+  goals,
+  issues,
+  funnel,
+  pluginRules,
+  migration,
+  models,
+} from '../../../data/woocommerce';
+import '../../../styles/woocommerce.css';
+const title = 'WooCommerce Development Services & Support';
+const description =
+  'Build, customize or fix your WooCommerce store with JoomDev. Get help with checkout errors, custom plugins, speed, migration and ongoing maintenance.';
+const url = 'https://www.joomdev.com/services/woocommerce-development-services/';
+const home = new URL('/', url).href;
+const contact = '#woocommerce-contact';
+const crumbs = [
+  ['Home', home],
+  ['Services', home + 'services/'],
+  ['WooCommerce Development', url],
+];
+const org = { '@id': home + '#organization' };
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', ...org, name: 'JoomDev', url: home },
+    { '@type': 'WebSite', '@id': home + '#website', url: home, publisher: org },
+    {
+      '@type': 'WebPage',
+      '@id': url,
+      url,
+      name: title,
+      description,
+      isPartOf: { '@id': home + '#website' },
+      mainEntity: { '@id': url + '#service' },
+      breadcrumb: { '@id': url + '#breadcrumb' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': url + '#breadcrumb',
+      itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+    },
+    {
+      '@type': 'Service',
+      '@id': url + '#service',
+      name: 'WooCommerce Development Services',
+      provider: org,
+      url,
+      description,
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': url + '#faq',
+      mainEntity: faq.map(([name, text]) => ({
+        '@type': 'Question',
+        name,
+        acceptedAnswer: { '@type': 'Answer', text },
+      })),
+    },
+  ],
+};
+const quotes = [
+  {
+    before: '',
+    highlight: 'I worked with Chetan Madaan, and he contacted us quickly,',
+    after: ' got to work right away and solved the issue that I had been trying to solve for a couple of weeks.',
+    name: 'Rob Adams',
+    attribution: 'Fueling My Dreams · Technical support',
+    source: url,
+  },
+  {
+    before: '',
+    highlight: 'Their attention doesn’t stop after project completion',
+    after: ', they stay with you and add real value to the process.',
+    name: 'Matthew Hildebrand',
+    attribution: 'Infinity Roofing · Ongoing support',
+    source: home + 'services/wordpress-website-maintenance-services/',
+  },
+  {
+    before: '',
+    highlight: 'The team brought our ideas to life',
+    after: ' and created the customized application that we only imagined in our minds.',
+    name: 'Alex Shvarts',
+    attribution: 'FundKite · Application development',
+    source: home + 'services/mobile-app-development-services/',
+  },
+];
+---
+
+<BaseLayout immersive {title} {description}>
+  <Fragment slot="head">
+    <link rel="icon" type="image/svg+xml" href={sitePath('/joomdev-logo.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title + ' | JoomDev'} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta
+      property="og:image"
+      content="https://www.joomdev.com/wp-content/uploads/2021/12/WooCommerce-Development-Services.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </Fragment>
+  <div class="commerce woo">
+    <noscript>
+      <style is:global>
+        .woo :is(.project, #scenario, .desk-controls, .desk-brand button, .payment-preview, #assistant) {
+          display: none;
+        }
+      </style>
+    </noscript>
+    <section class="ink woo-hero">
+      <div class="wrap-wide">
+        <ServiceBreadcrumbs current="WooCommerce Development" />
+        <div class="service-split">
+          <div>
+            <p class="type-label">Your Store. Your Rules. Built to Convert.</p>
+            <h1>
+              WooCommerce Development Services <em>and Support</em>
+            </h1>
+            <p class="type-lead">
+              Launch a store your team can manage, fix a checkout that’s costing you orders or add a feature your
+              plugins can’t handle. Tell us what’s getting in the way.
+            </p>
+            <div class="service-actions">
+              <a class="button button-primary" href={contact}>
+                Talk to a WooCommerce Developer
+              </a>
+              <a class="button button-secondary" href="#store-fixes">
+                Get Help With My Store
+              </a>
+            </div>
+            <p>
+              <a href="#woo-services">Explore Development Services</a>
+            </p>
+          </div>
+          <DeskStore />
+        </div>
+      </div>
+    </section>
+    <ClientLogos />
+    <PluginProducts introduction="Our team built these Mighty Themes plugins for everyday tasks, from selling bundles to rewarding reviews. That experience helps us spot when a small change to a plugin you already own could save you the cost of a new one." />
+    <section class="service-section ink woo-fit">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2>
+            When Does <em>WooCommerce Make Sense?</em>
+          </h2>
+          <p class="type-lead">
+            A print shop sells by size, paper and quantity. A retailer offers different prices to trade buyers.
+            Both need a store that can quote the right price without a phone call.
+          </p>
+          <p>
+            WooCommerce lets you keep your site and store together in WordPress, choose your hosting and decide how
+            orders reach your team.
+          </p>
+          <p>
+            We’ll help you weigh the cost of hosting, extensions and upkeep against the time you spend doing that
+            work by hand.
+          </p>
+          <div class="service-actions">
+            <a href={sitePath('/services/wordpress-development-services/')}>WordPress development</a>
+            <a href={home + 'services/e-commerce-development-services/'}>Compare eCommerce services</a>
+          </div>
+        </div>
+        <img
+          src={network}
+          width="560"
+          height="390"
+          alt="WooCommerce connects product choices with payments, inventory and customer records"
+          loading="lazy"
+        />
+      </div>
+    </section>
+    <section id="planner" class="service-section wash">
+      <div class="wrap-wide">
+        <header class="section-heading">
+          <h2 class="heading-accent">
+            What Should Your <em>Store Do?</em>
+          </h2>
+          <p>Pick your priority and the changes you need. You can edit the details in the inquiry form.</p>
+        </header>
+        <CommercePlanner {goals} {contact} service="WooCommerce development" />
+      </div>
+    </section>
+    <section class="service-section section-motif" id="woo-services">
+      <div class="wrap-wide">
+        <header class="section-heading">
+          <h2 class="heading-accent">
+            WooCommerce Development <em>Services</em>
+          </h2>
+          <p>Start with a single repair, a new storefront or a feature your current extensions can’t handle.</p>
+        </header>
+        <div class="card-grid woo-services">
+          {(
+            [
+              ['store', 'Build Your Store'],
+              ['plug', 'Extend WooCommerce'],
+              ['speed', 'Improve and Maintain'],
+            ] as const
+          ).map(([icon, name], i) => (
+            <article>
+              <LineIcon name={icon} />
+              <h3>{name}</h3>
+              <ServiceFaq items={services.slice(i * 4, i * 4 + 4)} />
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="service-section ink" id="store-fixes">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2>
+            What’s Going Wrong <em>With Your WooCommerce Store?</em>
+          </h2>
+          <p class="type-lead">
+            Customers can’t pay? Orders have stopped reaching your inbox? You don’t have to work out why before you
+            ask for help.
+          </p>
+          <p>
+            We’ll try to reproduce the issue, explain what needs fixing and discuss the cost before making changes.
+            You can start with a one-time repair.
+          </p>
+        </div>
+        <div class="repair">
+          <label for="issue">What’s happening?</label>
+          <select id="issue">
+            <option value="">Choose the closest match</option>
+            {issues.map(([name, hint]) => (
+              <option data-hint={hint}>{name}</option>
+            ))}
+          </select>
+          <p id="issue-hint" role="status">
+            If sales have stopped, tell us when and whether all customers are affected.
+          </p>
+          <a
+            class="button button-soft"
+            id="request-fix"
+            data-interest="WooCommerce troubleshooting"
+            href={contact}
+          >
+            Request a Store Fix
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="service-section wash">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2 class="heading-accent">
+            Custom WooCommerce <em>Plugin Development</em>
+          </h2>
+          <p>
+            A food distributor sells in cases of six. When a restaurant orders seven jars, someone has to call
+            back, change the quantity and send a new invoice.
+          </p>
+          <p>
+            A plugin can show the case size and correct price while the buyer orders. We’ll check whether your
+            current plugin can do that before quoting a custom build.
+          </p>
+          <p>
+            If you sell a plugin yourself, we can add features, fix bugs and test new releases for your customers.
+          </p>
+          <a href={sitePath('/services/wordpress-plugin-development-services/')}>
+            See how we build WordPress plugins
+          </a>
+          <div class="service-actions">
+            <a href={contact} class="button button-primary" data-interest="Custom WooCommerce plugin">
+              Discuss My Plugin
+            </a>
+          </div>
+        </div>
+        <div class="logic" data-switch>
+          <div class="switches" role="group" aria-label="Plugin rules" data-controls hidden>
+            {pluginRules.map(([name]) => (
+              <button data-switch-key>{name}</button>
+            ))}
+          </div>
+          {pluginRules.map(([, heading, ...flow]) => (
+            <div data-switch-panel>
+              <h3>{heading}</h3>
+              <ol>
+                {flow.map((copy, i) => (
+                  <li>
+                    <strong>{['Plugin Rule', 'Storefront and Admin', 'Connected System'][i]}</strong>
+                    <br />
+                    {copy}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="service-section buyer">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2 class="heading-accent">
+            WooCommerce Checkout <em>Built Around the Buyer</em>
+          </h2>
+          <p class="type-lead">
+            A bakery needs a pickup time for a birthday cake. Asking that customer for a shipping address just gets
+            in the way.
+          </p>
+          <p>
+            Try the buyer options to see which questions can disappear. Before changing your checkout, we make sure
+            customers can still pay, choose delivery and receive confirmation.
+          </p>
+          <a href={contact} data-interest="Custom WooCommerce checkout" class="button button-primary">
+            Customize My Checkout
+          </a>
+        </div>
+        <WooCheckout />
+      </div>
+    </section>
+    <section class="service-section wash">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2 class="heading-accent">
+            Where Does a Shopper <em>Get Stuck?</em>
+          </h2>
+          <p>
+            If mobile shoppers reach the cart but rarely finish paying, the problem could be a surprise shipping
+            charge, a hard-to-tap button or a card error. We follow those orders to see which change is worth
+            testing.
+          </p>
+          <h3>Make the Full Price Clear</h3>
+          <p>
+            In the desk example, buyers can see what a cable tray adds before they commit. For your store, we’d
+            compare completed purchases, returns and profit per order to see whether an offer pays for itself.
+          </p>
+          <a href="#desk">Configure a Desk and Try the Cart</a>
+        </div>
+        <StorePanel kind="funnel" items={funnel} />
+      </div>
+    </section>
+    <section class="service-section ink">
+      <div class="wrap-wide">
+        <header class="section-heading">
+          <h2>
+            What Could a Change in <em>Order Value Mean?</em>
+          </h2>
+          <p>
+            Use your own numbers to compare conversion rate and average order value at the same monthly traffic.
+          </p>
+        </header>
+        <RevenueCalculator />
+        <p>
+          These example estimates exclude tax, advertising, refunds, discounts and stock limits. They don’t predict
+          sales or profit.
+        </p>
+        <a class="button button-soft" href={contact} id="growth">
+          Review My Store’s Sales Funnel
+        </a>
+      </div>
+    </section>
+    <section class="service-section">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2 class="heading-accent">
+            Shopify to WooCommerce <em>Migration</em>
+          </h2>
+          <p class="type-lead">
+            A customer places an order on Friday. You switch stores over the weekend. Can your team still find that
+            order and issue a refund on Monday?
+          </p>
+          <p>
+            We test the move on a private copy first. You can check your bestsellers, try a discount and trace an
+            order through shipping and refunds before the domain changes.
+          </p>
+          <p>
+            We flag subscriptions, gift cards, saved payments, passwords and reviews that need extra work. At
+            launch we bring across recent orders, check tax and shipping, and monitor redirects. Downtime and
+            ranking changes are still possible.
+          </p>
+          <div class="service-actions">
+            <a class="button button-primary" href={contact} data-interest="WooCommerce migration">
+              Plan My Migration
+            </a>
+          </div>
+          <p>
+            <a href={sitePath('/services/shopify-development-services/')}>
+              Prefer to improve your existing Shopify store?
+            </a>
+          </p>
+        </div>
+        <StorePanel kind="migration" items={migration} />
+      </div>
+    </section>
+    <section class="service-section wash model-story">
+      <div class="wrap-wide service-split">
+        <div class="packing">
+          <Image
+            src={packing}
+            alt="Packing a clothing order at a fulfillment bench"
+            widths={[420, 760, 1080]}
+            sizes="(max-width:800px) 92vw, 44vw"
+            format="webp"
+            loading="lazy"
+          />
+          <div>
+            <LineIcon name="layers" />
+            <div>
+              <b>Wholesale Order</b>
+              <p>4 cases × 12 pieces</p>
+            </div>
+            <strong>48 units</strong>
+          </div>
+        </div>
+        <div>
+          <h2 class="heading-accent">
+            Beyond a <em>Standard Store</em>
+          </h2>
+          <p>
+            Your distributor orders by the case. Your warehouse counts individual pieces. We make sure both sides
+            see the quantity they need.
+          </p>
+          <ServiceFaq items={models} />
+          <p>
+            Connect your store to a <a href={home + 'services/crm-consulting-services/'}>CRM</a>, warehouse or
+            fulfillment partner through{' '}
+            <a href={sitePath('/services/wordpress-development-services/#wp-integrations')}>
+              WordPress API integrations
+            </a>
+            .
+          </p>
+        </div>
+      </div>
+    </section>
+    <section class="service-section ink shopping-guide">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2>
+            Help Shoppers Find <em>What Fits</em>
+          </h2>
+          <p class="type-lead">
+            A shopper with 130 cm of wall space needs a desk that fits, a place for cables and a price that
+            includes delivery.
+          </p>
+          <p>
+            We connect an AI shopping assistant to your catalog so it can check measurements, stock and price
+            together. If a detail is missing, it hands the question to your team.
+          </p>
+          <p>We agree on usage costs and which customer details the assistant can access before it goes live.</p>
+          <a href={sitePath('/services/ai-integrations/')}>Explore WooCommerce AI integrations</a>
+        </div>
+        <div id="assistant">
+          <Image
+            src={studio}
+            alt="An oak writing desk with a black steel frame and cable tray"
+            widths={[420, 760, 1080]}
+            sizes="(max-width:800px) 92vw, 50vw"
+            format="webp"
+            loading="lazy"
+          />
+          <div class="advice">
+            <strong>Forma Shopping Assistant</strong>
+            <p>I have 130 cm of space and $350 before shipping. Which desk keeps cables out of sight?</p>
+            <button id="recommend" class="button button-soft">
+              Find My Desk
+            </button>
+            <div id="desk-answer" hidden>
+              <b>Studio Desk · $340</b>
+              <p>
+                The 120 cm oak desk leaves 10 cm to spare. With the $20 cable tray and $30 delivery, your total is
+                $370. The 150 cm model is too wide.
+              </p>
+              <button id="desk-help" class="button button-soft">
+                Try This Configuration
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="service-section">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2 class="heading-accent">
+            WooCommerce Support <em>and Maintenance</em>
+          </h2>
+          <p>
+            Before a big sale, you want to know that discount codes work, stock counts are accurate and the first
+            rush of orders won’t bring checkout to a halt.
+          </p>
+          <p>
+            Our{' '}
+            <a href={sitePath('/services/wordpress-website-maintenance-services/')}>WordPress maintenance team</a>{' '}
+            can test changes on a copy of your store, monitor for problems and help with recovery. We agree on
+            coverage and response times before you choose a plan.
+          </p>
+          <h3>WooCommerce Speed Optimization</h3>
+          <p>
+            We time the steps customers take, from opening a collection to placing an order. If the slowdown starts
+            when they choose shipping, that’s where we investigate first.
+          </p>
+          <p>
+            <a id="ongoing" href="#planner">
+              Plan Ongoing Support
+            </a>
+          </p>
+        </div>
+        <div class="health">
+          <div class="health-card">
+            <strong>Store Health · Example</strong>
+            <p>Mobile product images</p>
+            <div>
+              Before <meter min="0" max="1500" value="1500" aria-label="Original image weight"></meter> 1.5 MB
+            </div>
+            <div>
+              Resized <meter min="0" max="1500" value="300" aria-label="Resized image weight"></meter> 300 KB
+            </div>
+            <small>Checkout test passed · Backup restore due</small>
+          </div>
+          <ServiceFaq
+            items={[
+              [
+                'Slow Pages and Checkout',
+                'We check images, hosting and plugins, then repeat the same purchase on the same device to see what changed.',
+              ],
+              [
+                'Cart and Account Problems',
+                'We check that customers see their own items and current prices, even when other pages load from saved copies.',
+              ],
+              [
+                'Order History and Growth',
+                'As order volume grows, we check that your payment and shipping tools work with WooCommerce’s newer order storage system (HPOS).',
+              ],
+              [
+                'Updates and Security',
+                'We test updates on a separate copy and check who can change prices, view orders or issue refunds.',
+              ],
+              [
+                'Backups and Recovery',
+                'An old backup can leave out recent orders. We check for sales made since the backup before restoring the store.',
+              ],
+            ]}
+          />
+        </div>
+      </div>
+    </section>
+    <section class="service-section wash">
+      <div class="wrap-wide service-split">
+        <div>
+          <header class="sticky-heading">
+            <h2 class="heading-accent">
+              How We Build <em>Your Store</em>
+            </h2>
+            <p>
+              You know your customers. We’ll turn what you tell us about one typical purchase into a plan you can
+              review before work starts.
+            </p>
+          </header>
+        </div>
+        <ServiceTimeline {steps} />
+      </div>
+    </section>
+    <Industries
+      title="WooCommerce by Industry"
+      description="See how the buying rules could change for your customers."
+      useCases={industries}
+      contactHref={contact}
+    />
+    <section class="service-section">
+      <div class="wrap-wide">
+        <header class="section-heading">
+          <h2 class="heading-accent">
+            How Much Will Your <em>WooCommerce Project Cost?</em>
+          </h2>
+          <p>
+            Adding a pickup date to an existing checkout is a smaller job than building a wholesale store linked to
+            warehouse stock. The estimate depends on what you already have, what needs changing and how many
+            systems need to work together.
+          </p>
+          <p>
+            We separate development fees from recurring costs such as hosting, licenses and support. If we uncover
+            extra work, we’ll explain the options and cost before going ahead.
+          </p>
+        </header>
+        <div class="card-grid terms">
+          {[
+            [
+              'One-Time Fix',
+              'Get a specific problem fixed without committing to monthly support.',
+              'Request a Fix',
+            ],
+            [
+              'Store or Plugin Build',
+              'Share an example order and target date. We’ll outline the work needed for launch.',
+              'Estimate My Build',
+            ],
+            [
+              'Dedicated WooCommerce Developer',
+              'Work with a developer who can get to know your store and tackle changes as they come up.',
+              'Discuss Availability',
+            ],
+            [
+              'Ongoing Support',
+              'Plan updates, regular checkout tests and extra help ahead of busy sales periods.',
+              'Plan Maintenance',
+            ],
+          ].map(([name, copy, cta]) => (
+            <article class="content-card">
+              <h3>{name}</h3>
+              <p>{copy}</p>
+              <a href={contact} data-interest={name} class="button button-primary">
+                {cta}
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+    <Testimonials
+      {quotes}
+      showVideo={false}
+      description="Clients describe JoomDev’s technical support and application development work."
+    />
+    <section class="service-section">
+      <div class="wrap-wide service-split">
+        <div>
+          <header class="sticky-heading">
+            <h2 class="heading-accent">
+              WooCommerce Development <em>FAQs</em>
+            </h2>
+            <h3>Related Resources</h3>
+            <p>
+              <a href={home + 'ways-to-optimize-your-website-for-higher-conversion/'}>
+                Improving Website Conversion
+              </a>
+            </p>
+            <p>
+              <a href={home + 'impacts-of-a-slow-website/'}>How Slow Pages Affect a Business</a>
+            </p>
+            <p>
+              <a href={home + 'services/business-process-automation/'}>Business Process Automation</a>
+            </p>
+            <p>
+              <a href={home + 'case-studies/transformed-the-new-utilitys-website/'}>
+                WordPress Case Study · The New Utility
+              </a>
+            </p>
+          </header>
+        </div>
+        <ServiceFaq items={faq} />
+      </div>
+    </section>
+    <section class="service-section ink" id="woocommerce-contact" tabindex="-1">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2>
+            What Can We <em>Help You With?</em>
+          </h2>
+          <p class="type-lead">“Our customers can pay, but the order still shows as unpaid. Can you help?”</p>
+          <p>
+            That’s enough to start. For a repair, include the public page and what happened. For a new store or
+            feature, tell us what you sell and how you’d like customers to order.
+          </p>
+          <p>We’ll explain the options, what the work could cost and what happens next.</p>
+          <p>Leave passwords, payment details, API keys and private customer records out of the form.</p>
+          <p id="selection" role="status"></p>
+          <a href="#planner">Choose Your Requirements</a>
+          <ServiceContactLinks />
+        </div>
+        <ContactForm instanceId="woo" loading="lazy" />
+      </div>
+    </section>
+  </div>
+  <script>
+    import { setupSwitches } from '../../../utils/product-switch';
+    import { goals } from '../../../data/woocommerce';
+    import { setupPlanner } from '../../../utils/commerce-planner';
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href]')) {
+      if (link.getAttribute('href')?.startsWith('#') || !['http:', 'https:'].includes(link.protocol)) continue;
+      link.target = '_blank';
+      link.relList.add('noopener', 'noreferrer');
+      link.setAttribute('aria-description', 'Opens in a new tab');
+    }
+    setupPlanner(goals);
+    const issue = document.querySelector<HTMLSelectElement>('#issue')!;
+    const hint = document.getElementById('issue-hint')!;
+    const initial = hint.textContent;
+    const repair = document.getElementById('request-fix')!;
+    function updateIssue() {
+      hint.textContent = issue.selectedOptions[0].dataset.hint ?? initial;
+      repair.dataset.interest = issue.value ? 'Fix my store · ' + issue.value : 'WooCommerce troubleshooting';
+    }
+    issue.onchange = updateIssue;
+    updateIssue();
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+    setupSwitches('.woo [data-switch]');
+    const recommend = document.getElementById('recommend')!;
+    recommend.onclick = () => {
+      recommend.hidden = true;
+      document.getElementById('desk-answer')!.hidden = false;
+      document.getElementById('desk-help')!.focus();
+    };
+    new ResizeObserver(() => ScrollTrigger.refresh()).observe(document.querySelector('.woo')!);
+  </script>
+</BaseLayout>

@@ -20,9 +20,9 @@ const icons = ['payment', 'layers', 'store', 'people'] as const;
         </select>
       </label>
       <div class="route">
-        <b>WooCommerce</b>
+        <b>{items[0][0].split(' to ')[0]}</b>
         <span aria-hidden="true">→</span>
-        <b>Shopify</b>
+        <b>{items[0][0].split(' to ')[1]}</b>
       </div>
     </>
   ) : (
