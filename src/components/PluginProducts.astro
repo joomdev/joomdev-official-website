@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import elementor from '../assets/plugins/elementor.png';
+import bundles from '../assets/plugins/bundles.png';
+import reviews from '../assets/plugins/reviews.png';
+const products = [
+  {
+    key: 'Product Bundles',
+    name: 'Mighty Frequently Bought Together for WooCommerce',
+    image: bundles,
+    alt: 'WooCommerce product page offering related items with a hoodie',
+    copy: 'Store owners could choose which accessories to pair with a product and set a discount based on quantity or spend. Shoppers could add the bundle to their cart in one step.',
+    repo: 'mighty-frequently-bought-together',
+  },
+  {
+    key: 'Elementor Widgets',
+    name: 'Mighty Addons for Elementor',
+    image: elementor,
+    alt: 'Mighty Addons widget picker and Before After image settings in Elementor',
+    copy: 'We created Elementor widgets that editors could configure without writing code. The Before After widget let them place two images in one frame so visitors could slide between them.',
+    repo: 'Mighty-Addons',
+  },
+  {
+    key: 'Review Coupons',
+    name: 'Mighty Review For Discount',
+    image: reviews,
+    alt: 'Mighty Review For Discount settings in WooCommerce with coupon options',
+    copy: 'Merchants could choose how many reviews triggered a coupon and which products qualified. The plugin handled reminder emails and coupon delivery.',
+    repo: 'mighty-review-for-discount',
+  },
+];
+---
+
+<section class="service-section" id="plugin-products">
+  <div class="wrap-wide">
+    <header class="section-heading">
+      <h2 class="heading-accent">
+        WordPress Products <em>We’ve Built</em>
+      </h2>
+      <p class="type-lead">
+        Our team built these Mighty Themes plugins to help store owners sell related products, reward reviews and
+        give editors more control over Elementor pages.
+      </p>
+    </header>
+    <div data-switch>
+      <div class="switches" data-controls hidden role="group" aria-label="Product examples">
+        {products.map((p) => (
+          <button data-switch-key>{p.key}</button>
+        ))}
+      </div>
+      {products.map((p) => (
+        <article class="product-panel service-split" data-switch-panel>
+          <div class="product-art">
+            <Image
+              src={p.image}
+              alt={p.alt}
+              format="webp"
+              widths={[320, p.image.width]}
+              sizes="(max-width:800px) 80vw, 40vw"
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <p class="type-label">Mighty Themes</p>
+            <h3>{p.name}</h3>
+            <p>{p.copy}</p>
+            <a
+              class="type-label"
+              href={'https://github.com/joomdev/' + p.repo}
+              aria-label={'View on GitHub — ' + p.name}
+            >
+              View on GitHub
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

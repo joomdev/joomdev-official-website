@@ -1,0 +1,201 @@
+---
+import { Image } from 'astro:assets';
+import mark from '../assets/plugins/wordpress-mark-white.png';
+import LineIcon from './LineIcon.astro';
+import { requirements, modules } from '../data/wordpress-plugins';
+interface Props {
+  hero?: boolean;
+}
+const { hero = false } = Astro.props;
+---
+
+{hero ? (
+  <div class="orbit" data-switch>
+    <div class="network">
+      <svg class="wires" aria-hidden="true" viewBox="0 0 500 280" preserveAspectRatio="none">
+        {[28, 140, 252].flatMap((y) =>
+          [0, 1].map((side) => (
+            <path
+              d={`M250 140 C${side ? 330 : 170} 140 ${side ? 290 : 210} ${y} ${side ? 425 : 75} ${y}`}
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+          )),
+        )}
+      </svg>
+      <Image
+        class="core"
+        src={mark}
+        alt="WordPress"
+        width={240}
+        height={240}
+        format="webp"
+        quality={100}
+        loading="eager"
+      />
+      {modules.map(([icon, name], i) => (
+        <button type="button" data-switch-key aria-pressed={i === 0}>
+          <LineIcon name={icon} />
+          {name}
+        </button>
+      ))}
+    </div>
+    <div class="readout" aria-live="polite">
+      {modules.map(([, , name, text], i) => (
+        <div data-switch-panel hidden={i !== 0}>
+          <strong>{name}</strong>
+          <p>{text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+) : (
+  <section id="plugin-builder" class="service-section plugin-tint">
+    <div class="wrap-wide service-split">
+      <div>
+        <h2 class="heading-accent">
+          What Do You Want <em>WordPress to Do?</em>
+        </h2>
+        <p class="type-lead">
+          When a student pays for a course, should they get instant access? Should your sales team see the
+          enrollment in your CRM?
+        </p>
+        <p>
+          Pick the features you need and we’ll add them to your inquiry. You can describe any special rules before
+          sending it.
+        </p>
+        <a href="#plugin-contact">Describe a different workflow</a>
+      </div>
+      <div class="content-card builder" hidden>
+        <label for="plugin-type">What are you working on?</label>
+        <select id="plugin-type">
+          {requirements.map(([name], i) => (
+            <option value={i}>{name}</option>
+          ))}
+        </select>
+        {requirements.map(([, ...features], i) => (
+          <fieldset hidden={i !== 0}>
+            <legend>Choose one or more features</legend>
+            {features.map((feature) => (
+              <label>
+                <input type="checkbox" value={feature} />
+                {feature}
+              </label>
+            ))}
+          </fieldset>
+        ))}
+        <div class="diagram" aria-live="polite">
+          <span>WordPress</span>
+          <div></div>
+        </div>
+        <a class="button button-primary" href="#plugin-contact" data-brief>
+          Discuss This Plugin
+        </a>
+      </div>
+      <noscript>
+        <a href="#plugin-contact" class="type-label">
+          Send your website type and feature list
+        </a>
+      </noscript>
+    </div>
+  </section>
+)}
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  document.querySelectorAll<HTMLElement>('.plugin-page [data-switch]').forEach((root) => {
+    const keys = root.querySelectorAll<HTMLButtonElement>('[data-switch-key]');
+    const panels = root.querySelectorAll<HTMLElement>('[data-switch-panel]');
+    const paths = root.querySelectorAll<SVGPathElement>('.wires path');
+    function activate(index: number, animate = true) {
+      keys.forEach((btn, i) => btn.setAttribute('aria-pressed', String(index === i)));
+      panels.forEach((panel, i) => (panel.hidden = index !== i));
+      paths.forEach((path, i) => path.classList.toggle('lit', i === index));
+      if (animate && motion.matches) {
+        const panel = panels[index];
+        const items = panel.querySelectorAll('li');
+        gsap.fromTo(
+          items.length ? items : panel,
+          { opacity: 0.4, y: 6 },
+          { opacity: 1, y: 0, stagger: 0.09, duration: 0.28, overwrite: true },
+        );
+        const wire = paths[index];
+        if (wire)
+          gsap.fromTo(
+            wire,
+            { strokeDasharray: wire.getTotalLength(), strokeDashoffset: wire.getTotalLength() },
+            { strokeDashoffset: 0, duration: 0.45, overwrite: true },
+          );
+      }
+    }
+    keys.forEach((btn, i) => {
+      btn.onclick = () => activate(i);
+      if (paths.length)
+        btn.onpointerenter = (e) => {
+          if (e.pointerType === 'mouse') activate(i);
+        };
+    });
+    activate(0, paths.length > 0);
+    root.querySelector<HTMLElement>('[data-controls]')?.removeAttribute('hidden');
+  });
+  const builder = document.querySelector<HTMLElement>('#plugin-builder .builder')!;
+  const type = builder.querySelector('select')!;
+  const sets = builder.querySelectorAll('fieldset');
+  const brief = builder.querySelector<HTMLAnchorElement>('[data-brief]')!;
+  function draw() {
+    sets.forEach((group, i) => (group.hidden = i !== type.selectedIndex));
+    const values = Array.from(
+      sets[type.selectedIndex].querySelectorAll<HTMLInputElement>('input:checked'),
+      (input) => input.value,
+    );
+    const target = builder.querySelector('.diagram div')!;
+    target.replaceChildren(
+      ...(values.length ? values : ['Select a feature above']).map((value) => {
+        const el = document.createElement('span');
+        el.textContent = value;
+        return el;
+      }),
+    );
+    brief.dataset.brief = [type.selectedOptions[0].text, ...values].join(' · ');
+    brief.textContent = values.length ? 'Discuss This Plugin' : 'Help Me Choose Features';
+  }
+  builder.hidden = false;
+  builder.onchange = draw;
+  draw();
+  const frame = document.querySelector<HTMLIFrameElement>('#plugin-contact iframe')!;
+  const selected = document.querySelector<HTMLElement>('#plugin-selection')!;
+  let editing = false;
+  window.addEventListener('blur', () => {
+    if (document.activeElement === frame) editing = true;
+  });
+  document.querySelectorAll<HTMLAnchorElement>('[data-brief]').forEach((link) =>
+    link.addEventListener('click', (event) => {
+      const message = 'WordPress plugin development · ' + link.dataset.brief;
+      if (selected.textContent === message) return;
+      if (editing && !confirm('Changing the brief reloads the form and clears your entries. Continue?')) {
+        event.preventDefault();
+        return;
+      }
+      const src = new URL(frame.src);
+      src.searchParams.set('project_requirements', message + ' · ' + location.origin + location.pathname);
+      selected.textContent = message;
+      editing = false;
+      frame.src = src.href;
+    }),
+  );
+  const scenarios = document.querySelector<HTMLSelectElement>('#test-scenario')!;
+  scenarios.parentElement!.hidden = false;
+  scenarios.onchange = () => {
+    document.querySelectorAll<HTMLDetailsElement>('.matrix details').forEach((item) => {
+      item.hidden = !!scenarios.value && !item.dataset.cases!.split(' ').includes(scenarios.value);
+      item.open = !!scenarios.value && !item.hidden;
+    });
+  };
+  const observer = new ResizeObserver(() => ScrollTrigger.refresh());
+  document
+    .querySelectorAll('.plugin-page [data-switch],#plugin-builder,.plugin-page .tech-stack')
+    .forEach((el) => observer.observe(el));
+</script>

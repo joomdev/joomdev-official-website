@@ -1,0 +1,471 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ServiceBreadcrumbs from '../../../components/ServiceBreadcrumbs.astro';
+import ClientLogos from '../../../components/ClientLogos.astro';
+import PluginProducts from '../../../components/PluginProducts.astro';
+import PluginLab from '../../../components/PluginLab.astro';
+import ServiceTimeline from '../../../components/ServiceTimeline.astro';
+import ServiceFaq from '../../../components/ServiceFaq.astro';
+import ServiceContactLinks from '../../../components/ServiceContactLinks.astro';
+import ContactForm from '../../../components/ContactForm.astro';
+import Industries from '../../../components/Industries.astro';
+import Testimonials from '../../../components/Testimonials.astro';
+import LineIcon from '../../../components/LineIcon.astro';
+import { sitePath } from '../../../utils/site-path';
+import { start as carePrice } from '../../../data/wordpress-maintenance';
+import { publishedPage } from '../../../data/wordpress';
+import { url, steps, industries, faq, faqGroups, layers, flows, checks } from '../../../data/wordpress-plugins';
+import '../../../styles/wordpress-plugins.css';
+const title = 'Custom WordPress Plugin Development Services';
+const description =
+  'Hire JoomDev to build a custom WordPress plugin, add features to an existing plugin or extend WooCommerce. See our work and request an estimate.';
+const parent = { name: 'WordPress Development', path: new URL(publishedPage).pathname };
+const home = new URL('/', url).href;
+const path = sitePath(parent.path);
+const crumbs = [
+  ['Home', home],
+  ['Services', home + 'services/'],
+  [parent.name, publishedPage],
+  ['Plugin Development', url],
+];
+const org = { '@id': home + '#organization' };
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', ...org, name: 'JoomDev', url: home },
+    { '@type': 'WebSite', '@id': home + '#website', url: home, publisher: org },
+    {
+      '@type': 'WebPage',
+      '@id': url,
+      url,
+      name: title,
+      description,
+      isPartOf: { '@id': home + '#website' },
+      mainEntity: { '@id': url + '#service' },
+      breadcrumb: { '@id': url + '#breadcrumb' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': url + '#breadcrumb',
+      itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+    },
+    {
+      '@type': 'Service',
+      '@id': url + '#service',
+      name: 'Custom WordPress Plugin Development Services',
+      provider: org,
+      url,
+      description,
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': url + '#faq',
+      mainEntity: faq.map(([name, text]) => ({
+        '@type': 'Question',
+        name,
+        acceptedAnswer: { '@type': 'Answer', text },
+      })),
+    },
+  ],
+};
+const quotes = [
+  {
+    before: '',
+    highlight: 'I worked with Chetan Madaan, and he contacted us quickly,',
+    after: ' got to work right away and solved the issue that I had been trying to solve for a couple of weeks.',
+    name: 'Rob Adams',
+    attribution: 'Fueling My Dreams · Technical support',
+    source: url,
+  },
+  {
+    before: '',
+    highlight: 'Their attention doesn’t stop after project completion',
+    after: ', they stay with you and add real value to the process.',
+    name: 'Matthew Hildebrand',
+    attribution: 'Infinity Roofing · Ongoing support',
+    source: home + 'services/wordpress-website-maintenance-services/',
+  },
+  {
+    before: '',
+    highlight: 'The team brought our ideas to life',
+    after: ' and created the customized application that we only imagined in our minds.',
+    name: 'Alex Shvarts',
+    attribution: 'FundKite · Application development',
+    source: home + 'services/mobile-app-development-services/',
+  },
+];
+const guides = [
+  ['Troubleshoot WordPress Errors', 'common-wordpress-errors-and-how-to-fix-them'],
+  ['Review WordPress Security', 'secure-wordpress-site'],
+  ['Compare Schema Plugins', 'best-schema-wordpress-plugins'],
+];
+const care = sitePath('/services/wordpress-website-maintenance-services/');
+const ai = sitePath('/services/ai-integrations/');
+const commerce = home + 'services/woocommerce-development-services/';
+const environments = [
+  'store editor network',
+  'store',
+  'editor',
+  'network',
+  'store editor network',
+  'store editor network',
+];
+const contact = '#plugin-contact';
+---
+
+<BaseLayout immersive {title} {description}>
+  <Fragment slot="head">
+    <link rel="icon" type="image/svg+xml" href={sitePath('/joomdev-logo.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title + ' | JoomDev'} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta
+      property="og:image"
+      content="https://www.joomdev.com/wp-content/uploads/2021/12/WordPress-Plugin-Development-Services.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </Fragment>
+  <div class="plugin-page">
+    <header class="plugin-hero plugin-dark">
+      <div class="wrap-wide">
+        <ServiceBreadcrumbs current="Plugin Development" {parent} />
+        <div class="service-split">
+          <div>
+            <p class="type-label">WooCommerce · Elementor · Custom Integrations</p>
+            <h1>
+              Custom WordPress <em>Plugin Development</em> Services
+            </h1>
+            <p class="type-lead">
+              Need to send WooCommerce orders to your warehouse or add a rule to your booking calendar? We can
+              extend the plugin you already use, build one for your site or develop a product you can sell.
+            </p>
+            <div class="service-actions">
+              <a class="button button-primary" href={contact} data-brief="Project estimate">
+                Get a Plugin Estimate
+              </a>
+              <a class="button button-secondary" href="#plugin-products">
+                See Plugins We’ve Built
+              </a>
+            </div>
+          </div>
+          <PluginLab hero />
+        </div>
+      </div>
+    </header>
+    <ClientLogos />
+    <PluginProducts />
+    <section class="service-section plugin-dark">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2>
+            One Website or <em>a Plugin You Sell?</em>
+          </h2>
+          <p class="type-lead">
+            Who sets the delivery rules? That’s the first question we’d ask before building a date picker for
+            WooCommerce.
+          </p>
+          <a href={path}>Explore WordPress development services</a>
+        </div>
+        <div class="paths">
+          <article>
+            <LineIcon name="layout" />
+            <h3>Custom Plugin for One Store</h3>
+            <p>
+              If your warehouse closes at noon on Friday, a customer ordering that afternoon should see the next
+              available delivery date. We build that cutoff into checkout and show the chosen date on the order.
+            </p>
+          </article>
+          <article>
+            <LineIcon name="layers" />
+            <h3>Commercial WordPress Plugin</h3>
+            <p>
+              Merchants need to set their own holidays, time zones and cutoff times. We design the settings screen
+              and test that an update keeps each store’s rules intact.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <PluginLab />
+    <section class="service-section section-motif">
+      <div class="wrap-wide service-split">
+        <div class="sticky-heading">
+          <h2 class="heading-accent">
+            WordPress Plugin <em>Customization</em>
+          </h2>
+          <p class="type-lead">
+            Your booking plugin works well, except it lets customers book for tomorrow when your team needs two
+            working days’ notice. Do you need to replace it?
+          </p>
+          <p>
+            Often, a setting or a small add-on will do. We check what the plugin already supports, then look for a
+            way to add your rule without editing the vendor’s files.
+          </p>
+          <p>
+            We’d test a Friday booking across a holiday weekend and check that the server rejects an unavailable
+            date even if someone bypasses the calendar.
+          </p>
+          <a class="button button-primary" href={contact} data-brief="Customize or fix an existing plugin">
+            Request a Plugin Feature
+          </a>
+        </div>
+        <div class="content-card tech-stack">
+          <h3>How a Plugin Fits Into WordPress</h3>
+          <p>Follow the booking rule from the date picker to the saved reservation.</p>
+          <ServiceFaq items={layers} />
+        </div>
+      </div>
+    </section>
+    <section class="service-section plugin-dark" id="plugin-connections">
+      <div class="wrap-wide">
+        <header class="section-heading">
+          <h2>
+            WooCommerce Plugin Development <em>and Integrations</em>
+          </h2>
+          <p>
+            A plugin could apply wholesale pricing at checkout, route a quote request to sales or draft product
+            copy for an editor to review.
+          </p>
+        </header>
+        <div data-switch>
+          <div class="switches" data-controls hidden role="group" aria-label="Workflow examples">
+            {flows.map(([key]) => (
+              <button data-switch-key>{key}</button>
+            ))}
+          </div>
+          {flows.map(([key, name, copy, items], i) => (
+            <article class="service-split connection" data-switch-panel>
+              <div>
+                <h3>{name}</h3>
+                <p class="type-lead">{copy}</p>
+                <p>
+                  {i === 0 ? (
+                    <Fragment>
+                      We check Cart and Checkout Blocks and High-Performance Order Storage (HPOS) against your
+                      store setup. <a href={commerce}>Explore WooCommerce development</a>
+                    </Fragment>
+                  ) : i === 1 ? (
+                    <Fragment>
+                      See how we plan <a href={path + '#wp-integrations'}>WordPress API integrations</a>.
+                    </Fragment>
+                  ) : (
+                    <Fragment>
+                      Explore our <a href={ai}>AI integration services</a>.
+                    </Fragment>
+                  )}
+                </p>
+                <a class="button button-soft" href={contact} data-brief={key + ' · ' + name}>
+                  {['Discuss a WooCommerce Extension', 'Connect Your Systems', 'Add AI to Your Plugin'][i]}
+                </a>
+              </div>
+              <ol>
+                {items.map(([step, detail]) => (
+                  <li>
+                    <strong>{step}</strong>
+                    {detail}
+                  </li>
+                ))}
+              </ol>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="service-section section-motif">
+      <div class="wrap-wide service-split">
+        <div class="sticky-heading">
+          <h2 class="heading-accent">
+            Plugin Compatibility <em>and Release Testing</em>
+          </h2>
+          <p>
+            Before an update goes live, we check that the new feature works with your theme, plugins and existing
+            data. For a checkout change, that means testing failed payments and refunds as well as successful
+            orders.
+          </p>
+          <p>
+            We follow WordPress coding standards, check user permissions, validate inputs and review slow database
+            queries.
+          </p>
+          <a href="https://developer.wordpress.org/plugins/hooks/">WordPress Plugin Handbook on hooks</a>
+        </div>
+        <div class="content-card matrix tech-stack">
+          <h3>Compatibility Test Plan</h3>
+          <label hidden>
+            Release type
+            <select id="test-scenario">
+              <option value="">All test environments</option>
+              <option value="store">WooCommerce checkout extension</option>
+              <option value="editor">Elementor widget update</option>
+              <option value="network">Multisite rollout</option>
+            </select>
+          </label>
+          <div class="disclosure-list">
+            {checks.map(([name, description], i) => (
+              <details class="content-card" data-cases={environments[i]}>
+                <summary>{name}</summary>
+                <p>{description}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="service-section plugin-tint">
+      <div class="wrap-wide service-split">
+        <div class="sticky-heading">
+          <h2 class="heading-accent">
+            From First Feature <em>to Plugin Release</em>
+          </h2>
+          <p>
+            For a plugin you plan to sell, the first release needs to work for a customer installing it without
+            your help. We plan setup, documentation and updates alongside the feature they’re buying.
+          </p>
+          <a href={contact} data-brief="Commercial WordPress product" class="button button-primary">
+            Plan Your Product
+          </a>
+        </div>
+        <ServiceTimeline {steps} />
+      </div>
+    </section>
+    <Industries
+      title="Custom WordPress Plugins by Industry"
+      description="From appointment scheduling to distributor orders, your plugin can follow the rules your team already uses."
+      useCases={industries}
+      contactHref={contact}
+    />
+    <section class="service-section">
+      <div class="wrap-wide">
+        <header class="section-heading">
+          <h2 class="heading-accent">
+            How Much Does <em>WordPress Plugin Development Cost?</em>
+          </h2>
+          <p class="type-lead">
+            A purchase order number might only need to appear on the order screen. If it also belongs on invoices
+            and in your warehouse system, we need to connect those systems and handle failed transfers. Those
+            details change the quote.
+          </p>
+        </header>
+        <div class="card-grid">
+          <article class="content-card brand-corner">
+            <h3>Custom Plugin or Add-On</h3>
+            <p>
+              Tell us what should happen, who can do it and which systems need the result. We’ll separate the
+              essentials from features you can add later.
+            </p>
+            <a href={contact} data-brief="Custom plugin or add-on estimate">
+              Request a project estimate
+            </a>
+          </article>
+          <article class="content-card brand-corner">
+            <h3>Dedicated Developer</h3>
+            <p>
+              If you ship regular updates, we can work through your feature list and review changes with your team
+              before each release.
+            </p>
+            <a href={contact} data-brief="Dedicated plugin developer">
+              Discuss developer availability
+            </a>
+          </article>
+          <article class="content-card brand-corner">
+            <h3>Plugin Maintenance</h3>
+            <p>
+              Share the plugin version and the last change that worked. We can investigate a specific bug or plan
+              ongoing compatibility updates.
+            </p>
+            <a href={contact} data-brief="Plugin maintenance and support">
+              Discuss ongoing support
+            </a>
+          </article>
+        </div>
+        <aside class="site-care">
+          <span class="icon-tile">
+            <LineIcon name="shield" />
+          </span>
+          <div>
+            <h3>Need Ongoing WordPress Support?</h3>
+            <p>
+              From {carePrice}/month, get daily backups, security monitoring and plugin updates for your whole
+              site, plus developer time for small changes.
+            </p>
+          </div>
+          <a class="button button-primary" href={care + '#plans'}>
+            Compare Maintenance Plans
+          </a>
+        </aside>
+      </div>
+    </section>
+    <Testimonials
+      {quotes}
+      showVideo={false}
+      description="Clients describe their experience with JoomDev’s technical support and application development teams."
+    />
+    <section class="service-section" id="faq">
+      <div class="wrap-wide service-split">
+        <div class="sticky-heading">
+          <h2 class="heading-accent">
+            WordPress Plugin Development <em>FAQs</em>
+          </h2>
+          <p>Have a deadline or a specific plugin in mind?</p>
+          <a class="button button-primary" href={contact}>
+            Ask a Plugin Developer
+          </a>
+        </div>
+        <div>
+          {faqGroups.map(({ heading, items }) => (
+            <section class="plugin-questions">
+              <h3>{heading}</h3>
+              <ServiceFaq items={items} />
+            </section>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="service-section plugin-tint">
+      <div class="wrap-wide">
+        <header class="section-heading">
+          <h2 class="heading-accent">
+            WordPress <em>Developer Resources</em>
+          </h2>
+        </header>
+        <div class="card-grid">
+          {guides.map(([name, slug]) => (
+            <a class="content-card" href={home + slug + '/'}>
+              {name}
+            </a>
+          ))}
+        </div>
+        <p>
+          Changing page layouts too? Explore <a href={path + '#wordpress-services'}>WordPress theme development</a>
+          .
+        </p>
+      </div>
+    </section>
+    <section class="service-section plugin-dark" id="plugin-contact" tabindex="-1">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2>
+            Get a <em>Plugin Development Estimate</em>
+          </h2>
+          <p class="type-lead">
+            A few sentences are enough to get started. Here’s the kind of request we can work with.
+          </p>
+          <blockquote>
+            “Our wholesale buyers need a purchase order number on their WooCommerce invoices. Retail customers
+            shouldn’t see that field. Can you add it before our next ordering cycle?”
+          </blockquote>
+          <p>
+            Include the plugin name or a public link if you have one. We’ll check whether an add-on or a new build
+            makes sense and explain what affects the price and delivery date.
+          </p>
+          <p>Leave out passwords, API keys and private customer records.</p>
+          <p role="status" id="plugin-selection"></p>
+          <a href="#plugin-builder">Choose features for your brief</a>
+          <ServiceContactLinks />
+        </div>
+        <ContactForm instanceId="plugin" loading="lazy" />
+      </div>
+    </section>
+  </div>
+</BaseLayout>
