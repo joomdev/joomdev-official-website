@@ -86,6 +86,7 @@ export const cloudServices = [
 ] as const;
 
 const localServices = new Set([
+  'wordpress-website-maintenance-services',
   'wordpress-development-services',
   'joomla-development-services',
   'joomla-migration',

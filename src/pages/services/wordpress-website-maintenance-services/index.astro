@@ -1,0 +1,671 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ServiceBreadcrumbs from '../../../components/ServiceBreadcrumbs.astro';
+import ClientLogos from '../../../components/ClientLogos.astro';
+import ServicePlans from '../../../components/ServicePlans.astro';
+import CareDemo from '../../../components/CareDemo.astro';
+import ServiceTimeline from '../../../components/ServiceTimeline.astro';
+import ServiceFaq from '../../../components/ServiceFaq.astro';
+import ServiceContactLinks from '../../../components/ServiceContactLinks.astro';
+import ContactForm from '../../../components/ContactForm.astro';
+import Industries from '../../../components/Industries.astro';
+import Testimonials from '../../../components/Testimonials.astro';
+import LineIcon from '../../../components/LineIcon.astro';
+import { sitePath } from '../../../utils/site-path';
+import { publishedPage, caseStudy } from '../../../data/wordpress';
+import {
+  url,
+  plans,
+  inquiry,
+  money,
+  start,
+  inclusions,
+  industries,
+  steps,
+  faq,
+  faqGroups,
+} from '../../../data/wordpress-maintenance';
+import project from '../../../../public/work/new-utility.jpg';
+import '../../../styles/wordpress-maintenance.css';
+const title = 'WordPress Maintenance Services & Plans From ' + start;
+const description = `Get WordPress maintenance from ${start}/month with daily cloud backups, security monitoring, plugin updates and developer hours. Compare plans and annual savings.`;
+const parent = { name: 'WordPress Development', path: new URL(publishedPage).pathname };
+const home = new URL('/', url).href;
+const path = sitePath(parent.path);
+const crumbs = [
+  ['Home', home],
+  ['Services', home + 'services/'],
+  [parent.name, publishedPage],
+  ['WordPress Maintenance', url],
+];
+const org = { '@id': home + '#organization' };
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', ...org, name: 'JoomDev', url: home },
+    { '@type': 'WebSite', '@id': home + '#website', url: home, publisher: org },
+    {
+      '@type': 'WebPage',
+      '@id': url,
+      url,
+      name: title,
+      description,
+      isPartOf: { '@id': home + '#website' },
+      mainEntity: { '@id': url + '#service' },
+      breadcrumb: { '@id': url + '#breadcrumb' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': url + '#breadcrumb',
+      itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+    },
+    {
+      '@type': 'Service',
+      '@id': url + '#service',
+      name: 'WordPress Website Maintenance Services',
+      provider: org,
+      url,
+      description,
+      offers: plans.flatMap((p) =>
+        [p.monthly, p.annual].map((price, i) => ({
+          '@type': 'Offer',
+          name: p.name + (i ? ' annual' : ' monthly'),
+          url: url + '#' + p.id,
+          price,
+          priceCurrency: 'USD',
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price,
+            priceCurrency: 'USD',
+            billingDuration: i ? 'P1Y' : 'P1M',
+          },
+        })),
+      ),
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': url + '#faq',
+      mainEntity: faq.map(([name, text]) => ({
+        '@type': 'Question',
+        name,
+        acceptedAnswer: { '@type': 'Answer', text },
+      })),
+    },
+  ],
+};
+const quotes = [
+  {
+    before: '',
+    highlight: 'Their attention doesn’t stop after project completion',
+    after: ', they stay with you and add real value to the process.',
+    name: 'Matthew Hildebrand',
+    attribution: 'Infinity Roofing',
+    source: url,
+  },
+  {
+    before: 'We could not be more pleased with',
+    highlight: 'the kind of services that JoomDev had provided us over the years.',
+    after: '',
+    name: 'Achilles Tzoulafis',
+    attribution: 'Infinity Solar Systems',
+    source: url,
+  },
+  {
+    before: '',
+    highlight: 'The team brought our ideas to life',
+    after: ' and created the customized application that we only imagined in our minds.',
+    name: 'Alex Shvarts',
+    attribution: 'FundKite',
+    source: url,
+  },
+];
+const resources = [
+  [
+    'What Does Website Maintenance Cost?',
+    'Compare the cost of doing the work yourself with hiring a professional.',
+    home + 'website-maintenance-cost/',
+  ],
+  [
+    'Five Common WordPress Errors',
+    'Recognize common errors and learn what to check when a page stops working.',
+    home + 'common-wordpress-errors-and-how-to-fix-them/',
+  ],
+  [
+    'How to Secure Your WordPress Site',
+    'Review practical steps to reduce the risk of unauthorized access.',
+    home + 'secure-wordpress-site/',
+  ],
+];
+const benefits = [
+  [
+    'refresh',
+    'Core, Plugin and Theme Updates',
+    'An update can leave your homepage looking fine while checkout fails. We check compatibility with your theme and custom code, apply updates and test the actions your customers rely on.',
+  ],
+  [
+    'layers',
+    'Daily Cloud Backups',
+    'We back up your site files and database each day. If someone deletes a product page, we can look for its content and images in a recent copy.',
+  ],
+  [
+    'shield',
+    'Security and Uptime Monitoring',
+    'Automated checks watch for outages and signs of malware. Our developers investigate alerts and explain what needs fixing.',
+  ],
+  [
+    'speed',
+    'Speed Optimization',
+    'We check for oversized images, unnecessary scripts and caching problems that slow down product pages or interfere with checkout.',
+  ],
+  [
+    'people',
+    'Priority Technical Support',
+    'Tell your dedicated project manager when a form stops working or a page looks wrong. They coordinate the investigation and keep you updated.',
+  ],
+] as const;
+---
+
+<BaseLayout immersive {title} {description}>
+  <Fragment slot="head">
+    <link rel="icon" type="image/svg+xml" href={sitePath('/joomdev-logo.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title + ' | JoomDev'} />
+    <meta property="og:url" content={url} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={home + 'work/new-utility.jpg'} />
+    <meta property="og:image:alt" content="The New Utility website designed by JoomDev" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </Fragment>
+  <div class="care">
+    <header class="night care-hero">
+      <div class="wrap-wide">
+        <ServiceBreadcrumbs current="WordPress Maintenance" {parent} />
+        <div class="service-split">
+          <div>
+            <p class="type-label kicker">Managed WordPress Care &amp; Support</p>
+            <h1>
+              WordPress Website <em>Maintenance Services</em>
+            </h1>
+            <p class="type-lead">
+              From <strong>{start}/month</strong>, our WordPress developers handle updates, back up your site daily
+              and monitor it for downtime and malware. Every plan also includes developer time for fixes and
+              changes you’ve been putting off.
+            </p>
+            <div class="service-actions">
+              <a class="button button-primary" href="#plans">
+                Explore Maintenance Plans
+              </a>
+              <a class="button button-secondary" href={inquiry}>
+                Talk to an Expert
+              </a>
+            </div>
+          </div>
+          <figure class="monitor">
+            <figcaption>
+              <span class="wpmark">W</span> Website Health <b>Online</b>
+            </figcaption>
+            <div class="chart">
+              <div>
+                Page response time <span>Last 24 hours</span>
+              </div>
+              <svg viewBox="0 0 480 85" aria-hidden="true" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="area" x2="0" y2="1">
+                    <stop stop-color="#56d9ff" stop-opacity=".45" />
+                    <stop offset="1" stop-color="#56d9ff" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path
+                  id="signal"
+                  d="M0 53L22 48L34 53L52 37L62 44L78 38L90 51L112 43L129 48L143 29L158 39L178 35L192 42L215 41L230 10L247 39L263 47L280 36L299 42L315 38L329 45L348 34L367 40L382 32L402 42L421 39L439 47L457 39L475 41"
+                  fill="none"
+                  stroke="#70e0ff"
+                  stroke-width="2.5"
+                />
+                <path
+                  d="M0 53L52 37L90 51L143 29L192 42L215 41L230 10L247 39L263 47L280 36L329 45L382 32L439 47L475 41V85H0Z"
+                  fill="url(#area)"
+                />
+                <circle cx="475" cy="41" r="4" fill="#91f5d4" />
+              </svg>
+              <div>
+                Uptime checks <span>All passed</span>
+              </div>
+              <div class="ticks"></div>
+            </div>
+            <div class="activity">
+              <div>
+                <LineIcon name="refresh" />
+                Core, plugins &amp; theme <span>Current</span>
+              </div>
+              <div>
+                <LineIcon name="layers" />
+                Cloud backup <span>Today, 06:00</span>
+              </div>
+              <div>
+                <LineIcon name="shield" />
+                Security scan <span>Complete</span>
+              </div>
+              <div>
+                <LineIcon name="people" />
+                Support ticket <span>Assigned</span>
+              </div>
+            </div>
+            <small>Illustrative dashboard · Sample activity</small>
+          </figure>
+        </div>
+      </div>
+    </header>
+    <ClientLogos />
+    <dl class="wrap-wide stats">
+      {[
+        ['15+', 'Years of WordPress experience'],
+        ['500+', 'Websites managed and migrated'],
+        ['15,000+', 'Website issues resolved'],
+        ['24 hr', 'First response commitment'],
+      ].map(([value, label]) => (
+        <div>
+          <dt>{label}</dt>
+          <dd aria-label={value}>
+            <span aria-hidden="true">{value.replace(/[^0-9,]/g, '')}</span>
+            <em aria-hidden="true">{value.replace(/[0-9,]/g, '')}</em>
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <section class="service-section" id="plans">
+      <div class="wrap-wide">
+        <header class="section-heading center">
+          <h2 class="heading-accent">
+            WordPress Maintenance <em>Plans and Pricing</em>
+          </h2>
+          <p class="type-lead">
+            Every plan includes the same routine care and priority support. Choose by the number of developer hours
+            you need each month. All prices are in USD.
+          </p>
+        </header>
+        <ServicePlans finder="#finder" {plans} {inquiry} {money} {inclusions} />
+        <p class="center">
+          Choosing a plan fills in your consultation request. You won’t be charged here. We’ll review your site and
+          confirm costs before you subscribe.
+        </p>
+      </div>
+    </section>
+    <section class="service-section mist" id="finder">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2 class="heading-accent">
+            How Much <em>Developer Time</em> Do You Need?
+          </h2>
+          <p class="type-lead">
+            Think about the last change you needed. Did you want a new field on your quote form, a mobile menu
+            fixed or a WooCommerce checkout error investigated?
+          </p>
+          <p>
+            Your monthly hours can go toward those requests. For a form change, a developer might add the field,
+            update the notification email and test that the right person receives it.
+          </p>
+          <p>
+            We estimate the work first. Larger projects, such as a redesign or custom integration, need a separate
+            quote.
+          </p>
+          <a href={inquiry} class="type-label">
+            Send us your task list for an estimate
+          </a>
+        </div>
+        <div class="content-card finder" hidden>
+          <label for="hours">Expected developer hours per month</label>
+          <select id="hours">
+            {plans.map((p, i) => (
+              <option value={p.id}>
+                {i ? 'Over ' + plans[i - 1].hours + ' and up to ' : 'Up to '}
+                {p.hours}
+              </option>
+            ))}
+            <option value="custom">More than {plans.at(-1)!.hours}</option>
+          </select>
+          <label>
+            <input type="checkbox" id="complex" /> Complex integrations or multiple sites
+          </label>
+          <div aria-live="polite">
+            {plans.map((p, i) => (
+              <div data-result={p.id} hidden={i > 0}>
+                <h3>
+                  {p.name} · {p.hours} h/month
+                </h3>
+                <meter
+                  min="0"
+                  max={plans.at(-1)!.hours}
+                  value={p.hours}
+                  aria-label="Included monthly developer hours"
+                ></meter>
+                <p>
+                  This plan covers your estimated hours at the lowest price. Pay {money(p.monthly)} monthly or{' '}
+                  {money(p.annual)} annually ({money(p.equivalent)}/month).
+                </p>
+                <div class="service-actions">
+                  <a href={inquiry} class="button button-primary" data-pick={p.id} data-name={p.name}>
+                    Choose {p.name}
+                  </a>
+                  <a href="#plans">Change billing</a>
+                </div>
+              </div>
+            ))}
+            <div data-result="custom" hidden>
+              <h3>Request a Scope Review</h3>
+              <p>Let’s check site complexity and time requirements before choosing a subscription.</p>
+              <a href={inquiry} data-choice="Custom maintenance review" class="button button-primary">
+                Discuss a Custom Plan
+              </a>
+            </div>
+          </div>
+          <p>
+            We’ll check your site before you subscribe. <br />
+            <a class="type-label" href="#plans">
+              Compare all four plans
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
+    <section class="service-section" id="included">
+      <div class="wrap-wide">
+        <header class="section-heading">
+          <h2 class="heading-accent">
+            What’s Included in <em>WordPress Maintenance?</em>
+          </h2>
+        </header>
+        <div class="benefits">
+          {benefits.map(([icon, name, copy]) => (
+            <article class="content-card">
+              <span class="icon-tile">
+                <LineIcon name={icon} />
+              </span>
+              <h3>{name}</h3>
+              <p>{copy}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="service-section mist" id="demo">
+      <div class="wrap-wide">
+        <header class="section-heading">
+          <h2 class="heading-accent">
+            How We Handle <em>Common WordPress Problems</em>
+          </h2>
+          <p>
+            What if checkout breaks after an update, inquiries stop arriving or your site goes offline? Explore
+            these examples to see what a developer checks and how we verify the fix. All examples use fictional
+            data.
+          </p>
+        </header>
+        <CareDemo />
+      </div>
+    </section>
+    <section class="service-section section-motif">
+      <div class="wrap-wide service-split">
+        <div class="sticky-heading">
+          <h2 class="heading-accent">
+            Our WordPress <em>Maintenance Process</em>
+          </h2>
+          <p class="type-lead">
+            Switching providers or catching up on missed updates? Start with your website address and the one thing
+            you need working reliably. We’ll help you plan the handover.
+          </p>
+          <a class="button button-primary" href={inquiry}>
+            Talk to a WordPress Expert
+          </a>
+        </div>
+        <ServiceTimeline {steps} />
+      </div>
+    </section>
+    <section class="service-section night">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2>
+            WordPress Hosting <em>vs. Maintenance</em>
+          </h2>
+          <p>
+            Your host can confirm that your server is online even when customers can’t book an appointment. A
+            WordPress developer can trace the problem through the booking plugin, theme and email settings.
+          </p>
+        </div>
+        <div class="stack">
+          <div>
+            <LineIcon name="code" />
+            <h3>WordPress Maintenance</h3>
+            <p>Application updates, compatibility checks, troubleshooting and changes to your site.</p>
+          </div>
+          <div>
+            <LineIcon name="layers" />
+            <h3>Hosting Infrastructure</h3>
+            <p>
+              Server resources, storage and network availability. Managed hosts may also cover backups or updates.
+              We’ll check where the services overlap.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="service-section">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2 class="heading-accent">
+            Why Choose JoomDev for <em>WordPress Maintenance?</em>
+          </h2>
+          <p>
+            Our team builds WordPress themes, plugins and WooCommerce stores. When a plugin update conflicts with a
+            custom checkout field, we can look at the code behind the field, trace the conflict and test the order
+            process.
+          </p>
+          <p>
+            You have one project manager to contact and developer hours built into your plan. You can use those
+            hours to improve the site between support requests.
+          </p>
+          <a href={caseStudy}>See how we built The New Utility’s website</a>
+        </div>
+        <Image
+          src={project}
+          widths={[400, 700, 1100]}
+          sizes="(max-width:800px) 92vw, 46vw"
+          format="webp"
+          loading="lazy"
+          alt="The New Utility homepage featuring its clean energy services"
+        />
+      </div>
+    </section>
+    <Industries
+      title="WordPress Maintenance by Industry"
+      description="See what we can test after an update, from appointment bookings to online orders."
+      contactHref={inquiry}
+      useCases={industries}
+    />
+    <Testimonials
+      {quotes}
+      showVideo={false}
+      description="Clients discuss ongoing support, website delivery and custom application development."
+    />
+    <section class="service-section" id="faq">
+      <div class="wrap-wide service-split">
+        <div class="sticky-heading">
+          <h2 class="heading-accent">
+            WordPress Maintenance <em>FAQs</em>
+          </h2>
+          <a href="#plans">View pricing and plans</a>
+        </div>
+        <div>
+          {faqGroups.map(({ heading, items }) => (
+            <section>
+              <h3>{heading}</h3>
+              <ServiceFaq items={items} />
+            </section>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="service-section mist">
+      <div class="wrap-wide">
+        <header class="section-heading">
+          <h2 class="heading-accent">
+            WordPress <em>Maintenance Guides</em>
+          </h2>
+        </header>
+        <div class="card-grid">
+          {resources.map(([name, copy, href]) => (
+            <article class="content-card">
+              <h3 class="type-card-title">
+                <a href={href}>{name}</a>
+              </h3>
+              <p>{copy}</p>
+            </article>
+          ))}
+        </div>
+        <p>
+          Planning a redesign or a new feature? Explore <a href={path}>WordPress development services</a> for{' '}
+          <a href={path + '#wordpress-services'}>website design and theme development</a>,{' '}
+          <a href={home + 'services/wordpress-plugin-development-services/'}>custom plugins</a> and{' '}
+          <a href={home + 'services/woocommerce-development-services/'}>WooCommerce stores</a>.
+        </p>
+        <p>
+          For a site that’s already slow or compromised, see{' '}
+          <a href={path + '#wordpress-services'}>speed optimization and hacked site recovery</a>. For search
+          visibility, explore <a href={home + 'services/seo-services/'}>SEO services</a>.
+        </p>
+      </div>
+    </section>
+    <section class="service-section night" tabindex="-1" id="care-contact">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2>
+            Get Started With <em>WordPress Maintenance</em>
+          </h2>
+          <p class="type-lead">
+            Send your public website URL and tell us what’s going wrong or what you’d like to change. We’ll help
+            you choose a plan and identify any repairs that need a separate quote.
+          </p>
+          <p>Managing multiple sites? Include each URL. Please leave out passwords and private access details.</p>
+          <p id="selection" role="status"></p>
+          <a href="#finder">Help me choose a plan</a>
+          <ServiceContactLinks />
+          <a href={sitePath('/contact/')}>More ways to contact JoomDev</a>
+        </div>
+        <ContactForm instanceId="care" loading="lazy" />
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const counters = document.querySelectorAll<HTMLElement>('.stats dd span');
+    counters.forEach((el) => {
+      const original = el.textContent!;
+      const amount = Number(original.replaceAll(',', ''));
+      gsap.fromTo(
+        el,
+        { innerText: 0 },
+        {
+          innerText: amount,
+          duration: 1.25,
+          ease: 'power2.out',
+          modifiers: { innerText: (n) => Math.round(Number(n)).toLocaleString('en-US') },
+          immediateRender: false,
+          scrollTrigger: { trigger: el, start: 'top 96%', once: true },
+          onComplete: () => {
+            el.textContent = original;
+          },
+        },
+      );
+    });
+    const timeline = document.querySelector<HTMLElement>('.care [data-service-timeline]')!;
+    timeline.querySelectorAll('li').forEach((step) => {
+      ScrollTrigger.create({ trigger: step, start: 'top 65%', end: 'max', toggleClass: 'reached' });
+    });
+    timeline.classList.add('tracking');
+    const observer = new ResizeObserver(() => ScrollTrigger.refresh());
+    document.querySelectorAll('#plans,#demo,#finder').forEach((el) => observer.observe(el));
+    const signal = document.querySelector<SVGPathElement>('#signal')!;
+    gsap.fromTo(
+      signal,
+      { strokeDasharray: signal.getTotalLength(), strokeDashoffset: signal.getTotalLength() },
+      { strokeDashoffset: 0, duration: 1.5, ease: 'power1.inOut' },
+    );
+    gsap
+      .timeline()
+      .from('.ticks', { clipPath: 'inset(0 100% 0 0)', duration: 1.1 })
+      .from('.activity div', { opacity: 0.35, y: 6, duration: 0.4, stagger: 0.25 }, 0.3);
+    return () => {
+      observer.disconnect();
+      timeline.classList.remove('tracking');
+      timeline.querySelectorAll('li').forEach((el) => el.classList.remove('reached'));
+    };
+  });
+  const hours = document.querySelector<HTMLSelectElement>('#hours')!;
+  const complex = document.querySelector<HTMLInputElement>('#complex')!;
+  function recommend() {
+    document
+      .querySelectorAll<HTMLElement>('[data-result]')
+      .forEach((el) => (el.hidden = el.dataset.result !== (complex.checked ? 'custom' : hours.value)));
+  }
+  hours.onchange = complex.onchange = () => {
+    recommend();
+    const meter = document.querySelector<HTMLMeterElement>('[data-result]:not([hidden]) meter');
+    if (meter && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+      gsap.fromTo(meter, { scaleX: 0.5, transformOrigin: 'left' }, { scaleX: 1, duration: 0.35, overwrite: true });
+  };
+  recommend();
+  hours.closest<HTMLElement>('.finder')!.hidden = false;
+  const picks = document.querySelectorAll<HTMLAnchorElement>('[data-pick]');
+  function syncBilling() {
+    picks.forEach((link) => {
+      const card = document.getElementById(link.dataset.pick!)!;
+      const selected = card.querySelector<HTMLAnchorElement>('[data-cycle]:not([hidden]) a')!;
+      link.dataset.choice =
+        selected.dataset.choice + ' · Suggested for ' + hours.selectedOptions[0].text.toLowerCase() + ' h/month';
+      link.textContent =
+        'Choose ' + link.dataset.name + ' · ' + card.querySelector('[data-cycle]:not([hidden]) div')!.textContent;
+    });
+  }
+  document.querySelector('[data-subscriptions]')!.addEventListener('click', syncBilling);
+  hours.addEventListener('change', syncBilling);
+  syncBilling();
+  let visitedForm = false;
+  const frame = document.querySelector<HTMLIFrameElement>('#care-contact iframe')!;
+  window.addEventListener('blur', () => {
+    if (document.activeElement === frame) visitedForm = true;
+  });
+  const selection = document.querySelector<HTMLElement>('#selection')!;
+  document.querySelectorAll<HTMLAnchorElement>('[data-choice]').forEach(
+    (link) =>
+      (link.onclick = () => {
+        const choice = link.dataset.choice!;
+        const summary =
+          'WordPress maintenance · ' +
+          choice +
+          (choice.startsWith('Custom')
+            ? ' · ' +
+              hours.selectedOptions[0].text +
+              ' h/month' +
+              (complex.checked ? ' · Complex or multiple sites' : '')
+            : '');
+        const message = summary + ' · ' + location.origin + location.pathname;
+        const target = new URL(frame.src);
+        target.searchParams.set('project_requirements', message);
+        if (frame.src !== target.href) {
+          if (
+            visitedForm &&
+            !confirm('Changing plans reloads the form and clears any details you entered. Continue?')
+          )
+            return false;
+          selection.textContent = summary;
+          visitedForm = false;
+          frame.src = target.href;
+        }
+      }),
+  );
+</script>

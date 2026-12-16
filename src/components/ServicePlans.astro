@@ -1,0 +1,397 @@
+---
+interface Props {
+  plans: {
+    name: string;
+    id: string;
+    monthly: number;
+    annual: number;
+    equivalent: number;
+    savings: number;
+    hours: number;
+    copy: string;
+    recommended?: boolean;
+    checkout?: { monthly: string; annual: string };
+  }[];
+  inclusions: string[];
+  inquiry: string;
+  money: (n: number) => string;
+  finder?: string;
+}
+const { plans, inclusions, inquiry, money } = Astro.props;
+---
+
+<div data-subscriptions>
+  <div class="cycle" role="group" aria-label="Billing frequency" hidden>
+    <button type="button" aria-pressed="true">
+      Annual
+    </button>
+    <button type="button" aria-pressed="false">
+      Monthly
+    </button>
+  </div>
+  <div class="tiers" aria-live="polite">
+    {plans.map((p) => (
+      <article tabindex="-1" class:list={['content-card', { featured: p.recommended }]} id={p.id}>
+        <h3>
+          {p.name}
+          {p.recommended && <small>Recommended</small>}
+        </h3>
+        <p>{p.copy}</p>
+        {(['annual', 'monthly'] as const).map((cycle) => {
+          const yearly = cycle === 'annual';
+          const charge = yearly ? money(p.annual) + ' billed annually' : money(p.monthly) + ' billed monthly';
+          return (
+            <div data-cycle={cycle} hidden={!yearly}>
+              <strong>{money(yearly ? p.equivalent : p.monthly)}</strong> / month
+              <div>{charge}</div>
+              <b>
+                {p.savings
+                  ? yearly
+                    ? 'Save ' + money(p.savings) + ' per year'
+                    : 'Save ' + money(p.savings) + ' with annual billing'
+                  : 'Same rate on either cycle'}
+              </b>
+              <p>
+                {p.hours} developer {p.hours === 1 ? 'hour' : 'hours'} / month
+              </p>
+              <a
+                class:list={['button', p.recommended ? 'button-primary' : 'button-soft']}
+                href={p.checkout?.[cycle] ?? inquiry}
+                data-choice={
+                  p.checkout
+                    ? undefined
+                    : p.name +
+                      ' · ' +
+                      charge +
+                      (yearly ? ' (' + money(p.equivalent) + '/month)' : '') +
+                      ' · ' +
+                      p.hours +
+                      ' developer ' +
+                      (p.hours === 1 ? 'hour' : 'hours') +
+                      '/month'
+                }
+              >
+                Choose {p.name}
+              </a>
+            </div>
+          );
+        })}
+      </article>
+    ))}
+  </div>
+  <details id="compare">
+    <summary>Compare Maintenance Plans</summary>
+    <table aria-label="Maintenance plan comparison in US dollars">
+      <thead>
+        <tr>
+          {[
+            'Plan',
+            'Developer time',
+            'Monthly price',
+            'Annual rate per month',
+            'Annual payment',
+            'Yearly savings',
+          ].map((label) => (
+            <th scope="col">{label}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {plans.map((p) => (
+          <tr class:list={{ recommended: p.recommended }}>
+            <th scope="row">
+              <a href={'#' + p.id}>{p.name}</a>
+              {p.recommended && <small>Recommended</small>}
+            </th>
+            <td data-label="Developer time">
+              {p.hours} {p.hours === 1 ? 'hr' : 'hrs'}/month
+            </td>
+            <td data-label="Monthly price">{money(p.monthly)}</td>
+            <td data-label="Annual rate per month">{money(p.equivalent)}</td>
+            <td data-label="Annual payment">{money(p.annual)}</td>
+            <td data-label="Yearly savings">{money(p.savings)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <details open>
+      <summary>Included in Every Plan</summary>
+      <ul>
+        {inclusions.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </details>
+  </details>
+  {Astro.props.finder && (
+    <div class="service-actions">
+      <a href={Astro.props.finder}>Help me choose a plan</a>
+    </div>
+  )}
+</div>
+<script>
+  import gsap from 'gsap';
+  document.querySelectorAll<HTMLElement>('[data-subscriptions]').forEach((root) => {
+    const group = root.querySelector<HTMLElement>('.cycle')!;
+    group.hidden = false;
+    const buttons = group.querySelectorAll('button');
+    buttons.forEach(
+      (button, i) =>
+        (button.onclick = () => {
+          buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+          root.querySelectorAll<HTMLElement>('[data-cycle]').forEach((panel) => {
+            panel.hidden = panel.dataset.cycle !== (i ? 'monthly' : 'annual');
+            if (!panel.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+              gsap.fromTo(panel, { y: 5, opacity: 0.55 }, { y: 0, opacity: 1, duration: 0.23, overwrite: true });
+          });
+        }),
+    );
+  });
+</script>
+<style is:global>
+  [data-subscriptions] {
+    .cycle:not([hidden]) {
+      display: flex;
+      width: fit-content;
+      margin: 0 auto 2rem;
+      padding: 0.3rem;
+      background: var(--color-surface-tinted);
+      border-radius: var(--radius-pill);
+    }
+    button,
+    summary {
+      cursor: pointer;
+      font: inherit;
+      font-weight: 600;
+    }
+    button {
+      border: 0;
+      padding: 0.7rem 1.5rem;
+      border-radius: var(--radius-pill);
+      background: none;
+      color: inherit;
+    }
+    button[aria-pressed='true'] {
+      background: var(--color-navy);
+      color: white;
+    }
+    article:target {
+      outline: 3px solid var(--color-link);
+      outline-offset: 4px;
+    }
+    .tiers {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    article {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      box-shadow: 0 12px 35px #1733650b;
+    }
+    .featured {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 1px var(--color-primary);
+      --card-background: var(--color-surface-tinted);
+    }
+    .tiers small {
+      display: table;
+      margin-top: 0.28rem;
+      border-radius: var(--radius-pill);
+      padding: 0.18rem 0.65rem;
+      background: var(--color-primary);
+      color: white;
+    }
+    small {
+      display: block;
+      font-size: var(--size-caption);
+      color: var(--color-primary);
+    }
+    h3 {
+      min-height: 3.65rem;
+    }
+    article > p {
+      color: var(--color-text-muted);
+    }
+    [data-cycle] {
+      margin-top: 1rem;
+      font-size: var(--size-small);
+    }
+    strong {
+      font-size: 2.55rem;
+      letter-spacing: var(--tracking-heading);
+      font-variant-numeric: tabular-nums;
+    }
+    b {
+      display: block;
+      min-height: 3.3em;
+      color: var(--color-link-strong);
+    }
+    [data-cycle] p {
+      padding-block: 1rem;
+      border-top: 1px solid var(--color-border);
+      font-weight: 650;
+    }
+    .button {
+      display: flex;
+      font-size: 1rem;
+      padding-inline: 0.4rem;
+    }
+    .service-actions {
+      justify-content: center;
+      gap: 2rem;
+    }
+    #compare {
+      margin-top: 2rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      overflow: clip;
+    }
+    summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem clamp(0.9rem, 2vw, 1.5rem);
+      gap: 1rem;
+      font-size: var(--size-card-title);
+      color: var(--color-link-strong);
+      &::-webkit-details-marker {
+        display: none;
+      }
+      &::after {
+        content: '+';
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 2rem;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: var(--color-surface-tinted);
+        font-size: 1.35rem;
+      }
+      &:focus-visible {
+        outline: 3px solid var(--color-link);
+        outline-offset: -4px;
+      }
+      &:hover {
+        background: var(--color-surface-muted);
+      }
+    }
+    details[open] > summary::after {
+      content: '−';
+      background: var(--color-link-strong);
+      color: white;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    th,
+    td {
+      padding: 1rem clamp(0.6rem, 1.6vw, 1.5rem);
+      border-bottom: 1px solid var(--color-border);
+    }
+    thead {
+      background: var(--color-navy);
+      color: white;
+      font-size: var(--size-small);
+    }
+    th:first-child {
+      text-align: left;
+    }
+    tbody th {
+      font-size: var(--size-card-title);
+    }
+    .recommended {
+      background: var(--color-surface-tinted);
+    }
+    td:last-child {
+      color: var(--color-link-strong);
+      font-weight: 650;
+    }
+    ul {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem 1rem;
+      padding: 0 1.5rem 1.5rem;
+      margin: 0;
+      list-style: none;
+    }
+    li {
+      display: flex;
+      gap: 0.6rem;
+      font-size: var(--size-small);
+    }
+    li::before {
+      content: '✓';
+      color: var(--color-primary);
+      font-weight: 700;
+    }
+    @media (max-width: 850px) {
+      thead {
+        position: absolute;
+        clip-path: inset(50%);
+        height: 1px;
+        width: 1px;
+        overflow: hidden;
+      }
+      table,
+      tbody,
+      tr {
+        display: block;
+      }
+      tbody,
+      ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      tr {
+        border: 1px solid var(--color-border);
+        padding: 0.8rem;
+      }
+      th,
+      td {
+        padding: 0.35rem 0;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.45rem;
+      }
+      td {
+        font-size: var(--size-small);
+        font-weight: 600;
+      }
+      td::before {
+        content: attr(data-label);
+        font-weight: 400;
+        color: var(--color-text-muted);
+        text-align: left;
+      }
+    }
+    @media (max-width: 1020px) {
+      .tiers {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 590px) {
+      .tiers {
+        grid-template-columns: 1fr;
+      }
+      h3,
+      b {
+        min-height: 0;
+      }
+      .tiers small {
+        display: inline;
+        margin-left: 0.5rem;
+      }
+      tbody,
+      ul {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+</style>

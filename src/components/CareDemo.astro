@@ -1,0 +1,356 @@
+---
+import LineIcon from './LineIcon.astro';
+const panels = [
+  [
+    'Updates',
+    'What if an Update Breaks Checkout?',
+    'Before a WooCommerce update, we check the theme, PHP version and custom checkout code. For a higher-risk release, we may test on a staging site first. In this example, a required address field disappears.',
+    [
+      'Check compatibility|Reviewed',
+      'Verify backup|Ready',
+      'Test update|Address field missing',
+      'Fix theme conflict|Field restored',
+      'Retest checkout|Order confirmed',
+      'Record fix|Report updated',
+    ],
+  ],
+  [
+    'Backups',
+    'Choose a Recovery Point',
+    'Daily cloud backups pair website files with the database. After an accidental edit or failed update, we check the last usable copy and identify any newer orders or entries to protect before restoration.',
+    [
+      'Monday|Original page',
+      'Tuesday|New product added',
+      'Wednesday|Product and new pricing',
+      'Thursday|Pricing deleted by mistake',
+    ],
+  ],
+  [
+    'Security',
+    'Is Your Plugin Affected?',
+    'A plugin author publishes a security fix. We check whether your site runs the affected version, review the available patch and verify the site after updating. If we find signs of a compromise, we assess cleanup separately.',
+    [
+      'Plugin advisory|Flagged',
+      'Installed version|Affected',
+      'Patched release|Applied',
+      'Follow-up scan|Reviewed',
+    ],
+  ],
+  [
+    'Uptime',
+    'When a Website Goes Offline',
+    'Automated checks can flag downtime while your team is away. We distinguish hosting interruptions from application errors, coordinate with your provider when needed and verify the site after a fix.',
+    ['09:12|Alert sent', '09:18|PHP error traced', '09:36|Plugin rolled back', '09:40|Site responding'],
+  ],
+  [
+    'Performance',
+    'Find What Slows a Page Down',
+    'Large images and extra scripts can delay a visitor’s first click. We review caching, plugins and Core Web Vitals. Database tuning, hosting changes and deeper optimization may need a separate estimate.',
+    [
+      'Full-size photo|Responsive image',
+      'Sitewide cart scripts|Store pages only',
+      'Repeated page builds|Cached public pages',
+    ],
+  ],
+  [
+    'Support',
+    'When a Form Stops Delivering Leads',
+    'A success message can hide a missing email. A developer follows a test submission through the form, mail service and inbox, then verifies delivery with the recipient.',
+    [
+      'Ticket #124|Missing inquiries',
+      'Assigned|Developer reviewing',
+      'Cause found|Outdated routing rule',
+      'Correction|Recipient updated',
+      'Resolved|Test email received',
+    ],
+  ],
+  [
+    'Report',
+    'What Changed This Month?',
+    'A useful report helps you decide what to do next. Here, the team fixed a form and investigated downtime. Large images are the next item to review.',
+    [
+      'Updates|Core checked, theme updated',
+      'Backups|Daily copies verified',
+      'Monitoring|Outage reviewed, scan complete',
+      'Request|Form routing fixed',
+      'Developer time|1 hour used',
+      'Next step|Review image sizes',
+    ],
+  ],
+] as const;
+---
+
+<div data-demo>
+  <div class="choices" role="group" aria-label="Explore maintenance activities" hidden>
+    {panels.map(([name], i) => (
+      <button aria-pressed={i === 0}>{name}</button>
+    ))}
+  </div>
+  {panels.map(([name, title, copy, rows], index) => (
+    <article class="service-split" data-panel={name}>
+      <div>
+        <h3>{title}</h3>
+        <p class="type-lead">{copy}</p>
+        {name === 'Updates' && (
+          <p>
+            <strong>If a test fails</strong>
+            <br />
+            We pause the rollout, restore the previous version if needed and trace the conflict. After correcting
+            it, we place a test order and check the confirmation email.
+          </p>
+        )}
+        {name === 'Backups' && (
+          <p>
+            Try a day to preview the files and database you could recover. Actual retention and restore terms
+            depend on your agreement.
+          </p>
+        )}
+        {name === 'Performance' && <p>Switch views to compare the assets requested on a sample article page.</p>}
+      </div>
+      <div class="sheet content-card">
+        <header>
+          <LineIcon name={(['refresh', 'layers', 'shield', 'speed', 'speed', 'people', 'book'] as const)[index]} />
+          {name} <small>Illustrative data</small>
+        </header>
+        {name === 'Backups' ? (
+          <div>
+            <div class="points">
+              {rows.map((row, i) => (
+                <button
+                  aria-pressed={i === 2}
+                  aria-label={row.split('|')[0]}
+                  data-preview={row.replace('|', ' · ')}
+                >
+                  {row.slice(0, 3)}
+                </button>
+              ))}
+            </div>
+            <div class="restore">
+              <LineIcon name="layers" /> Files + database <span>→</span> Cloud copy
+            </div>
+            <output>Wednesday · Product and new pricing</output>
+          </div>
+        ) : name === 'Performance' ? (
+          <div>
+            <div class="choices">
+              <button aria-pressed="true" data-view="0">
+                Before
+              </button>
+              <button aria-pressed="false" data-view="1">
+                After
+              </button>
+            </div>
+            {[0, 1].map((v) => (
+              <div data-assets hidden={v === 1}>
+                {rows.map((r, i) => (
+                  <div class="asset">
+                    {r.split('|')[v]}
+                    <i style={'width:' + (v ? [44, 8, 25] : [98, 57, 76])[i] + '%'}></i>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div>
+            {name === 'Uptime' && (
+              <svg viewBox="0 0 400 64" aria-label="Availability drops and recovers" role="img">
+                <rect x="126" width="92" height="64" fill="#ffebde" />
+                <path d="M0 8H126V56H218V8H400" fill="none" stroke="currentColor" stroke-width="4" />
+              </svg>
+            )}
+            {rows.map((row) => (
+              <div class="entry">
+                <span>{row.split('|')[0]}</span>
+                <b>{row.split('|')[1]}</b>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </article>
+  ))}
+</div>
+<script>
+  import gsap from 'gsap';
+  const demo = document.querySelector<HTMLElement>('[data-demo]')!;
+  const group = demo.querySelector<HTMLElement>('.choices')!;
+  const panels = demo.querySelectorAll<HTMLElement>('article');
+  group.hidden = false;
+  panels.forEach((panel, i) => (panel.hidden = i !== 0));
+  demo.querySelectorAll('button').forEach(
+    (button) =>
+      (button.onclick = () => {
+        const parent = button.parentElement!;
+        parent.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        const sheet = button.closest('.sheet');
+        if (sheet) {
+          if (button.dataset.preview) sheet.querySelector('output')!.value = button.dataset.preview;
+          else
+            sheet
+              .querySelectorAll<HTMLElement>('[data-assets]')
+              .forEach((el, i) => (el.hidden = String(i) !== button.dataset.view));
+        } else panels.forEach((panel) => (panel.hidden = panel.dataset.panel !== button.textContent));
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          const trace = demo.querySelector<SVGPathElement>(
+            '[data-panel="Uptime"]:not([hidden]) svg[role="img"] path',
+          );
+          if (trace)
+            gsap.fromTo(
+              trace,
+              { strokeDasharray: trace.getTotalLength(), strokeDashoffset: trace.getTotalLength() },
+              { strokeDashoffset: 0, duration: 1.2, overwrite: true },
+            );
+          const items = demo.querySelectorAll(
+            'article:not([hidden]) :is(.entry,output,[data-assets]:not([hidden]) i)',
+          );
+          if (items.length)
+            gsap.fromTo(
+              items,
+              { opacity: 0.45, x: -8 },
+              { opacity: 1, x: 0, duration: 0.32, stagger: 0.11, overwrite: true },
+            );
+        }
+      }),
+  );
+</script>
+<style is:global>
+  [data-demo] {
+    button:focus-visible {
+      outline: 3px solid var(--color-link);
+      outline-offset: 3px;
+    }
+    [hidden] {
+      display: none;
+    }
+    .choices:not([hidden]),
+    header,
+    .entry,
+    .restore {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .choices {
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    button {
+      font: inherit;
+      font-size: var(--size-small);
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: var(--radius-pill);
+      background: var(--color-surface-tinted);
+      color: var(--color-link-strong);
+      border: 1px solid var(--color-primary-soft);
+      padding: 0.65rem 1rem;
+    }
+    button[aria-pressed='true'] {
+      background: var(--color-primary);
+      color: white;
+    }
+    article {
+      padding-top: 1rem;
+      min-height: 25rem;
+    }
+    h3 {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      margin-top: 0;
+    }
+    .sheet {
+      align-self: start;
+      box-shadow: 0 18px 50px #1b438413;
+    }
+    header {
+      font-weight: 650;
+      margin-bottom: 1rem;
+    }
+    small {
+      margin-left: auto;
+      color: var(--color-text-muted);
+    }
+    [data-panel='Updates'] .sheet,
+    [data-panel='Support'] .sheet {
+      counter-reset: step;
+    }
+    :is([data-panel='Updates'], [data-panel='Support']) .entry {
+      counter-increment: step;
+      &::before {
+        content: counter(step);
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 1.7rem;
+        height: 1.7rem;
+        border-radius: 50%;
+        background: var(--color-surface-tinted);
+        color: var(--color-link-strong);
+        font-weight: 650;
+        font-size: var(--size-small);
+      }
+      b {
+        margin-left: auto;
+      }
+    }
+    .entry {
+      justify-content: space-between;
+      padding: 0.8rem 0;
+      border-top: 1px solid var(--color-border);
+    }
+    b {
+      text-align: right;
+      color: var(--color-link-strong);
+    }
+    .points {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.25rem;
+      text-align: center;
+      align-items: center;
+    }
+    .points button {
+      padding: 0.45rem 0;
+      border-radius: 0.6rem;
+    }
+    .points {
+      padding-block: 1rem;
+      background: linear-gradient(var(--color-border), var(--color-border)) center/100% 2px no-repeat;
+    }
+    .restore {
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 2rem 0;
+    }
+    output {
+      display: block;
+      background: var(--color-surface-tinted);
+      padding: 0.8rem;
+      margin-top: 1rem;
+      border-radius: 0.7rem;
+      color: var(--color-link-strong);
+    }
+    i {
+      display: block;
+      background: var(--color-primary);
+      height: 0.7rem;
+      border-radius: 1rem;
+      margin: 0.45rem 0 1rem;
+    }
+    svg[role='img'] {
+      width: 100%;
+      color: var(--color-primary);
+    }
+    @media (max-width: 600px) {
+      .sheet {
+        font-size: 0.875rem;
+      }
+      article {
+        gap: 0.5rem;
+      }
+      .choices button {
+        padding: 0.65rem;
+      }
+    }
+  }
+</style>
