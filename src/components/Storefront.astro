@@ -1,0 +1,204 @@
+<div id="morrow" class="morrow" tabindex="-1">
+  <div class="row">
+    <strong class="wordmark">
+      morrow<span>✳</span>
+    </strong>
+    <small>Coffee shop · USD</small>
+  </div>
+  <div class="scene">
+    <svg
+      viewBox="0 0 500 260"
+      role="img"
+      aria-label="An illustrated bag of Morrow coffee and a ceramic espresso cup"
+    >
+      <defs>
+        <linearGradient id="bag">
+          <stop stop-color="#000" stop-opacity=".35" />
+          <stop offset=".08" stop-color="white" stop-opacity=".18" />
+          <stop offset=".26" stop-color="white" stop-opacity="0" />
+          <stop offset=".84" stop-opacity=".1" />
+          <stop offset="1" stop-opacity=".5" />
+        </linearGradient>
+        <linearGradient id="mug">
+          <stop stop-color="#dbb093" />
+          <stop offset=".34" stop-color="#fff7df" />
+          <stop offset=".9" stop-color="#d19a75" />
+          <stop offset="1" stop-color="#90563e" />
+        </linearGradient>
+        <radialGradient id="shade">
+          <stop stop-opacity=".42" />
+          <stop offset="1" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <g id="coffee">
+        <circle cx="252" cy="153" r="132" fill="#fff2cd" opacity=".7" />
+        <path fill="#8d3a24" opacity=".18" d="M0 191 Q240 162 500 191V270H0Z" />
+        <ellipse cx="260" cy="224" rx="190" ry="25" fill="url(#shade)" />
+        <g id="pouch" transform="rotate(-6 210 125)">
+          <path d="M143 20H271L284 203 269 224H129L140 68Z" fill="#132324" />
+          <path d="M143 20H271L268 50 263 218Q199 225 129 224L140 55Z" fill="var(--roast)" />
+          <path d="M143 20H271L268 50 263 218Q199 225 129 224L140 55Z" fill="url(#bag)" />
+          <path stroke="#fff" opacity=".35" d="M143 31H270M143 35H270M140 48H268M132 215L261 210" />
+          <g fill="#fff0cc" text-anchor="middle" font-family="Georgia">
+            <text x="203" y="85" font-size="34" letter-spacing="-2">
+              morrow
+            </text>
+            <text x="201" y="99" font-size="7" letter-spacing="3">
+              COFFEE CO.
+            </text>
+            <circle cx="200" cy="147" r="34" fill="#ff7848" />
+            <path d="M133 170L171 136 218 175 265 144 264 183H133Z" />
+            <path d="M133 183L181 157 204 172 228 148 264 178V188H133Z" fill="var(--roast)" />
+            <text x="198" y="202" letter-spacing="2" font-size="8">
+              WHOLE BEAN
+            </text>
+          </g>
+        </g>
+        <g transform="translate(270 145)">
+          <path d="M84 24C142 -3 123 65 83 56" fill="none" stroke="url(#mug)" stroke-width="12" />
+          <path d="M0 14Q2 69 31 78Q48 83 67 78Q95 70 98 14" fill="url(#mug)" />
+          <ellipse cx="49" cy="14" rx="49" ry="14" fill="#fff7e1" />
+          <ellipse cx="49" cy="15" rx="44" ry="11" fill="#a75425" />
+          <ellipse cx="47" cy="16" rx="38" ry="9" fill="#4a2116" />
+          <text x="45" y="64" font-size="34" fill="#bb4323">
+            ✳
+          </text>
+        </g>
+        {[
+          [112, 229, 20],
+          [96, 219, -25],
+          [383, 228, -32],
+          [403, 223, 14],
+        ].map(([x, y, r]) => (
+          <g transform={`translate(${x} ${y}) rotate(${r})`}>
+            <ellipse rx="10" ry="6" fill="#51291b" />
+            <path d="M-9 0Q-3 -4 1 0T9 0" fill="none" stroke="#ba744a" />
+          </g>
+        ))}
+      </g>
+    </svg>
+  </div>
+  <div class="store-body">
+    <div id="browse">
+      <div class="row">
+        <strong class="wordmark">House Blend</strong>
+        <strong>$18</strong>
+      </div>
+      <div class="row controls">
+        <small>250 g · Whole bean</small>
+        <select aria-label="Roast">
+          <option>Medium roast</option>
+          <option>Dark roast</option>
+        </select>
+      </div>
+      <button class="buy" id="add">
+        Add to Cart
+      </button>
+    </div>
+    <div id="basket" hidden>
+      <div class="row">
+        <strong id="item"></strong>
+        <div>
+          <button aria-label="Decrease quantity" id="less">
+            −
+          </button>{' '}
+          <span id="count"></span>{' '}
+          <button aria-label="Increase quantity" id="more">
+            +
+          </button>
+        </div>
+      </div>
+      <label>
+        <input type="checkbox" id="extra" /> Add a ceramic cup · $12
+      </label>
+      <progress max="40" value="18" aria-label="Free shipping threshold"></progress>
+      <small id="delivery"></small>
+      <button class="buy" id="pay">
+        Review Checkout
+      </button>
+    </div>
+    <div id="checkout" hidden>
+      <strong>Test Checkout</strong>
+      <p>No payment or personal details needed.</p>
+      <button class="buy" id="finish">
+        Place Test Order
+      </button>
+    </div>
+    <div id="thanks" hidden>
+      ✓ Test order complete. No payment taken.
+    </div>
+    <div role="status" id="bill"></div>
+    <div class="row" id="restart" hidden>
+      <button id="back">Back</button>
+      <button id="reset">Reset</button>
+    </div>
+  </div>
+</div>
+<script>
+  import gsap from 'gsap';
+  const el = (id: string) => document.getElementById(id)!;
+  const store = el('morrow'),
+    roast = store.querySelector('select')!,
+    extra = store.querySelector('input')!;
+  const stages = ['browse', 'basket', 'checkout', 'thanks'];
+  let step = 0,
+    qty = 1;
+  function show(n: number, focus = true) {
+    step = n;
+    stages.forEach((id, i) => (el(id).hidden = i !== n));
+    el('restart').hidden = !n;
+    el('back').hidden = n === 3;
+    el('item').textContent = roast.value;
+    el('count').textContent = String(qty);
+    (el('less') as HTMLButtonElement).disabled = qty === 1;
+    (el('more') as HTMLButtonElement).disabled = qty === 10;
+    const discount = qty > 1 ? qty * 180 : 0,
+      sub = qty * 1800 - discount + (extra.checked ? 1200 : 0),
+      ship = sub >= 4000 ? 0 : 500;
+    const usd = (c: number) => '$' + (c / 100).toFixed(2);
+    store.querySelector('progress')!.value = sub / 100;
+    el('delivery').textContent =
+      (ship ? usd(4000 - sub) + ' to free shipping' : 'Free shipping unlocked') + ' · 10% off 2+ bags';
+    el('bill').textContent =
+      n && n < 3
+        ? [
+            n === 2 ? qty + ' × ' + roast.value + (extra.checked ? ' + cup' : '') : '',
+            discount ? 'Saved ' + usd(discount) : '',
+            'Subtotal ' + usd(sub),
+            'Shipping ' + usd(ship),
+            'Total ' + usd(sub + ship),
+          ]
+            .filter(Boolean)
+            .join(' · ')
+        : '';
+    if (focus) {
+      store.focus({ preventScroll: true });
+      store.scrollIntoView({ block: 'nearest' });
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+        gsap.fromTo(el(stages[n]), { y: 6, opacity: 0.6 }, { y: 0, opacity: 1, duration: 0.25, overwrite: true });
+    }
+  }
+  roast.onchange = () => store.classList.toggle('dark-roast', !!roast.selectedIndex);
+  el('add').onclick = () => show(1);
+  el('less').onclick = () => {
+    qty--;
+    show(1, false);
+  };
+  el('more').onclick = () => {
+    qty++;
+    show(1, false);
+  };
+  extra.onchange = () => show(1, false);
+  el('pay').onclick = () => show(2);
+  el('finish').onclick = () => show(3);
+  el('back').onclick = () => show(step - 1);
+  function reset(next: number) {
+    qty = 1;
+    extra.checked = false;
+    roast.selectedIndex = 0;
+    store.classList.remove('dark-roast');
+    show(next);
+  }
+  el('reset').onclick = () => reset(0);
+  el('suggest').onclick = () => reset(1);
+</script>

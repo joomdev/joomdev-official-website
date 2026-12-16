@@ -1,0 +1,924 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ServiceBreadcrumbs from '../../../components/ServiceBreadcrumbs.astro';
+import ClientLogos from '../../../components/ClientLogos.astro';
+import Storefront from '../../../components/Storefront.astro';
+import RevenueCalculator from '../../../components/RevenueCalculator.astro';
+import LineIcon from '../../../components/LineIcon.astro';
+import StorePanel from '../../../components/StorePanel.astro';
+import ServiceTimeline from '../../../components/ServiceTimeline.astro';
+import ServiceFaq from '../../../components/ServiceFaq.astro';
+import ServiceContactLinks from '../../../components/ServiceContactLinks.astro';
+import ContactForm from '../../../components/ContactForm.astro';
+import Industries from '../../../components/Industries.astro';
+import Testimonials from '../../../components/Testimonials.astro';
+import { sitePath } from '../../../utils/site-path';
+import { steps, industries, faq, services, goals, funnel, sync, migration } from '../../../data/shopify';
+import '../../../styles/shopify.css';
+const title = 'Shopify Development Services, Store Fixes & Support';
+const description =
+  'Build, redesign or fix your Shopify store with JoomDev. Get help with custom themes, checkout issues, apps, migrations and ongoing support. Request an estimate.';
+const url = 'https://www.joomdev.com/services/shopify-development-services/';
+const home = new URL('/', url).href;
+const contact = '#shopify-contact';
+const crumbs = [
+  ['Home', home],
+  ['Services', home + 'services/'],
+  ['Shopify Development', url],
+];
+const org = { '@id': home + '#organization' };
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', ...org, name: 'JoomDev', url: home },
+    { '@type': 'WebSite', '@id': home + '#website', url: home, publisher: org },
+    {
+      '@type': 'WebPage',
+      '@id': url,
+      url,
+      name: title,
+      description,
+      isPartOf: { '@id': home + '#website' },
+      mainEntity: { '@id': url + '#service' },
+      breadcrumb: { '@id': url + '#breadcrumb' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': url + '#breadcrumb',
+      itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+    },
+    {
+      '@type': 'Service',
+      '@id': url + '#service',
+      name: 'Shopify Development Services',
+      provider: org,
+      url,
+      description,
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': url + '#faq',
+      mainEntity: faq.map(([name, text]) => ({
+        '@type': 'Question',
+        name,
+        acceptedAnswer: { '@type': 'Answer', text },
+      })),
+    },
+  ],
+};
+const quotes = [
+  {
+    before: '',
+    highlight: 'I worked with Chetan Madaan, and he contacted us quickly,',
+    after: ' got to work right away and solved the issue that I had been trying to solve for a couple of weeks.',
+    name: 'Rob Adams',
+    attribution: 'Fueling My Dreams · Technical support',
+    source: url,
+  },
+  {
+    before: '',
+    highlight: 'Their attention doesn’t stop after project completion',
+    after: ', they stay with you and add real value to the process.',
+    name: 'Matthew Hildebrand',
+    attribution: 'Infinity Roofing · Ongoing support',
+    source: home + 'services/wordpress-website-maintenance-services/',
+  },
+  {
+    before: '',
+    highlight: 'The team brought our ideas to life',
+    after: ' and created the customized application that we only imagined in our minds.',
+    name: 'Alex Shvarts',
+    attribution: 'FundKite · Application development',
+    source: home + 'services/mobile-app-development-services/',
+  },
+];
+---
+
+<BaseLayout immersive {title} {description}>
+  <Fragment slot="head">
+    <link rel="icon" type="image/svg+xml" href={sitePath('/joomdev-logo.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title + ' | JoomDev'} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta
+      property="og:image"
+      content="https://www.joomdev.com/wp-content/uploads/2021/11/shopifydevelopment-services-img1.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </Fragment>
+  <div class="shopify">
+    <noscript>
+      <style is:global>
+        .shopify :is(.project, #scenario, #growth, #ask, .morrow button, .morrow select) {
+          display: none;
+        }
+      </style>
+      <p class="wrap-wide">
+        Enable JavaScript to try the store, planner and calculator. You can still{' '}
+        <a href="#shopify-contact">request an estimate</a>.
+      </p>
+    </noscript>
+    <section class="ink shop-hero">
+      <div class="wrap-wide">
+        <ServiceBreadcrumbs current="Shopify Development" />
+        <div class="service-split">
+          <div>
+            <p class="type-label">New Stores · Store Fixes · Ongoing Support</p>
+            <h1>
+              Shopify Development Services That Help You <em>Sell More</em>
+            </h1>
+            <p class="type-lead">
+              Get your first store ready to take orders, or get an existing one working again. Our Shopify
+              developers can fix a broken cart, build a custom theme and connect your store to the tools your team
+              uses every day.
+            </p>
+            <div class="service-actions">
+              <a class="button button-primary" href={contact}>
+                Talk to a Shopify Developer
+              </a>
+              <a class="button button-secondary" href="#shopify-fixes">
+                Fix My Store
+              </a>
+            </div>
+          </div>
+          <Storefront />
+        </div>
+      </div>
+    </section>
+    <ClientLogos />
+    <section class="service-section">
+      <div class="wrap-wide handover">
+        <header>
+          <p class="type-label">For Eligible New Stores</p>
+          <h2 class="heading-accent">
+            Approve Your Store <em>Before Paying for a Shopify Plan</em>
+          </h2>
+          <p>
+            Try your store behind a password, place test orders and approve the design before handover. We’ll
+            confirm eligibility and account access before we start.
+          </p>
+          <a class="button button-primary" href={contact} data-interest="Check client transfer eligibility">
+            Check My Store’s Eligibility
+          </a>
+        </header>
+        <div class="billing">
+          <div>
+            <span>01 · During Development</span>
+            <h3>
+              $0 <small>in Shopify plan fees</small>
+            </h3>
+            <p>
+              Your preview stays password protected. Only free app plans and test payments are available. Custom
+              and draft apps need separate testing.
+            </p>
+          </div>
+          <div>
+            <span>02 · At Handover</span>
+            <h3>Choose Your Paid Plan</h3>
+            <p>
+              Accept ownership and activate billing. You can then connect paid apps, enable live payments and
+              launch when ready. Trials and promotional pricing don’t apply.
+            </p>
+          </div>
+        </div>
+        <small>
+          Development, themes, domains and apps are priced separately. If you need live transactions during the
+          build, we’ll discuss starting on a paid plan sooner.
+        </small>
+      </div>
+    </section>
+    <section class="service-section wash" id="planner">
+      <div class="wrap-wide">
+        <header class="section-heading">
+          <h2 class="heading-accent">
+            What Do You Need <em>From Shopify?</em>
+          </h2>
+          <p>Choose a goal and select what you need. We’ll add your choices to the inquiry form.</p>
+        </header>
+        <div class="service-split project">
+          <div class="choices">
+            {goals.map(([name], i) => (
+              <button aria-pressed={i === 0}>{name}</button>
+            ))}
+          </div>
+          <div class="ink brief">
+            <div id="needs" aria-live="polite"></div>
+            <a id="discuss" class="button button-soft" href={contact}>
+              Add to My Inquiry
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="service-section section-motif" id="shop-services">
+      <div class="wrap-wide">
+        <header class="section-heading">
+          <h2 class="heading-accent">
+            Shopify Development <em>Services</em>
+          </h2>
+          <p>
+            Choose the work you need today. We can take on a single theme change, a full store launch or the
+            systems behind your orders.
+          </p>
+        </header>
+        <div class="card-grid capabilities">
+          {(
+            [
+              ['store', 'Build Your Store', [0, 1, 2, 3]],
+              ['plug', 'Connect Your Systems', [4, 5, 6, 7]],
+              ['speed', 'Improve Your Store', [8, 9, 10, 11]],
+            ] as const
+          ).map(([icon, title, indices]) => (
+            <article>
+              <LineIcon name={icon} />
+              <h3>{title}</h3>
+              <ServiceFaq items={indices.map((i) => services[i])} />
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="service-section ink" id="shopify-fixes">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2>
+            Something Broken <em>in Your Shopify Store?</em>
+          </h2>
+          <p class="type-lead">
+            If the cart stopped working after a theme change, you shouldn’t have to plan a redesign to get help.
+          </p>
+          <p>
+            Send us the page, what you tried and what happened instead. If customers can’t place orders, mention
+            that first. We’ll investigate the cause and explain the fix, the cost and any risk to your live store.
+          </p>
+          <div class="service-actions">
+            <a class="button button-soft" href={contact} data-interest="Fix a Shopify issue">
+              Get Help With My Store
+            </a>
+            <a class="button button-secondary" href={contact} data-interest="Add a custom Shopify feature">
+              Discuss a Feature
+            </a>
+          </div>
+        </div>
+        <div class="repair-list">
+          <h3>Shopify Troubleshooting and Bug Fixes</h3>
+          {(
+            [
+              [
+                'store',
+                'Cart and Checkout',
+                'Add to Cart does nothing, a discount fails or a shipping rate disappears.',
+              ],
+              ['layout', 'Themes and Apps', 'A mobile menu won’t open or a new app breaks the product page.'],
+              [
+                'refresh',
+                'Orders and Inventory',
+                'Paid orders don’t reach the warehouse or sold-out items appear available.',
+              ],
+              [
+                'speed',
+                'Speed and Tracking',
+                'Product pages stall or analytics reports count the same sale twice.',
+              ],
+            ] as const
+          ).map(([icon, label, copy]) => (
+            <div>
+              <LineIcon name={icon} />
+              <div>
+                <strong>{label}</strong>
+                <p>{copy}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="service-section wash">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2 class="heading-accent">
+            Where Do Shoppers <em>Drop Out?</em>
+          </h2>
+          <p class="type-lead">
+            A cart full of products tells a different story from a search that returned nothing. Each calls for a
+            different fix.
+          </p>
+          <p>
+            We compare how far shoppers get on mobile and desktop, check that each step is tracked once and test
+            the change closest to the problem. Select a stage to see what we look for.
+          </p>
+          <h3>When a Bigger Basket Pays Off</h3>
+          <p>
+            Two bags of coffee cost $32.40 after the bundle discount. A $12 cup takes the order past the free
+            shipping threshold. We check whether the extra margin covers delivery and the discount.
+          </p>
+          <a href="#morrow">Try the Coffee Cart</a>
+        </div>
+        <div>
+          <StorePanel kind="funnel" items={funnel} />
+        </div>
+      </div>
+    </section>
+    <section class="ink service-section">
+      <div class="wrap-wide">
+        <header class="section-heading">
+          <h2>
+            How Much Could Your <em>Monthly Revenue Change?</em>
+          </h2>
+          <p>
+            Enter your monthly traffic and average order value. Then change the conversion rate or order value to
+            compare monthly orders and sales at the same traffic level.
+          </p>
+        </header>
+        <RevenueCalculator />
+        <p>
+          These estimates exclude advertising costs, refunds, taxes, discounts and inventory limits. They don’t
+          predict sales or profit.
+        </p>
+        <a class="button button-soft" id="growth" href={contact}>
+          Discuss Store Growth
+        </a>
+      </div>
+    </section>
+    <section class="service-section">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2 class="heading-accent">
+            Custom Shopify <em>Theme Development</em>
+          </h2>
+          <p>
+            When a sale ends on Sunday, your team should be able to take the banner down on Monday without opening
+            a support ticket.
+          </p>
+          <p>
+            We start with your current theme. If it can handle the change, we’ll customize it. For a new build, we
+            create reusable sections your team can edit in Shopify. Try hiding the banner or changing the layout.
+          </p>
+        </div>
+        <div class="editor">
+          <div class="row controls">
+            {['Mobile', 'Banner', 'Stacked'].map((x, i) => (
+              <label>
+                <input type="checkbox" checked={i === 1} />
+                {x}
+              </label>
+            ))}
+          </div>
+          <div class="theme">
+            <div>Free shipping on $40+</div>
+            <article>
+              <svg viewBox="0 0 500 260" aria-hidden="true">
+                <use href="#coffee" />
+              </svg>
+              <div>
+                <strong class="wordmark">House Blend</strong>
+                <p>Caramel · Cocoa</p>
+                <b>$18</b>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="service-section wash">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2 class="heading-accent">
+            Shopify Apps That <em>Keep Orders in Sync</em>
+          </h2>
+          <p class="type-lead">
+            Your warehouse needs to know which item to pack, even when two sizes look identical on the order
+            screen.
+          </p>
+          <p>
+            We connect Shopify to your inventory and customer systems, prevent duplicate orders and flag missing
+            product codes for staff. Follow an order, then select “Missing SKU” to see how the team can correct it.
+          </p>
+          <p>
+            For simpler handoffs, explore <a href={home + 'services/zapier-experts/'}>Zapier</a>,{' '}
+            <a href={home + 'services/crm-consulting-services/'}>CRM consulting</a> and{' '}
+            <a href={home + 'services/business-process-automation/'}>business process automation</a>.
+          </p>
+        </div>
+        <div>
+          <StorePanel kind="sync" items={sync} />
+        </div>
+      </div>
+    </section>
+    <section class="service-section">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2 class="heading-accent">
+            Shopify Migration <em>Without Losing Track of Orders</em>
+          </h2>
+          <p class="type-lead">
+            If a customer places an order after you export your catalog, how will it reach the new store?
+          </p>
+          <p>
+            We compare products, customers and orders on both platforms, then bring across recent changes before
+            switching domains. We redirect old product links and monitor missing pages and failed payments after
+            launch.
+          </p>
+          <p>
+            Passwords, saved payments, gift cards and subscriptions need separate checks. We’ll flag any required
+            customer action and downtime risks before the move.
+          </p>
+          <a href={home + 'services/woocommerce-development-services/'}>Explore WooCommerce development</a>
+        </div>
+        <StorePanel kind="migration" items={migration} />
+      </div>
+    </section>
+    <section class="service-section ink">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2>
+            AI Shopping Assistance <em>for Your Shopify Store</em>
+          </h2>
+          <p>
+            When a shopper asks for a gift under $25, the answer should account for delivery, availability and who
+            will use the product.
+          </p>
+          <p>
+            We use your catalog to answer repeat questions, require sign-in for order details and send uncertain
+            answers to your team. Before launch, we estimate usage costs based on how many conversations you
+            expect.
+          </p>
+          <a href={sitePath('/services/ai-integrations/')}>Explore AI integrations</a>
+        </div>
+        <div class="chat">
+          <strong>
+            <LineIcon name="automation" /> Morrow Shopping Assistant
+          </strong>
+          <p>Can you suggest a coffee gift under $25?</p>
+          <button class="button button-soft" id="ask">
+            See a Recommendation
+          </button>
+          <div hidden id="reply">
+            <div class="gift">
+              <svg viewBox="0 0 500 260" aria-hidden="true">
+                <use href="#coffee" />
+              </svg>
+              <div>
+                <b>House Blend</b>
+                <br />
+                $18 + $5 shipping
+              </div>
+            </div>
+            <p>
+              Medium roast with notes of caramel and cocoa. It’s whole bean, so check they have a grinder. The
+              total comes to $23 with shipping.
+            </p>
+            <button class="button button-soft" id="suggest">
+              Replace Cart With This Gift
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="service-section">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2 class="heading-accent">
+            Shopify Speed Optimization <em>and Ongoing Support</em>
+          </h2>
+          <p>
+            If shoppers tap a size and nothing happens, they may leave before the product page finishes loading.
+            Use the controls to see how much each change could cut from the first download.
+          </p>
+          <p>
+            We resize images, remove unused scripts and test the same page on the same connection to see whether
+            shoppers can start using it sooner.
+          </p>
+          <h3>Support Between Launches</h3>
+          <p>
+            Before a sale, we can test discount codes, check stock updates and place a test order. Afterward, we
+            can investigate failed payments, fix app conflicts and review where shoppers left.
+          </p>
+          <a href="#planner" id="ongoing">
+            Plan Ongoing Support
+          </a>
+        </div>
+        <div class="weight">
+          <h3>
+            <LineIcon name="speed" /> Mobile Product Page
+          </h3>
+          <div class="row">
+            <span>Starting size</span>
+            <b>2,400 KB</b>
+          </div>
+          <div class="rail"></div>
+          <div class="row">
+            <span>With your changes</span>
+            <b id="bytes" role="status">
+              2,400 KB
+            </b>
+          </div>
+          <div class="rail">
+            <div></div>
+          </div>
+          {[
+            ['Resize the main image', 1100],
+            ['Defer the review gallery', 480],
+            ['Remove unused app scripts', 220],
+          ].map(([copy, size]) => (
+            <label>
+              <input type="checkbox" value={size} />
+              {copy}
+              <b>−{size} KB</b>
+            </label>
+          ))}
+          <small>Model based on assumed file sizes. Actual savings depend on your theme and apps.</small>
+        </div>
+      </div>
+    </section>
+    <section class="service-section wash">
+      <div class="wrap-wide">
+        <header class="section-heading">
+          <h2 class="heading-accent">
+            Shopify <em>Case Studies</em>
+          </h2>
+          <p>
+            Two direct-to-consumer brands needed different things from Shopify. One wanted a simpler way to sell
+            product bundles. The other needed a storefront its team could adapt for each campaign.
+          </p>
+        </header>
+        <div class="stories">
+          <article>
+            <svg
+              viewBox="0 0 520 220"
+              role="img"
+              aria-label="Three shirts in different colors grouped into a single bundle"
+            >
+              <defs>
+                <g id="bundle-tee">
+                  <path
+                    d="M-20 -65Q0 -52 20 -65L52 -50 76 -9 46 7 38 -9 41 70H-41L-38 -9 -46 7 -76 -9 -52 -50Z"
+                    fill="currentColor"
+                  />
+                  <path
+                    d="M-20 -65Q0 -52 20 -65Q0 -30 -20 -65M-38 -9L-32 -36 -29 70H-41ZM38 -9L32 -30 28 70H41Z"
+                    fill="#051b29"
+                    opacity=".2"
+                  />
+                  <path
+                    d="M-22 -64Q0 -24 22 -64M-41 64H41M-73 -14L-43 2M73 -14L43 2M12 -23H31V-5L22 0 12 -5Z"
+                    stroke="#081f30"
+                    stroke-opacity=".28"
+                    fill="none"
+                  />
+                </g>
+              </defs>
+              <rect width="520" height="220" fill="#143e40" />
+              <circle cx="260" cy="110" r="180" fill="#195052" />
+              <use href="#bundle-tee" transform="translate(137 103) rotate(-14)" color="#e39b59" />
+              <use href="#bundle-tee" transform="translate(383 103) rotate(14)" color="#9acaba" />
+              <use href="#bundle-tee" transform="translate(260 95) scale(1.1)" color="#fff3d6" />
+              <rect x="169" y="156" width="182" height="42" rx="21" fill="#0a2427" />
+              <text x="260" y="183" fill="white" text-anchor="middle" font-size="17" font-weight="600">
+                3 items · 1 bundle
+              </text>
+            </svg>
+            <div>
+              <p class="type-label">DTC Apparel · Mobile Ordering</p>
+              <h3>One Cart for Every Size in a Bundle</h3>
+              <dl>
+                <dt>Challenge</dt>
+                <dd>
+                  Choosing a size was easy for one item. For a pack, mobile shoppers had to move between product
+                  pages and the cart drawer to check what they’d already selected.
+                </dd>
+                <dt>Approach</dt>
+                <dd>
+                  We followed a multi-item order from the first size choice through checkout and into the warehouse
+                  system. The selections needed to stay together for the buyer and remain identifiable for
+                  fulfillment.
+                </dd>
+                <dt>What JoomDev Built</dt>
+                <dd>
+                  We built a custom Shopify theme with mobile size selectors, grouped bundles and bulk ordering
+                  controls. We reviewed image delivery and script loading, then connected order, inventory and
+                  customer data to the brand’s ERP and CRM.
+                </dd>
+                <dt>Result</dt>
+                <dd>
+                  Shoppers could review their selections together before checkout. The operations team received
+                  order data directly, without exporting and importing CSV files.
+                </dd>
+              </dl>
+              <a class="button button-primary" data-interest="Shopify bundles and bulk ordering" href={contact}>
+                Discuss Bundle Ordering
+              </a>
+            </div>
+          </article>
+          <article>
+            <svg
+              viewBox="0 0 520 220"
+              role="img"
+              aria-label="A seasonal Shopify campaign arranged for desktop and mobile screens"
+            >
+              <rect width="520" height="220" fill="#e6d5bd" />
+              <defs>
+                <g id="campaign-bag">
+                  <path d="M-26 -26V-44A26 26 0 0 1 26 -44V-26" fill="none" stroke="#71351e" stroke-width="9" />
+                  <path d="M-53 -33H53L60 52H-60Z" fill="#b24e2e" />
+                  <path d="M-47 -33H47L41 52H-41Z" fill="#cf633c" />
+                  <path d="M-27 -33V45M27 -33V45" stroke="#a84527" stroke-width="8" />
+                  <circle r="12" cy="6" fill="#f9d590" />
+                </g>
+              </defs>
+              <rect x="62" y="26" width="346" height="210" rx="14" fill="#fffaf2" />
+              <path d="M80 44H132M308 44H330M337 44H359M366 44H388" stroke="#3b3328" stroke-width="4" />
+              <rect x="76" y="60" width="318" height="130" rx="6" fill="#f2dfb9" />
+              <text x="92" y="112" font-size="23" font-family="Georgia" fill="#472d21">
+                The Summer
+                <tspan x="92" dy="25">
+                  Collection
+                </tspan>
+              </text>
+              <rect x="92" y="151" width="72" height="15" rx="7" fill="#472d21" />
+              <use href="#campaign-bag" transform="translate(285 132) scale(.85)" />
+              <rect x="354" y="49" width="105" height="195" rx="17" fill="#362d29" />
+              <rect x="360" y="55" width="93" height="185" rx="12" fill="#fffaf2" />
+              <rect x="366" y="73" width="81" height="93" rx="4" fill="#f2dfb9" />
+              <use href="#campaign-bag" transform="translate(406 124) scale(.57)" />
+              <path d="M368 179H426M368 188H405" stroke="#472d21" stroke-width="4" />
+              <rect x="367" y="199" width="79" height="14" rx="7" fill="#472d21" />
+            </svg>
+            <div>
+              <p class="type-label">DTC Lifestyle · Seasonal Campaigns</p>
+              <h3>Reusable Campaign Pages With Automatic Follow-Up</h3>
+              <dl>
+                <dt>Challenge</dt>
+                <dd>
+                  Seasonal campaigns brought mobile visitors to image-heavy collections. Each new layout risked
+                  pushing product choices out of view, delaying the main image or shifting the buy button as the
+                  page loaded.
+                </dd>
+                <dt>Approach</dt>
+                <dd>
+                  We separated the content that changed with each campaign from the essentials shoppers always
+                  needed. We also mapped where sign-ups and paid orders should go.
+                </dd>
+                <dt>What JoomDev Built</dt>
+                <dd>
+                  We created reusable Shopify sections that kept sizing and purchase controls together. To address
+                  Core Web Vitals, we adjusted media sizes, theme code and third-party scripts. We connected
+                  customer tags and order events to the CRM and fulfillment tools.
+                </dd>
+                <dt>Result</dt>
+                <dd>
+                  The team could assemble campaign pages from existing sections. Sign-ups reached marketing with
+                  the right tags, and order events triggered the next fulfillment step.
+                </dd>
+              </dl>
+              <a
+                class="button button-primary"
+                data-interest="Shopify campaign themes and integrations"
+                href={contact}
+              >
+                Plan a Campaign Storefront
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="service-section">
+      <div class="wrap-wide service-split">
+        <div>
+          <header class="sticky-heading">
+            <h2 class="heading-accent">
+              Our Shopify <em>Development Process</em>
+            </h2>
+            <p>
+              For a new store, here’s what you’ll review at each step. For a repair, we focus on finding the cause,
+              testing the change and getting it live safely.
+            </p>
+          </header>
+        </div>
+        <ServiceTimeline {steps} />
+      </div>
+    </section>
+    <section class="service-section wash">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2 class="heading-accent">
+            Why Choose JoomDev <em>for Shopify Development?</em>
+          </h2>
+          <p class="type-lead">
+            If a shopper can buy a product but your warehouse never sees the order, a better product page won’t
+            solve the problem.
+          </p>
+        </div>
+        <div>
+          <h3>Start With What You Already Own</h3>
+          <p>
+            We check your theme and installed apps first. If you need something new, we compare the monthly app fee
+            with the cost of building and maintaining it.
+          </p>
+          <h3>Follow the Order Past Checkout</h3>
+          <p>
+            Our team can trace a missing order from Shopify through your warehouse, accounting and customer
+            systems. You can bring us the problem even if you don’t know which tool caused it.
+          </p>
+          <h3>Keep Control of Your Store</h3>
+          <p>
+            You keep control of billing and access. We show your team how to make everyday changes and explain when
+            it’s worth bringing a developer back.
+          </p>
+        </div>
+      </div>
+    </section>
+    <Industries
+      title="Shopify Store Ideas by Industry"
+      description="See how a store could fit your products and ordering rules."
+      useCases={industries}
+      contactHref={contact}
+    />
+    <section class="service-section">
+      <div class="wrap-wide">
+        <header class="section-heading">
+          <h2 class="heading-accent">
+            What Affects Your <em>Shopify Development Cost?</em>
+          </h2>
+          <p>
+            A repair starts with finding the cause. For a new store, the biggest factors are how many layouts you
+            need, how much product data needs cleaning up and which systems must share orders.
+          </p>
+          <p>
+            Ask for a breakdown of one-time development and theme costs, recurring Shopify and app fees, and
+            optional support.
+          </p>
+        </header>
+        <div class="card-grid pricing">
+          {[
+            [
+              'One-Time Shopify Fix',
+              'Send the affected page and error. We’ll scope the investigation and explain what it takes to put things right.',
+            ],
+            [
+              'Fixed-Scope Project',
+              'For a launch, migration or custom feature, get an estimate tied to specific pages, functions and tests.',
+            ],
+            [
+              'Dedicated Shopify Developer',
+              'Hire a Shopify developer for a regular stream of changes. Agree on weekly availability and priorities together.',
+            ],
+            [
+              'Ongoing Store Support',
+              'Choose the campaign checks, app maintenance and support hours you need each month.',
+            ],
+          ].map(([name, text], i) => (
+            <article class="content-card">
+              <h3>{name}</h3>
+              <p>{text}</p>
+              <a class="button button-primary" href={contact} data-interest={name}>
+                {['Request a Fix', 'Get an Estimate', 'Discuss Availability', 'Plan Store Support'][i]}
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+    <Testimonials
+      {quotes}
+      showVideo={false}
+      description="Clients describe JoomDev’s technical support and application development work."
+    />
+    <section class="service-section">
+      <div class="wrap-wide service-split">
+        <div>
+          <header class="sticky-heading">
+            <h2 class="heading-accent">
+              Shopify Development <em>FAQs</em>
+            </h2>
+          </header>
+        </div>
+        <ServiceFaq items={faq} />
+      </div>
+    </section>
+    <section class="service-section ink" id="shopify-contact" tabindex="-1">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2>
+            What Do You Need <em>Help With on Shopify?</em>
+          </h2>
+          <p class="type-lead">
+            Starting from scratch? Tell us what you sell and when you’d like to launch. If something’s broken, send
+            the public page and describe the last step that worked.
+          </p>
+          <p>
+            We’ll review what you send, explain your options and let you know what we need to estimate cost and
+            timing.
+          </p>
+          <p>
+            Keep passwords, API keys and customer information out of the form. We’ll request collaborator access if
+            we agree to work on your existing store.
+          </p>
+          <p id="selection" role="status"></p>
+          <a href="#planner">Choose What You Need</a>
+          <ServiceContactLinks />
+        </div>
+        <ContactForm instanceId="shopify" loading="lazy" />
+      </div>
+    </section>
+  </div>
+  <script>
+    import { goals } from '../../../data/shopify';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+    const get = (id: string) => document.getElementById(id)!;
+    const choices = document.querySelectorAll<HTMLButtonElement>('.project button');
+    let goal = 0;
+    function draw(i: number) {
+      goal = i;
+      choices.forEach((btn, j) => btn.setAttribute('aria-pressed', String(i === j)));
+      const [, copy, ...features] = goals[i];
+      const p = document.createElement('p');
+      p.textContent = copy;
+      get('needs').replaceChildren(
+        p,
+        ...features.map((text) => {
+          const label = document.createElement('label'),
+            input = document.createElement('input');
+          input.type = 'checkbox';
+          input.value = text;
+          label.append(input, text);
+          return label;
+        }),
+      );
+    }
+    choices.forEach((btn, i) => (btn.onclick = () => draw(i)));
+    draw(0);
+    get('ongoing').onclick = () => draw(goals.findIndex(([name]) => name === 'Get Ongoing Help'));
+    const weight = document.querySelector<HTMLElement>('.weight')!;
+    weight.onchange = () => {
+      const left =
+        2400 -
+        Array.from(weight.querySelectorAll<HTMLInputElement>('input:checked')).reduce(
+          (sum, x) => sum + Number(x.value),
+          0,
+        );
+      get('bytes').textContent = left.toLocaleString('en-US') + ' KB';
+      weight.style.setProperty('--remaining', left / 24 + '%');
+    };
+    get('ask').onclick = () => {
+      get('reply').hidden = false;
+      get('ask').hidden = true;
+      get('suggest').focus();
+    };
+    const frame = document.querySelector<HTMLIFrameElement>('#shopify-contact iframe')!;
+    let editing = false;
+    // Wait for the current embed to initialize before replacing a pending brief.
+    let ready = false;
+    let queued = '';
+    function loadBrief(url: string) {
+      ready = false;
+      frame.src = url;
+    }
+    frame.addEventListener('load', () => {
+      ready = true;
+      if (queued) {
+        loadBrief(queued);
+        queued = '';
+      } else {
+        frame.inert = false;
+      }
+    });
+    window.addEventListener('blur', () => {
+      if (document.activeElement === frame) editing = true;
+    });
+    function prefill(message: string) {
+      if (message === get('selection').textContent) return true;
+      if (editing && !confirm('Changing the brief will clear existing form entries. Continue?')) return false;
+      const src = new URL(frame.src);
+      src.searchParams.set('project_requirements', message + ' · ' + location.origin + location.pathname);
+      if (ready || frame.loading === 'lazy') loadBrief(src.href);
+      else {
+        queued = src.href;
+        frame.inert = true;
+      }
+      get('selection').textContent = message;
+      editing = false;
+      return true;
+    }
+    prefill('Shopify development');
+    for (const a of document.querySelectorAll<HTMLAnchorElement>('.shopify a[href="#shopify-contact"]')) {
+      a.onclick = (event) => {
+        let brief = 'Shopify development';
+        if (a.id === 'discuss')
+          brief = [
+            brief,
+            goals[goal][0],
+            ...Array.from(document.querySelectorAll<HTMLInputElement>('#needs input:checked'), (x) => x.value),
+          ].join(' · ');
+        else if (a.id === 'growth') brief += ' · Store growth';
+        else if (a.dataset.interest) brief += ' · ' + a.dataset.interest;
+        else return;
+        if (!prefill(brief)) event.preventDefault();
+      };
+    }
+    new ResizeObserver(() => ScrollTrigger.refresh()).observe(document.querySelector('.shopify')!);
+  </script>
+</BaseLayout>

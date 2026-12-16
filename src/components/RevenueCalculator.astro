@@ -1,0 +1,70 @@
+---
+const fields = [
+  ['Monthly visitors', 10000, 100000000, 1],
+  ['Current conversion (%)', 2, 100, 0.01],
+  ['Target conversion (%)', 2.5, 100, 0.01],
+  ['Current order value ($)', 60, 1000000, 0.01],
+  ['Target order value ($)', 70, 1000000, 0.01],
+] as const;
+---
+
+<div id="scenario" class="service-split">
+  <div class="inputs">
+    {fields.map(([label, value, max, step]) => (
+      <label>
+        {label}
+        <input type="number" required min="0" {max} {step} value={value} />
+      </label>
+    ))}
+    <button class="button button-soft" id="defaults">
+      Reset Example
+    </button>
+  </div>
+  <div class="forecast" role="status"></div>
+</div>
+<script>
+  const calc = document.querySelector('#scenario')!,
+    inputs = Array.from(calc.querySelectorAll('input')),
+    out = calc.querySelector<HTMLElement>('.forecast')!;
+  const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
+  function update() {
+    const invalid = inputs.find((x) => !x.validity.valid);
+    if (invalid) {
+      out.textContent = invalid.labels![0].textContent + ' — ' + invalid.validationMessage;
+      return;
+    }
+    const [visitors, base, target, average, goal] = inputs.map((x) => x.valueAsNumber);
+    const orders = [base, target].map((x) => (visitors * x) / 100);
+    const revenue = orders.map((x, i) => x * (i ? goal : average));
+    const delta = revenue[1] - revenue[0];
+    out.replaceChildren(
+      ...revenue.map((v, i) => {
+        const row = document.createElement('div'),
+          bar = document.createElement('div'),
+          amount = document.createElement('strong');
+        row.textContent =
+          (i ? 'Target' : 'Current') +
+          ' · ' +
+          orders[i].toLocaleString('en-US', { maximumFractionDigits: 4 }) +
+          ' orders';
+        amount.textContent = money.format(v);
+        bar.className = 'meter';
+        bar.style.width = (100 * v) / Math.max(...revenue, 0.000001) + '%';
+        row.append(amount, bar);
+        return row;
+      }),
+    );
+    const result = document.createElement('div');
+    result.textContent =
+      'Monthly change · ' +
+      money.format(delta) +
+      (revenue[0] ? ' (' + ((100 * delta) / revenue[0]).toFixed(2) + '%)' : ' (percentage unavailable at $0)');
+    out.append(result);
+  }
+  inputs.forEach((x) => (x.oninput = update));
+  calc.querySelector('button')!.onclick = () => {
+    inputs.forEach((x) => (x.value = x.defaultValue));
+    update();
+  };
+  update();
+</script>

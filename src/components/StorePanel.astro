@@ -1,0 +1,153 @@
+---
+import LineIcon from './LineIcon.astro';
+interface Props {
+  items: string[][];
+  kind: 'migration' | 'sync' | 'funnel';
+}
+const { items, kind } = Astro.props;
+const icons = ['payment', 'layers', 'store', 'people'] as const;
+---
+
+<div class:list={['journey', kind]}>
+  {kind === 'migration' ? (
+    <>
+      <label>
+        Where Are You Moving?
+        <select>
+          {items.map(([name]) => (
+            <option>{name}</option>
+          ))}
+        </select>
+      </label>
+      <div class="route">
+        <b>WooCommerce</b>
+        <span aria-hidden="true">→</span>
+        <b>Shopify</b>
+      </div>
+    </>
+  ) : (
+    <>
+      {kind === 'sync' && (
+        <div class="row order-header">
+          <strong>Order #1042</strong>
+          <label>
+            <input type="checkbox" />
+            Missing SKU
+          </label>
+        </div>
+      )}
+      <div class="stops">
+        {items.map(([name], i) => (
+          <button aria-pressed={i === 0}>
+            {kind === 'sync' ? <LineIcon name={icons[i]} /> : <span>0{i + 1}</span>}
+            {name}
+          </button>
+        ))}
+      </div>
+    </>
+  )}
+  <div class="readout" aria-live="polite">
+    {items.map(([, label, text, metric, test], i) => (
+      <div hidden={i !== 0}>
+        <h3>{label}</h3>
+        {kind === 'migration' ? (
+          <dl>
+            {[text, metric, test].map((step, j) => (
+              <>
+                <dt>{['Map', 'Rebuild', 'Verify'][j]}</dt>
+                <dd>{step}</dd>
+              </>
+            ))}
+          </dl>
+        ) : (
+          <>
+            <p>{text}</p>
+            <strong class="measure">
+              {kind === 'funnel' ? 'Track · ' : ''}
+              {metric}
+            </strong>
+          </>
+        )}
+      </div>
+    ))}
+    {kind === 'sync' && (
+      <div hidden>
+        <h3>Order Held for Review</h3>
+        <p>
+          The warehouse couldn’t match the coffee to a stock record. Staff can correct the product code and retry
+          without creating another order.
+        </p>
+        <strong class="measure">0 units reserved · No shipment sent</strong>
+      </div>
+    )}
+  </div>
+  {kind === 'sync' && (
+    <button class="button button-soft" data-run>
+      Follow an Order
+    </button>
+  )}
+</div>
+<script>
+  import gsap from 'gsap';
+  document.querySelectorAll<HTMLElement>('.journey').forEach((panel) => {
+    const buttons = panel.querySelectorAll<HTMLButtonElement>('button[aria-pressed]');
+    const cards = panel.querySelectorAll<HTMLElement>('.readout>div');
+    const select = panel.querySelector('select');
+    const missing = panel.querySelector('input');
+    const run = panel.querySelector<HTMLButtonElement>('[data-run]');
+    let timer: number | undefined;
+    function stop() {
+      window.clearInterval(timer);
+      timer = undefined;
+      if (run) run.textContent = missing?.checked ? 'Fix SKU and Retry' : 'Follow an Order';
+    }
+    function show(i: number) {
+      buttons.forEach((b, j) => {
+        b.setAttribute('aria-pressed', String(j === i));
+        b.classList.toggle('done', j < i);
+        b.disabled = !!missing?.checked && j > 1;
+      });
+      const active = missing?.checked && i === 1 ? 4 : i;
+      cards.forEach((card, j) => (card.hidden = active !== j));
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+        gsap.fromTo(
+          cards[active],
+          { opacity: 0.55, x: -8 },
+          { opacity: 1, x: 0, duration: 0.28, overwrite: true },
+        );
+    }
+    buttons.forEach(
+      (b, i) =>
+        (b.onclick = () => {
+          stop();
+          show(i);
+        }),
+    );
+    if (select)
+      select.onchange = () => {
+        const route = select.value.split(' to ');
+        panel.querySelectorAll('.route b').forEach((b, i) => (b.textContent = route[i]));
+        show(select.selectedIndex);
+      };
+    if (missing)
+      missing.onchange = () => {
+        stop();
+        show(1);
+      };
+    if (run && missing)
+      run.onclick = () => {
+        if (timer !== undefined) {
+          stop();
+          return;
+        }
+        let i = missing.checked ? 1 : 0;
+        missing.checked = false;
+        show(i);
+        run.textContent = 'Stop';
+        timer = window.setInterval(() => {
+          show(++i);
+          if (i === buttons.length - 1) stop();
+        }, 3500);
+      };
+  });
+</script>
