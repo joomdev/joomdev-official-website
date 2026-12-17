@@ -5,18 +5,19 @@ import { externalLinkAttributes } from '../utils/external-link';
 import infinityApp from '../assets/mobile-app/infinity.webp';
 import juiceApp from '../assets/mobile-app/juice.png';
 import momentumApp from '../assets/mobile-app/momentum.webp';
-interface Props { namedControls?: boolean; androidOnly?: boolean }
-const { namedControls = false, androidOnly = false } = Astro.props;
+interface Props { namedControls?: boolean; androidOnly?: boolean; crossPlatformOnly?: boolean }
+const { namedControls = false, androidOnly = false, crossPlatformOnly = false } = Astro.props;
+const single = androidOnly || crossPlatformOnly;
 const projects = [
-  { name: 'Juice Financial', android: true, sector: 'Fintech', heading: 'Card Activity on iPhone and Android', image: juiceApp, alt: 'Juice Financial mobile app screen from the published case study', copy: 'Cardholders wanted to check individual transactions and see where their money was going. JoomDev used React Native to bring transaction history and spending insights together in one mobile app.', href: juiceCase },
+  { name: 'Juice Financial', android: true, crossPlatform: true, sector: 'Fintech', heading: 'Card Activity on iPhone and Android', image: juiceApp, alt: 'Juice Financial mobile app screen from the published case study', copy: 'Cardholders wanted to check individual transactions and see where their money was going. JoomDev used React Native to bring transaction history and spending insights together in one mobile app.', href: juiceCase },
   { name: 'Infinity Energy', sector: 'Solar Sales', heading: 'Customer Information for Field Reps', image: infinityApp, alt: 'Infinity Energy mobile app visual published by JoomDev', copy: 'The sales team needed access to up-to-date customer information on site. The mobile app connected field reps with the records they needed during solar sales conversations.' },
   { name: 'Momentum Solar', sector: 'Solar Operations', heading: 'Track What Happens After a Sale', image: momentumApp, alt: 'Momentum Solar installation management app visual published by JoomDev', copy: 'Coordinators needed visibility into what stood between a sale and installation. The app brought permit and approval tracking, scheduling, and customer updates into one workflow.' },
 ] as const;
 ---
     <section class="service-section ma-dark" id="app-work" aria-labelledby="app-work-title">
       <div class="wrap-wide">
-        <header class="section-heading"><h2 class="heading-accent" id="app-work-title">{androidOnly ? <>Android App Case Study <em>Juice Financial</em></> : <>Mobile Applications <em>We’ve Built</em></>}</h2><p>{androidOnly ? 'Juice Financial wanted cardholders to be able to check a transaction and understand their spending without waiting for a statement.' : 'See what the apps do for cardholders, sales reps, and installation teams.'}</p></header>
-        {!androidOnly && <div class="ma-work-controls" data-app-work-controls hidden>
+        <header class="section-heading"><h2 class="heading-accent" id="app-work-title">{single ? <>{crossPlatformOnly ? 'React Native Case Study' : 'Android App Case Study'} <em>Juice Financial</em></> : <>Mobile Applications <em>We’ve Built</em></>}</h2><p>{single ? 'Juice Financial wanted cardholders to be able to check a transaction and understand their spending without waiting for a statement.' : 'See what the apps do for cardholders, sales reps, and installation teams.'}</p></header>
+        {!single && <div class="ma-work-controls" data-app-work-controls hidden>
           {namedControls ? projects.map(project => (
             <button class="button button-secondary" data-select-project aria-controls="app-portfolio-track">{project.name}</button>
           )) : (
@@ -27,12 +28,12 @@ const projects = [
             </>
           )}
         </div>}
-        <div class="ma-work-grid" id="app-portfolio-track" data-app-work role="region" aria-label="App projects" tabindex={androidOnly ? undefined : 0}>
-          {projects.filter((project) => !androidOnly || 'android' in project).map((project) => (
+        <div class="ma-work-grid" id="app-portfolio-track" data-app-work role="region" aria-label="App projects" tabindex={single ? undefined : 0}>
+          {projects.filter((project) => !single || (crossPlatformOnly ? 'crossPlatform' in project : 'android' in project)).map((project) => (
             <article class="content-card ma-work-card" data-project={project.name}>
               <div class="ma-work-image"><Image src={project.image} alt={project.alt} width={project.image.width} format="webp" loading="lazy" /></div>
-              <div class="ma-work-copy"><p class="type-label ma-kicker">{project.sector} · {project.name}</p><h3>{androidOnly ? 'From Card Activity to Spending Insights' : project.heading}</h3>
-                <p>{androidOnly ? 'JoomDev designed the interface, built the Android and iOS apps with React Native and helped publish them. Cardholders can open their transaction history and review spending in the same app.' : project.copy}</p>
+              <div class="ma-work-copy"><p class="type-label ma-kicker">{project.sector} · {project.name}</p><h3>{single ? 'From Card Activity to Spending Insights' : project.heading}</h3>
+                <p>{single ? 'JoomDev designed the interface, built the Android and iOS apps with React Native and helped publish them. Cardholders can open their transaction history and review spending in the same app.' : project.copy}</p>
                 {'href' in project && <a href={project.href} {...externalLinkAttributes(project.href)}>Read the Juice Financial Case Study</a>}
               </div>
             </article>

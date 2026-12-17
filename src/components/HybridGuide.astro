@@ -1,0 +1,127 @@
+---
+const approaches = [
+  ['Flutter','A distinctive interface on both platforms','Flutter draws its own widgets. Share the layout, design system and business rules across platforms.','Test custom animations and screen reader behavior on both platforms.'],
+  ['React Native','A React team or an existing TypeScript product','React Native uses native platform components. A SaaS team can reuse some data models and validation rules while building mobile screens for its customers.','Browser components don’t transfer directly. Check native dependencies and any Expo build requirements early.'],
+  ['Ionic and Capacitor','A portal with mobile-ready web screens','Ionic supplies web UI components. Capacitor can run web code in a native WebView and connect it to device plugins. This can suit a membership portal with forms and account history.','Try the heaviest screens on an older phone. Confirm plugin support and add useful mobile features beyond the website.'],
+  ['Native iOS and Android','Extensive device integration or demanding performance','Keep your backend and API contracts. SwiftUI and Jetpack Compose let each team control its own interface.','Compare the cost of two implementations with the performance required for video or hardware integrations.'],
+] as const;
+const goals = [
+  ['Launch an MVP on both platforms',[0,1],'Test one journey on both phones. Choose the stack your team can iterate on after the pilot.'],
+  ['Use our React experience',[1,2],'Choose mobile components for a new experience or evaluate web reuse if the screens already work well on phones.'],
+  ['Extend an existing web app',[2,1],'Start with a WebView trial. If touch interactions feel awkward, keep the APIs and build a new mobile interface.'],
+  ['Create a custom interface',[0,1],'Compare a shared visual system with the value of platform controls. Test the most complex animation and accessible text sizing.'],
+  ['Use hardware or intensive processing',[3,0],'Start with a native benchmark. Compare a shared interface with a native extension against it on the slowest supported device.'],
+  ['Fix or upgrade React Native / Expo',[1],'Keep the current stack as the starting point. Check the React Native version, Expo SDK, native modules and build logs before considering a migration.'],
+  ['Improve a Flutter app',[0],'Profile the affected screens and check SDK and plugin compatibility. Compare a targeted update with replacing the slow component.'],
+  ['Update Ionic or Cordova',[2],'Inventory the plugins and test unsupported dependencies first. Keep web screens that still serve users well.'],
+  ['Consolidate two native apps',[3,1,0],'Compare both feature lists first. Trial one shared feature against the cost of keeping the two existing apps.'],
+  ['Reduce maintenance costs',[0,1,2,3],'Review where your team spends time on fixes and releases. Replacing an entire stack can cost more than maintaining it.'],
+] as const;
+const comparison = [
+  ['React Native','JavaScript or TypeScript','Shared logic and native UI components','Native modules and platform-specific behavior'],
+  ['Flutter','Dart','Widgets, layout and business rules','Plugin support and device performance'],
+  ['Ionic and Capacitor','HTML, CSS and JavaScript','Suitable web screens and forms in a WebView','Plugin coverage and touch interactions'],
+  ['Native apps','Swift and Kotlin','API contracts and backend services','Separate client code and release work'],
+];
+---
+<section class="service-section ma-tint" id="frameworks" aria-labelledby="guide-title">
+  <div class="wrap-wide" data-guide>
+    <header class="section-heading">
+      <h2 class="heading-accent" id="guide-title">Which Framework <em>Fits Your App?</em></h2>
+      <p>Choose your first priority to narrow the comparison. We’ll check the fit against your code, budget and hardest device requirement during discovery.</p>
+    </header>
+    <div class="guide">
+      <div class="options" hidden>
+        {goals.map(([label,ids,why]) => <button type="button" data-ids={ids.join(',')} data-why={why}>{label}</button>)}
+      </div>
+      <div aria-live="polite">
+        <p data-reason hidden></p>
+        <div class="ma-platform-grid">
+          {approaches.map(([name,fit,body,test]) => (
+            <article class="content-card brand-corner"><h3>{name}</h3><strong>Best suited for</strong><p>{fit}</p><strong>What you can reuse</strong><p>{body}</p><strong>What to check</strong><p>{test}</p></article>
+          ))}
+        </div>
+        <div class="service-actions"><a href="#app-project" class="button button-primary">Help Me Choose a Framework</a>
+          <button type="button" class="button button-soft" hidden>Compare All Four</button>
+        </div>
+      </div>
+    </div>
+    <details class="comparison">
+      <summary>Compare Frameworks Side by Side</summary>
+      <div tabindex="0" role="region" aria-label="Framework comparison">
+        <table>
+          <thead><tr><th scope="col">Approach</th><th scope="col">Language</th><th scope="col">Shared Work</th><th scope="col">Check First</th></tr></thead>
+          <tbody>{comparison.map(([name,...cells]) => <tr><th scope="row">{name}</th>{cells.map(cell => <td>{cell}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</section>
+<script>
+  import gsap from 'gsap';
+  const guide = document.querySelector<HTMLElement>('[data-guide]');
+  if (guide) {
+    const options = guide.querySelector<HTMLElement>('.options')!;
+    const all = guide.querySelector<HTMLButtonElement>('button.button')!;
+    const keys = options.querySelectorAll('button');
+    const cards = guide.querySelectorAll('article');
+    const why = guide.querySelector<HTMLElement>('[data-reason]')!;
+    const interest = document.querySelector<HTMLElement>('[data-interest]')!;
+    const cta = guide.querySelector<HTMLAnchorElement>('a.button')!;
+    document.querySelectorAll<HTMLAnchorElement>('a[href="#app-project"]').forEach(link => {
+      if (link === cta) return;
+      link.addEventListener('click', () => interest.textContent = link.dataset.priority ? 'Include this request in your message · ' + link.dataset.priority : '');
+    });
+    const choose = (button?: HTMLButtonElement) => {
+      const ids = button?.dataset.ids?.split(',').map(Number);
+      keys.forEach(key => key.setAttribute('aria-pressed',String(key === button)));
+      cards.forEach((card,i) => {
+        card.hidden = ids ? !ids.includes(i) : false;
+        card.style.order = String(ids?.indexOf(i) ?? i);
+      });
+      why.textContent = button?.dataset.why ?? 'Compare all four approaches below.';
+      why.hidden = false;
+      const existing = ids?.length === 1;
+      guide.querySelector('.ma-platform-grid')!.classList.toggle('single', existing);
+      cta.textContent = existing ? 'Discuss My Existing App' : 'Help Me Choose a Framework';
+      cta.onclick = () => {
+        interest.textContent = button ? 'Include this priority in your message · ' + button.textContent : '';
+      };
+      if(matchMedia('(prefers-reduced-motion: no-preference)').matches)
+        gsap.fromTo(cards,{opacity:.5,y:5},{opacity:1,y:0,duration:.22,overwrite:true});
+    };
+    keys.forEach(key => key.onclick = () => choose(key));
+    all.onclick = () => choose();
+    options.hidden = all.hidden = false;
+    choose(keys[0]);
+    interest.textContent = "";
+  }
+</script>
+<style>
+  .guide { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2.4fr); gap:2rem; }
+  .guide:not(:has(.options:not([hidden]))) { display:block; }
+  .options:not([hidden]) { display:grid; gap:.4rem; align-content:start; }
+  button { cursor:pointer; }
+  .options button { background:white; border:1px solid var(--color-border); color:var(--color-text); font:inherit; font-weight:600; text-align:left; padding:.6rem .85rem; border-radius:.75rem; }
+  .options button:hover { border-color:var(--color-primary); }
+  .options button[aria-pressed=true] { background:var(--color-primary); color:white; }
+  .guide button:focus-visible { outline:3px solid var(--color-link); outline-offset:3px; }
+  [hidden] { display:none; }
+  article { padding-right:1.4rem; }
+  h3 { padding-right:1.5rem; }
+  strong { color:var(--color-link-strong); }
+  article strong { display:block; margin-top:.85rem; font-size:var(--size-small); }
+  .single { grid-template-columns:1fr; }
+  .comparison { margin-top:1.5rem; }
+  .comparison summary { cursor:pointer; font-weight:650; color:var(--color-link-strong); }
+  .comparison div { overflow:auto; margin-top:1rem; }
+  table { width:100%; min-width:38rem; border-collapse:collapse; background:white; font-size:var(--size-small); }
+  th,td { padding:.85rem; text-align:left; border:1px solid var(--color-border); }
+  thead { background:var(--color-navy); color:white; }
+  [data-reason] { margin-top:0; }
+  @media(max-width:960px) {
+    .guide { grid-template-columns:1fr; gap:1rem; }
+    .options { grid-template-columns:1fr 1fr; }
+    .options button { padding:.65rem; font-size:var(--size-small); }
+  }
+</style>

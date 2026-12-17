@@ -1,0 +1,797 @@
+---
+const records = [
+  ['Maple Hotel', 'Replace pump', 'Mia', 'Jun 12', 'Review'],
+  ['Cedar Hall', 'Inspect lift', 'Sam', 'Jun 13', 'Scheduled'],
+  ['Pine House', 'Repair gate', 'Jo', 'Jun 14', 'Review'],
+  ['Lake Lodge', 'Test alarm', 'Sam', 'Jun 16', 'Scheduled'],
+];
+const flows = [
+  [
+    'Purchase approval',
+    'Buyer requests a pump',
+    'Manager checks the budget',
+    'Purchasing',
+    'ERP purchase order',
+    'Committed spend',
+  ],
+  [
+    'Employee onboarding',
+    'HR adds a new hire',
+    'Team lead checks access',
+    'IT',
+    'Identity directory',
+    'Open setup tasks',
+  ],
+  [
+    'Customer service',
+    'Customer requests a repair',
+    'Agent checks coverage',
+    'Service desk',
+    'CRM ticket',
+    'Response queue',
+  ],
+  [
+    'Work order',
+    'Engineer submits job notes',
+    'Supervisor checks the work',
+    'Dispatch',
+    'Job register',
+    'Completed visits',
+  ],
+  [
+    'Invoice approval',
+    'Supplier submits an invoice',
+    'Finance matches the order',
+    'Accounts payable',
+    'Accounting ledger',
+    'Upcoming payments',
+  ],
+];
+const { view } = Astro.props as { view: string };
+---
+
+<div class="desk" data-desk={view}>
+  <div class="chrome">
+    <span aria-hidden="true">● ● ●</span>
+    <b>Northline / {view}</b>
+  </div>
+  <div class="canvas">
+    {view === 'Subscriptions' && (
+      <>
+        <div class="bar">
+          <strong>Workspace Billing</strong>
+          <select aria-label="Subscription plan">
+            <option>Starter</option>
+            <option>Team</option>
+          </select>
+        </div>
+        <div class="metrics">
+          <span>
+            Members<b>3</b>
+          </span>
+          <span>
+            Seats<b data-limit>5</b>
+          </span>
+          <span>
+            Jobs used<b>18</b>
+          </span>
+        </div>
+        <label>
+          Monthly job allowance <progress value="18" max="25"></progress>
+        </label>
+        <div class="note" aria-live="polite">
+          18 of 25 jobs used. Two seats available.
+        </div>
+      </>
+    )}
+    {view === 'Reports' && (
+      <>
+        <div class="bar">
+          <strong>Job Completion</strong>
+          <select aria-label="Reporting period">
+            <option>This week</option>
+            <option>Last week</option>
+          </select>
+        </div>
+        {['North', 'South', 'West'].map((name, i) => (
+          <label>
+            {name} <b data-value>{[18, 14, 9][i]}</b>
+            <progress max="20" value={[18, 14, 9][i]}></progress>
+          </label>
+        ))}
+        <div class="note" aria-live="polite">
+          41 of 60 jobs complete. West has 11 open jobs.
+        </div>
+      </>
+    )}
+    {view === 'Bookings' && (
+      <>
+        <strong>Book a Site Visit</strong>
+        <label>
+          June 12 · Arrival time{' '}
+          <select aria-label="Arrival time">
+            <option>9 am</option>
+            <option>11 am</option>
+            <option>2 pm</option>
+          </select>
+        </label>
+        <div class="note" aria-live="polite">
+          Maple Hotel · Choose a time for your site visit.
+        </div>
+        <button class="button button-primary" data-action>
+          Reserve Visit
+        </button>
+      </>
+    )}
+    {view === 'Assistant' && (
+      <>
+        <strong>Service Desk Assistant</strong>
+        <label>
+          Customer question{' '}
+          <select aria-label="Customer question">
+            <option>Can I move my visit?</option>
+            <option>Is my pump covered?</option>
+          </select>
+        </label>
+        <div class="note" aria-live="polite">
+          Search the booking policy and service agreement.
+        </div>
+        <button class="button button-primary" data-action>
+          Find Answer
+        </button>
+      </>
+    )}
+    {view === 'Operations' && (
+      <>
+        <div class="bar">
+          <strong>Service Overview</strong>
+          <select aria-label="Preview size">
+            <option>Desktop</option>
+            <option>Tablet</option>
+            <option>Phone</option>
+          </select>
+        </div>
+        <div class="metrics">
+          <span>
+            Clients<b>24</b>
+          </span>
+          <span>
+            Open jobs<b data-jobs>18</b>
+          </span>
+          <span>
+            Parts left<b data-stock>32</b>
+          </span>
+        </div>
+        <div class="plot">
+          <div>
+            <small>Sales · Last 7 days</small>
+            <strong>$12,480</strong>
+            <small>16 payments</small>
+          </div>
+          <svg viewBox="0 0 240 84" role="img" aria-label="Daily sales, highest on day six">
+            <defs>
+              <linearGradient id="wash" x2="0" y2="1">
+                <stop stop-color="#507eff" stop-opacity=".42" />
+                <stop offset="1" stop-color="#507eff" stop-opacity=".02" />
+              </linearGradient>
+            </defs>
+            <path d="M0 21H240M0 42H240M0 63H240" stroke="#dce5f4" />
+            <path d="M0 64L40 42 80 51 120 22 160 37 200 8 240 19V84H0Z" fill="url(#wash)" />
+            <path d="M0 64L40 42 80 51 120 22 160 37 200 8 240 19" fill="none" stroke="#163df5" stroke-width="3" />
+          </svg>
+        </div>
+        <div class="bar">
+          <b>Maple Hotel · Pump replacement</b>
+          <span class="tag" data-state>
+            Pending
+          </span>
+        </div>
+        <div class="rail">
+          <span>CRM</span>
+          <i></i>
+          <span>Inventory</span>
+          <i></i>
+          <span>Dispatch</span>
+        </div>
+        <div class="note" aria-live="polite">
+          Customer message · “June 12 works for us. Please bring the replacement pump.”
+        </div>
+        <div class="bar">
+          <button class="button button-primary" data-action>
+            Approve Work Order
+          </button>
+          <button data-summary aria-pressed="false">
+            ✦ AI Summary
+          </button>
+        </div>
+      </>
+    )}
+    {view === 'Requests' && (
+      <>
+        <div class="bar">
+          <strong>Service Requests</strong>
+          <button class="button button-primary" data-action>
+            Turn Into App
+          </button>
+        </div>
+        <div data-tools hidden>
+          <div class="metrics">
+            <span>
+              Total<b>4</b>
+            </span>
+            <span>
+              Review<b data-count>2</b>
+            </span>
+            <span>
+              Scheduled<b data-done>2</b>
+            </span>
+          </div>
+          <div class="bar">
+            <input type="search" aria-label="Search records" placeholder="Search requests" />
+            <select aria-label="Filter by status">
+              <option>All statuses</option>
+              <option>Review</option>
+              <option>Scheduled</option>
+            </select>
+          </div>
+        </div>
+        <div class="sheet">
+          {records.map(([name, job, owner, date, status]) => (
+            <div class="record" data-status={status}>
+              <span>
+                <b>{name}</b>
+                {job}
+              </span>
+              <span>{date}</span>
+              <span data-plain>{owner}</span>
+              <span data-plain>{status}</span>
+              <select hidden aria-label={'Assign ' + name}>
+                {['Mia', 'Sam', 'Jo'].map((person) => (
+                  <option selected={person === owner}>{person}</option>
+                ))}
+              </select>
+              <button
+                hidden
+                disabled={status === 'Scheduled'}
+                aria-label={(status === 'Review' ? 'Approve ' : 'Scheduled ') + name}
+              >
+                {status === 'Review' ? 'Approve' : 'Scheduled'}
+              </button>
+            </div>
+          ))}
+        </div>
+        <p data-empty hidden>
+          No matching requests. Try another name or status.
+        </p>
+        <small data-log aria-live="polite">
+          Requests.xlsx · June
+        </small>
+      </>
+    )}
+    {view === 'Portal' && (
+      <>
+        <div class="bar">
+          <strong>Maple Hotel</strong>
+          <select aria-label="Portal role">
+            <option>Customer</option>
+            <option>Administrator</option>
+          </select>
+        </div>
+        <div class="tabs">
+          {['Overview', 'Requests', 'Documents', 'Invoices', 'Support'].map((t) => (
+            <button>{t}</button>
+          ))}
+        </div>
+        <div class="note" aria-live="polite"></div>
+        <button class="button button-primary" data-action>
+          Request Service
+        </button>
+      </>
+    )}
+    {view === 'Workflows' && (
+      <>
+        <select aria-label="Choose a workflow">
+          {flows.map(([title]) => (
+            <option>{title}</option>
+          ))}
+        </select>
+        {flows.map(([, start, review, team, system, report], i) => (
+          <div hidden={i !== 0} data-flow>
+            <ol>
+              <li>{start}</li>
+              <li>{review}</li>
+              <li>Notify {team}</li>
+              <li>Update {system}</li>
+              <li>Generate report · {report}</li>
+            </ol>
+          </div>
+        ))}
+        <div class="bar">
+          <button class="button button-primary" data-action>
+            Approve
+          </button>
+          <button data-revise>Request Revision</button>
+        </div>
+        <small aria-live="polite">Waiting for review</small>
+      </>
+    )}
+  </div>
+</div>
+<script>
+  import gsap from 'gsap';
+  for (const desk of document.querySelectorAll<HTMLElement>('[data-desk]')) {
+    const get = (s: string) => desk.querySelector<HTMLElement>(s)!;
+    const action = get('[data-action]');
+    const select = desk.querySelector('select')!;
+    const note = get('.note');
+    function animate(s: string) {
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches)
+        gsap.fromTo(
+          desk.querySelectorAll(s),
+          { y: 7, opacity: 0.35 },
+          { y: 0, opacity: 1, duration: 0.28, stagger: 0.075, overwrite: true },
+        );
+    }
+    if (desk.dataset.desk === 'Subscriptions') {
+      select.onchange = () => {
+        const team = select.selectedIndex === 1;
+        get('[data-limit]').textContent = team ? '12' : '5';
+        desk.querySelector('progress')!.max = team ? 100 : 25;
+        note.textContent = team
+          ? '18 of 100 jobs used. Nine seats available.'
+          : '18 of 25 jobs used. Two seats available.';
+        animate('.metrics b,.note');
+      };
+    }
+    if (desk.dataset.desk === 'Reports') {
+      select.onchange = () => {
+        const last = select.selectedIndex === 1;
+        const values = last ? [12, 16, 19] : [18, 14, 9];
+        desk.querySelectorAll('progress').forEach((bar, i) => {
+          bar.value = values[i];
+          bar.previousElementSibling!.textContent = String(values[i]);
+        });
+        note.textContent = last
+          ? '47 of 60 jobs complete. North has 8 open jobs.'
+          : '41 of 60 jobs complete. West has 11 open jobs.';
+        animate('progress,.note');
+      };
+    }
+    if (desk.dataset.desk === 'Bookings') {
+      action.onclick = () => {
+        select.disabled = !select.disabled;
+        note.textContent = select.disabled
+          ? 'Maple Hotel · June 12 at ' + select.value + ' reserved. Mia’s calendar updated.'
+          : 'Maple Hotel · Choose a time for your site visit.';
+        action.textContent = select.disabled ? 'Change Time' : 'Reserve Visit';
+        animate('.note');
+      };
+    }
+    if (desk.dataset.desk === 'Assistant') {
+      const initial = note.textContent;
+      let draft = false;
+      select.onchange = () => {
+        draft = false;
+        note.textContent = initial;
+        action.textContent = 'Find Answer';
+      };
+      action.onclick = () => {
+        if (draft) {
+          select.onchange?.call(select, new Event('change'));
+          return;
+        }
+        draft = true;
+        note.textContent = select.selectedIndex
+          ? 'Service agreement · The pump model is missing. Ask a technician to verify coverage before replying.'
+          : 'Booking policy § 3 · Draft for review — You can change your visit up to 24 hours in advance from your account.';
+        action.textContent = 'Clear Answer';
+        animate('.note');
+      };
+    }
+    if (desk.dataset.desk === 'Operations') {
+      select.onchange = () => {
+        desk.style.maxWidth = ['100%', '26rem', '20rem'][select.selectedIndex];
+        animate('.canvas');
+      };
+      let approved = false;
+      const message = note.textContent;
+      const ai = get('[data-summary]');
+      ai.onclick = () => {
+        const summarize = ai.getAttribute('aria-pressed') === 'false';
+        ai.setAttribute('aria-pressed', String(summarize));
+        ai.textContent = summarize ? 'View Message' : '✦ AI Summary';
+        note.textContent = summarize
+          ? '✦ AI draft · June 12 confirmed. Reserve one pump. Mia is available for dispatch.'
+          : message;
+        animate('.note');
+      };
+      action.onclick = () => {
+        approved = !approved;
+        get('[data-state]').textContent = approved ? 'Scheduled' : 'Pending';
+        get('[data-jobs]').textContent = approved ? '19' : '18';
+        get('[data-stock]').textContent = approved ? '31' : '32';
+        note.textContent = approved ? '✓ Pump reserved. Mia assigned. Confirmation sent to Maple Hotel.' : message;
+        ai.hidden = approved;
+        ai.textContent = '✦ AI Summary';
+        ai.setAttribute('aria-pressed', 'false');
+        action.textContent = approved ? 'Reset Order' : 'Approve Work Order';
+        animate('.metrics b,.rail > *,.note');
+      };
+    }
+    if (desk.dataset.desk === 'Requests') {
+      const rows = [...desk.querySelectorAll<HTMLElement>('.record')];
+      const search = desk.querySelector('input')!;
+      const log = get('[data-log]');
+      let app = false;
+      function filter() {
+        rows.forEach((row) => {
+          const value = row.querySelector('select')!.value;
+          row.hidden =
+            app &&
+            ((select.selectedIndex > 0 && row.dataset.status !== select.value) ||
+              ![row.firstElementChild!.textContent, value, row.dataset.status]
+                .join(' ')
+                .toLowerCase()
+                .includes(search.value.toLowerCase().trim()));
+        });
+        get('[data-empty]').hidden = rows.some((r) => !r.hidden);
+        const pending = rows.filter((r) => r.dataset.status === 'Review').length;
+        get('[data-count]').textContent = String(pending);
+        get('[data-done]').textContent = String(rows.length - pending);
+      }
+      search.oninput = select.onchange = filter;
+      action.onclick = () => {
+        const positions = rows.map((row) => row.getBoundingClientRect().top);
+        app = !app;
+        action.textContent = app ? 'View Sheet' : 'Turn Into App';
+        get('[data-tools]').hidden = !app;
+        get('.sheet').classList.toggle('active', app);
+        desk.querySelectorAll<HTMLElement>('.record select,.record button').forEach((el) => (el.hidden = !app));
+        desk.querySelectorAll<HTMLElement>('[data-plain]').forEach((el) => (el.hidden = app));
+        filter();
+        if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+          const offsets = rows.map((row, i) => positions[i] - row.getBoundingClientRect().top);
+          rows.forEach((row, i) => {
+            if (!row.hidden)
+              gsap.fromTo(
+                row,
+                { y: offsets[i], opacity: 0.4 },
+                { y: 0, opacity: 1, duration: 0.42, delay: i * 0.05, overwrite: true },
+              );
+          });
+        }
+      };
+      rows.forEach((row) => {
+        const owner = row.querySelector('select')!;
+        const btn = row.querySelector('button')!;
+        function update(event: string) {
+          log.textContent = row.querySelector('b')!.textContent + ' · ' + event + ' · ' + log.textContent;
+          filter();
+        }
+        owner.onchange = () => {
+          row.children[2].textContent = owner.value;
+          update('Assigned to ' + owner.value);
+        };
+        btn.onclick = () => {
+          btn.disabled = true;
+          btn.setAttribute('aria-label', 'Scheduled ' + row.querySelector('b')!.textContent);
+          btn.textContent = row.children[3].textContent = row.dataset.status = 'Scheduled';
+          update('Approved · Reminder queued for ' + owner.value + ' on ' + row.children[1].textContent);
+        };
+      });
+    }
+    if (desk.dataset.desk === 'Portal') {
+      let tab = 0,
+        stage = 0;
+      const tabs = desk.querySelectorAll<HTMLButtonElement>('button:not([data-action])');
+      function render() {
+        const admin = select.selectedIndex === 1;
+        const status = [
+          'No open tickets',
+          'Ticket 42 · Check water pressure · Awaiting assignment',
+          'Ticket 42 · Visit assigned to Mia',
+        ][stage];
+        tabs.forEach((b, i) => b.setAttribute('aria-pressed', String(tab === i)));
+        note.textContent = (
+          admin
+            ? [
+                'Dispatch queue · ' + status,
+                status,
+                'Inspector checklist · Internal only',
+                'Invoice 310 · Paid · Ledger posted',
+                'Team inbox · Sam on duty',
+              ]
+            : [
+                'Next visit · June 12 · Pump replacement',
+                status,
+                'Pump warranty · Valid until June 2028',
+                'Invoice 310 · Paid · $240',
+                'Service desk · Mon–Fri · 9 am to 5 pm',
+              ]
+        )[tab];
+        action.hidden = tab > 1;
+        action.textContent =
+          stage === 2
+            ? 'Reset Request'
+            : admin
+              ? stage
+                ? 'Assign Task to Mia'
+                : 'Switch to Customer'
+              : stage
+                ? 'View as Administrator'
+                : 'Request Service';
+        animate('.note');
+      }
+      tabs.forEach(
+        (b, i) =>
+          (b.onclick = () => {
+            tab = i;
+            render();
+          }),
+      );
+      select.onchange = render;
+      action.onclick = () => {
+        if (stage === 2) {
+          stage = select.selectedIndex = 0;
+        } else if (select.selectedIndex === stage) stage++;
+        else select.selectedIndex = stage;
+        tab = 1;
+        render();
+      };
+      render();
+    }
+    if (desk.dataset.desk === 'Workflows') {
+      const flows = desk.querySelectorAll<HTMLElement>('[data-flow]');
+      function render(state: number) {
+        flows.forEach((f, i) => {
+          f.hidden = i !== select.selectedIndex;
+          f.querySelectorAll('li').forEach((item, j) => item.classList.toggle('complete', state === 1 || j < 2));
+        });
+        get('small').textContent = [
+          'Waiting for review',
+          'Approved · Notification, record and report complete',
+          'Returned to sender · No updates posted',
+        ][state];
+        action.textContent = ['Approve', 'Reset', 'Resubmit'][state];
+        get('[data-revise]').hidden = state !== 0;
+        action.onclick = () => render(state === 0 ? 1 : 0);
+        animate('[data-flow]:not([hidden]) li');
+      }
+      select.onchange = () => render(0);
+      get('[data-revise]').onclick = () => render(2);
+      render(0);
+    }
+  }
+</script>
+<style>
+  progress {
+    display: block;
+    width: 100%;
+    margin-top: 0.4rem;
+    accent-color: var(--color-primary);
+  }
+  label select {
+    display: block;
+    margin-top: 0.55rem;
+    width: 100%;
+  }
+
+  .desk [hidden] {
+    display: none;
+  }
+  .desk {
+    width: 100%;
+    min-width: 0;
+    margin: auto;
+    container-type: inline-size;
+    color: var(--color-text);
+    background: white;
+    border-radius: var(--radius-card);
+    box-shadow: 0 25px 65px #0b27562b;
+    border: 1px solid var(--color-border);
+    font-size: var(--size-small);
+    line-height: 1.45;
+  }
+  .chrome,
+  .bar,
+  .rail,
+  .tabs {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+  }
+  .chrome {
+    background: var(--color-surface-muted);
+    padding: 0.8rem 4%;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    color: var(--color-text-muted);
+    font-size: var(--size-caption);
+  }
+  .chrome span:first-child {
+    letter-spacing: 0.22em;
+    color: #7496dc;
+  }
+  .canvas {
+    padding: 5%;
+    display: grid;
+    gap: 1rem;
+  }
+  strong {
+    display: block;
+    font-size: 1.25rem;
+    letter-spacing: var(--tracking-subheading);
+  }
+  .metrics,
+  .plot {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.45rem;
+  }
+  .metrics span,
+  .note,
+  .plot {
+    background: var(--color-surface-muted);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    color: var(--color-text-muted);
+  }
+  .metrics b {
+    display: block;
+    font-size: 1.55rem;
+    color: var(--color-text);
+  }
+  .metrics span:first-child {
+    background: var(--color-primary);
+    color: white;
+  }
+  .metrics span:first-child b {
+    color: white;
+  }
+  .plot {
+    grid-template-columns: 1fr 1.8fr;
+    align-items: center;
+    border: 1px solid var(--color-border);
+    background: white;
+  }
+  svg {
+    width: 100%;
+  }
+  .plot strong {
+    font-size: 1.55rem;
+    color: var(--color-text);
+  }
+  small {
+    font-size: var(--size-caption);
+  }
+  .tag,
+  li.complete::marker {
+    color: #09624e;
+  }
+  .tag {
+    background: #dcf8ec;
+    padding: 0.3rem 0.6rem;
+    border-radius: var(--radius-pill);
+  }
+  .rail {
+    color: var(--color-link-strong);
+    font-weight: 600;
+    font-size: var(--size-caption);
+  }
+  .rail i {
+    flex: 1;
+    border-top: 2px dashed #aac3ff;
+  }
+  .note {
+    background: var(--color-surface-tinted);
+    color: var(--color-primary-soft-text);
+    border-left: 3px solid var(--color-primary);
+    font-size: 0.96rem;
+  }
+  select,
+  input,
+  button:not(.button) {
+    font: inherit;
+    color: inherit;
+    background: white;
+    padding: 0.48rem 0.6rem;
+    border: 1px solid #bccbe5;
+    border-radius: 0.5rem;
+    max-width: 100%;
+    min-width: 0;
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+  button:not(.button):hover,
+  button[aria-pressed='true'] {
+    background: var(--color-primary-soft);
+    color: var(--color-primary-soft-text);
+  }
+  button:disabled {
+    cursor: default;
+    color: #09624e;
+    background: #dcf8ec;
+  }
+  .button {
+    justify-self: start;
+    min-height: 2.6rem;
+    font-size: var(--size-small);
+    padding: 0.65rem 1.15rem;
+  }
+  .tabs {
+    justify-content: start;
+  }
+  .record:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1.6fr 0.85fr 0.9fr 1.2fr;
+    align-items: center;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .record span {
+    padding: 0.6rem 0.3rem;
+  }
+  .record b {
+    display: block;
+  }
+  .sheet:not(.active) {
+    background: repeating-linear-gradient(to right, transparent 0 calc(25% - 1px), #dce5f4 calc(25% - 1px) 25%);
+    border-top: 4px solid #16765f;
+    font-size: 0.8rem;
+  }
+  .sheet:not(.active) .record {
+    grid-template-columns: repeat(4, 1fr);
+    overflow-wrap: anywhere;
+  }
+  .active .record {
+    gap: 0.45rem;
+    padding-block: 0.5rem;
+  }
+  [data-tools] .bar {
+    margin-top: 1rem;
+  }
+  [data-log] {
+    max-height: 6rem;
+    overflow: auto;
+  }
+  ol {
+    padding: 0;
+    margin: 0;
+    list-style-position: inside;
+  }
+  li {
+    padding: 0.8rem;
+    color: var(--color-text-muted);
+    border-left: 3px solid var(--color-border);
+  }
+  .complete {
+    background: #eafaf4;
+    border-color: #158065;
+    color: #134938;
+  }
+  @container (max-width:455px) {
+    .metrics span {
+      padding: 0.65rem 0.4rem;
+      font-size: 0.75rem;
+    }
+    .plot {
+      grid-template-columns: 1fr 1.25fr;
+      padding: 0.65rem;
+    }
+    .plot strong {
+      font-size: 1.1rem;
+    }
+    .active .record {
+      grid-template-columns: 1fr 1fr;
+    }
+    .chrome span:first-child {
+      display: none;
+    }
+    .rail {
+      gap: 0.25rem;
+      font-size: 0.75rem;
+    }
+  }
+</style>

@@ -1,0 +1,102 @@
+---
+import { Image } from 'astro:assets';
+import lake from '../assets/hybrid/lake.webp';
+---
+<figure data-trip>
+  <div class="phones" data-view="both" aria-hidden="true">
+    {['iPhone','Android'].map((_,i) => (
+      <div class:list={['device',i ? 'droid':'ios']}>
+        <div class="status">9:41<i></i> ▰</div>
+        <div class="nav">{i ? '←  My trips' : '‹  Trips'}<span>{i ? '⋮' : '•••'}</span></div>
+        <Image src={lake} alt="" loading="eager" fetchpriority="high" />
+        <div class="details">
+          <small>{i ? 'MY ITINERARY' : 'CANADIAN ROCKIES'}</small>
+          <strong>Lake Escape</strong>
+          <span>{i ? '3 nights · 2 travelers' : '2 guests · 3 nights'}</span>
+          <div class="dates"><b data-date>Jun 12 – 15</b><small>Confirmed</small></div>
+          <div class="pass">{i ? 'View booking' : 'View trip pass'}</div>
+        </div>
+        <div class="home"></div>
+      </div>
+    ))}
+    <svg viewBox="0 0 100 12"><path d="M26 0v3q0 3 3 3h42q3 0 3-3V0M50 6v6" fill="none" stroke="#9bc7ff" stroke-width=".45" stroke-dasharray="1 1"/></svg>
+    <b class="hub">Shared booking API</b>
+  </div>
+  <figcaption>
+    <span aria-live="polite">Roam · Concept app · June 12–15 on both phones</span>
+    <div class="service-actions" hidden>
+      <div role="group" aria-label="Compare platform layouts">
+        <button type="button" data-view="ios" aria-pressed="false">iPhone</button>
+        <button type="button" data-view="droid" aria-pressed="false">Android</button>
+        <button type="button" data-view="both" aria-pressed="true">Both</button>
+      </div>
+      <button class="button button-secondary" type="button" data-change>Change Dates</button>
+    </div>
+  </figcaption>
+</figure>
+<script>
+  import gsap from 'gsap';
+  const demo = document.querySelector('[data-trip]');
+  if (demo) {
+    const screens = demo.querySelector<HTMLElement>('.phones')!;
+    const label = demo.querySelector('figcaption span')!;
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+    const buttons = demo.querySelectorAll<HTMLButtonElement>('button[data-view]');
+    let changed = false;
+    function update() {
+      const names = { ios: 'iPhone · Trip pass', droid: 'Android · Booking', both: 'Both apps' };
+      label.textContent = 'Roam demo · ' + names[screens.dataset.view as keyof typeof names] + (changed ? ' · June 19–22' : ' · June 12–15');
+    }
+    buttons.forEach(button => button.onclick = () => {
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      screens.dataset.view = button.dataset.view;
+      update();
+      if (motion.matches) gsap.fromTo(screens.querySelectorAll('.device'), {opacity:.4,y:6}, {opacity:1,y:0,duration:.28,overwrite:true});
+    });
+    demo.querySelector<HTMLButtonElement>('[data-change]')!.onclick = () => {
+      changed = !changed;
+      const dates = screens.querySelectorAll('[data-date]');
+      dates.forEach(el => el.textContent = changed ? 'Jun 19 – 22' : 'Jun 12 – 15');
+      update();
+      if (!motion.matches) return;
+      gsap.fromTo(screens.querySelector('path'), {strokeDashoffset:14}, {strokeDashoffset:0,duration:.6,overwrite:true});
+      gsap.fromTo(dates,{y:4,opacity:.3},{y:0,opacity:1,duration:.35,overwrite:true});
+    };
+    demo.querySelector<HTMLElement>('.service-actions')!.hidden = false;
+  }
+</script>
+<style>
+  figure { margin:0; container-type:inline-size; }
+  .phones { isolation:isolate; display:flex; justify-content:center; position:relative; align-items:start; gap:6cqw; padding:1cqw 0 17cqw; font-size:2.35cqw; color:var(--color-navy); line-height:1.32; }
+  .device { position:relative; width:37cqw; box-sizing:border-box; background:white; border:1.25cqw solid #060a13; border-radius:5.6cqw; box-shadow:0 0 0 .35cqw #aac0da, 0 2cqw 6cqw #0006; overflow:hidden; }
+  .status,.nav,.dates { display:flex; align-items:center; justify-content:space-between; }
+  .status { padding:1.3cqw 2.8cqw; font-size:1.8cqw; font-weight:700; }
+  i { width:11cqw; height:2.6cqw; background:#030609; border-radius:2cqw; }
+  .nav { color:var(--color-primary); padding:.4cqw 2.3cqw 1.3cqw; font-weight:600; }
+  img { display:block; width:100%; height:23cqw; object-fit:cover; }
+  .details { padding:2cqw; }
+  strong { display:block; font-size:3.8cqw; letter-spacing:var(--tracking-heading); }
+  small { font-weight:650; color:var(--color-link-strong); font-size:1.7cqw; }
+  .dates { margin:2cqw 0; padding:1.5cqw 0; border-top:1px solid var(--color-border); }
+  .dates small { color:#106451; }
+  .pass { padding:1.4cqw; background:var(--color-primary); color:white; border-radius:1.7cqw; text-align:center; font-weight:600; }
+  .home { width:12cqw; background:#162433; height:.6cqw; margin:.5cqw auto 1cqw; border-radius:1cqw; }
+  .droid { border-radius:3.5cqw; background:#edfaf6; }
+  .droid i { width:1.7cqw; height:1.7cqw; margin:.45cqw; }
+  .droid .nav { color:#10574e; }
+  .droid img { width:90%; margin:auto; border-radius:2.4cqw; }
+  .droid .dates { background:#d4f1e8; border-radius:1.5cqw; padding-inline:1cqw; border-color:transparent; }
+  .droid .pass { background:#006858; border-radius:5cqw; margin-left:8cqw; }
+  .droid .home { width:9cqw; }
+  svg { position:absolute; bottom:6.4cqw; width:90%; z-index:-1; }
+  .phones[data-view=ios] .droid,.phones[data-view=droid] .ios,.phones:not([data-view=both]) svg { display:none; }
+  .hub { position:absolute; bottom:2cqw; padding:1cqw 3cqw; background:#183568; color:white; border:1px solid #7fadd9; border-radius:var(--radius-pill); }
+  figcaption { text-align:center; font-size:var(--size-small); color:var(--color-text-inverse-muted); }
+  .service-actions { justify-content:center; margin-top:.8rem; }
+  [hidden] { display:none; }
+  [role=group] { display:flex; padding:3px; border-radius:var(--radius-pill); background:var(--color-hero); border:1px solid var(--color-border-inverse); }
+  button { cursor:pointer; color:white; font:inherit; font-weight:600; border:0; border-radius:var(--radius-pill); padding:.55rem .85rem; background:transparent; }
+  .button-secondary { border:1px solid #80a8cb; }
+  button:is(:hover,[aria-pressed=true]) { color:var(--color-navy); background:var(--color-primary-soft); }
+  button:focus-visible { outline:3px solid var(--color-accent); outline-offset:3px; }
+</style>

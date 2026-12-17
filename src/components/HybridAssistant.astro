@@ -1,0 +1,119 @@
+---
+import { serviceUrl } from '../data/services';
+const examples = [
+  ['Late arrival','Can I check in at 10 pm?', 'Arrival policy', 'Reception closes at 9 pm. Later arrivals need approval.', 'I can ask the front desk to arrange a 10 pm arrival. Your booking will stay unchanged until they confirm.', 'Request Late Check-In', 'Request pending · Awaiting the front desk'],
+  ['Change dates','Can I move my trip to June 19?', 'Room availability', 'Two guests · June 19–22 · No rooms available', 'There’s no room for two on June 19. I can add you to the waitlist and keep your current dates.', 'Join the Waitlist', 'Waitlisted · Original dates kept'],
+  ['Airport pickup','Is my airport transfer booked?', 'Trip extras', 'No transfer on file · Pickup is optional', 'There’s no pickup on this booking. I can ask the property for a quote before you commit to a fare.', 'Request a Quote', 'Quote requested · No payment taken'],
+];
+---
+<section class="service-section ma-dark ma-ai section-motif" aria-labelledby="ai-title" data-assistant={JSON.stringify(examples)}>
+  <div class="wrap-wide service-split ma-ai-top">
+    <header class="section-heading">
+      <p class="type-label ma-kicker">AI Integration for Hybrid and Cross-Platform Apps</p>
+      <h2 class="heading-accent" id="ai-title">Give Customers Answers <em>They Can Act On</em></h2>
+      <p>“Can I check in late?” sounds simple. The answer depends on the guest’s reservation and the property’s rules. An assistant inside your app can check both, explain the options and prepare a request for approval.</p>
+      <p>We connect your existing app to approved records, limit access by user and test uncertain answers before rollout. Your team decides which actions need human review.</p>
+      <div class="service-actions">
+        <a class="button button-primary" href="#app-project">Add AI to My App</a>
+        <a class="button button-secondary" href={serviceUrl('ai-integrations')}>Explore AI Services</a>
+      </div>
+    </header>
+    <figure class="content-card">
+      <figcaption>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="14" fill="#163df5"/><path fill="white" d="M19 8Q20 23 34 24Q20 25 19 39Q18 25 4 24Q18 23 19 8M32 4Q33 11 40 12Q33 13 32 20Q31 13 24 12Q31 11 32 4"/></svg>
+        <div><strong>Roam Assistant</strong><small>Interactive simulation · Fictional data</small></div>
+      </figcaption>
+      <div hidden class="topics">
+        {examples.map(([name],i) => <button type="button" aria-pressed={i === 0}>{name}</button>)}
+      </div>
+      <div class="chat" aria-live="polite" aria-atomic="true">
+        <div class="question">{examples[0][1]}</div>
+        <div class="source"><b>{examples[0][2]}</b><span>{examples[0][3]}</span></div>
+        <div class="answer">{examples[0][4]}</div>
+      </div>
+      <div class="service-actions" hidden>
+        <button type="button" class="button button-primary" data-approve>{examples[0][5]}</button>
+        <button type="button" class="button button-soft" data-replay>Replay</button>
+      </div>
+      <small>No live AI calls or real bookings.</small>
+    </figure>
+  </div>
+</section>
+<script>
+  import gsap from 'gsap';
+  const demo = document.querySelector<HTMLElement>('[data-assistant]');
+  if (demo) {
+    const examples: string[][] = JSON.parse(demo.dataset.assistant!);
+    const topics = demo.querySelectorAll<HTMLButtonElement>('.topics button');
+    const approve = demo.querySelector<HTMLButtonElement>('[data-approve]')!;
+    const replay = demo.querySelector<HTMLButtonElement>('[data-replay]')!;
+    const source = demo.querySelector<HTMLElement>('.source')!;
+    const answer = demo.querySelector<HTMLElement>('.answer')!;
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+    let preview: IntersectionObserver | undefined;
+    let index = 0;
+    let timer = 0;
+    function run(i: number) {
+      preview?.disconnect();
+      index = i;
+      window.clearTimeout(timer);
+      gsap.killTweensOf([source,answer]);
+      const [,question,record,fact,reply,action] = examples[i];
+      topics.forEach((key,j) => key.setAttribute('aria-pressed',String(i === j)));
+      demo!.querySelector('.question')!.textContent = question;
+      source.querySelector('b')!.textContent = record;
+      source.querySelector('span')!.textContent = fact;
+      approve.textContent = action;
+      approve.disabled = true;
+      answer.textContent = 'Checking the booking and property records…';
+      answer.classList.add('checking');
+      if (motion.matches) gsap.fromTo(source,{y:6,opacity:.4},{y:0,opacity:1,duration:.4});
+      timer = window.setTimeout(() => {
+        answer.textContent = reply;
+        answer.classList.remove('checking');
+        approve.disabled = false;
+        if (motion.matches) gsap.fromTo(answer,{y:6,opacity:.4},{y:0,opacity:1,duration:.3});
+      },motion.matches ? 900 : 0);
+    }
+    demo.querySelectorAll<HTMLElement>('[hidden]').forEach(el => el.hidden = false);
+    if (motion.matches && 'IntersectionObserver' in window) {
+      preview = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) run(0);
+      }, {threshold: .65});
+      preview.observe(demo.querySelector('figure')!);
+    }
+    topics.forEach((button,i) => button.onclick = () => run(i));
+    replay.onclick = () => run(index);
+    approve.onclick = () => {
+      preview?.disconnect();
+      answer.textContent = examples[index][6];
+      approve.disabled = true;
+      replay.focus({preventScroll:true});
+    };
+  }
+</script>
+<style>
+  figure { margin:0; color:var(--color-text); min-width:0; --card-background:white; }
+  figcaption,.topics { display:flex; align-items:center; gap:.75rem; }
+  svg { width:2.75rem; flex:none; }
+  small { display:block; font-size:var(--size-caption); color:var(--color-text-muted); }
+  .topics { gap:.4rem; flex-wrap:wrap; margin-top:1rem; }
+  button { cursor:pointer; }
+  .topics button { background:white; border:1px solid #92abcd; border-radius:var(--radius-pill); font:inherit; font-size:var(--size-small); padding:.45rem .7rem; color:var(--color-link-strong); }
+  .topics button[aria-pressed=true] { background:var(--color-navy); color:white; }
+  .topics button:hover { border-color:var(--color-primary); }
+  .chat { margin-top:1.25rem; display:grid; gap:.9rem; line-height:1.45; }
+  .question { justify-self:end; background:var(--color-primary); color:white; border-radius:1.3rem 1.3rem .2rem 1.3rem; padding:.7rem 1rem; }
+  .source { border-left:3px solid #09725b; background:#e8f9f3; padding:.65rem 1rem; font-size:var(--size-small); color:#135445; }
+  .source b { display:block; }
+  .answer { min-height:4.4em; }
+  .checking { color:var(--color-link); }
+  @media (prefers-reduced-motion:no-preference) {
+    .checking::after { content:''; display:block; margin-top:.65rem; height:.35rem; border-radius:1rem; background:linear-gradient(90deg,#e2efff,#3560fa,#e2efff); background-size:200% 100%; animation:scan .9s linear; }
+    @keyframes scan { to { background-position:200% 0; } }
+  }
+  figure .service-actions { margin:1rem 0; }
+  [hidden] { display:none; }
+  button:disabled { background:var(--color-surface-tinted); color:var(--color-text-muted); cursor:default; }
+  figure button:focus-visible { outline:3px solid var(--color-link); outline-offset:3px; }
+</style>

@@ -52,6 +52,12 @@ export const apps = [
     description: 'Use a shared codebase to launch on iOS and Android and simplify ongoing updates.',
     slug: 'hybrid-app-development-services',
   },
+  {
+    title: 'Web app development',
+    icon: 'browser',
+    description: 'Build browser-based products, customer portals and internal tools.',
+    slug: 'web-app-development-services',
+  },
 ] as const;
 
 export const crmPlatforms = [
@@ -96,6 +102,8 @@ const localServices = new Set([
   'mobile-app-development-services',
   'ios-app-development-services',
   'android-app-development-services',
+  'hybrid-app-development-services',
+  'web-app-development-services',
   'ai-integrations',
 ]);
 
@@ -131,6 +139,7 @@ const items = {
   'mobile-app-development-services': ['Mobile App Development', 'Plan, design and launch your app.', 'layout'],
   'ios-app-development-services': ['iOS Apps', 'Native apps for iPhone and iPad.', 'code'],
   'android-app-development-services': ['Android Apps', 'Reach users across Android devices.', 'layers'],
+  'web-app-development-services': ['Web Apps', 'Build SaaS products and business tools.', 'layout'],
   'hybrid-app-development-services': ['Hybrid Apps', 'One codebase for iOS and Android.', 'refresh'],
   'ai-integrations': ['AI Integration', 'Connect AI to the software you use.', 'plug'],
   'ai-integrations/#custom-ai-agents': ['Custom AI Agents', 'Give agents a job and clear limits.', 'automation'],

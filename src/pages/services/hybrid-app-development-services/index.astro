@@ -1,0 +1,319 @@
+---
+import { Image } from 'astro:assets';
+import HybridTrip from '../../../components/HybridTrip.astro';
+import HybridGuide from '../../../components/HybridGuide.astro';
+import HybridPlanner from '../../../components/HybridPlanner.astro';
+import HybridAssistant from '../../../components/HybridAssistant.astro';
+import review from '../../../assets/hybrid/review.webp';
+import HybridJourney from '../../../components/HybridJourney.astro';
+import workshop from '../../../assets/hybrid/workshop.webp';
+import web from '../../../assets/hybrid/web.webp';
+import development from '../../../assets/hybrid/development.webp';
+import ClientLogos from '../../../components/ClientLogos.astro';
+import ContactForm from '../../../components/ContactForm.astro';
+import Industries from '../../../components/Industries.astro';
+import LineIcon from '../../../components/LineIcon.astro';
+import ServiceContactLinks from '../../../components/ServiceContactLinks.astro';
+import ServiceBreadcrumbs from '../../../components/ServiceBreadcrumbs.astro';
+import ServiceFaq from '../../../components/ServiceFaq.astro';
+import ServiceTimeline from '../../../components/ServiceTimeline.astro';
+import Testimonials from '../../../components/Testimonials.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { fundKiteQuote, industries, mobileUrl, mobilePath, quotes } from '../../../data/mobile-app';
+import { services, process, faq, faqGroups, repairs, reasons } from '../../../data/hybrid';
+import { serviceUrl } from '../../../data/services';
+import MobilePortfolio from '../../../components/MobilePortfolio.astro';
+import MobileResources from '../../../components/MobileResources.astro';
+import { sitePath } from '../../../utils/site-path';
+import '../../../styles/mobile-app-service.css';
+
+
+const title = 'Hybrid App Development Services for iOS and Android';
+const description = 'Hire JoomDev for hybrid app development services. Build an iOS and Android product, fix a React Native app or get ongoing Flutter and Expo support.';
+const hybridUrl = new URL('/services/hybrid-app-development-services/', mobileUrl).href;
+const home = new URL('/', mobileUrl).href;
+const organizationId = home + '#organization';
+const shareImage = home + 'wp-content/uploads/2023/05/juice-landing-img-2.png';
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': home + '#website', url: home, name: 'JoomDev' },
+    { '@type': 'Organization', '@id': organizationId, name: 'JoomDev', url: home },
+    {
+      '@type': 'Service', '@id': hybridUrl + '#service', name: title,
+      serviceType: 'Hybrid and Cross-Platform App Development', url: hybridUrl, description, provider: { '@id': organizationId },
+    },
+    {
+      '@type': ['WebPage', 'FAQPage'], '@id': hybridUrl + '#webpage', url: hybridUrl, name: title, description, isPartOf: { '@id': home + '#website' },
+      about: { '@id': hybridUrl + '#service' }, breadcrumb: { '@id': hybridUrl + '#breadcrumbs' },
+      mainEntity: faq.map(([question, answer]) => ({
+        '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList', '@id': hybridUrl + '#breadcrumbs',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: home },
+        { '@type': 'ListItem', position: 2, name: 'Services', item: new URL('/services/', home).href },
+        { '@type': 'ListItem', position: 3, name: 'Mobile App Development Services', item: mobileUrl },
+        { '@type': 'ListItem', position: 4, name: title, item: hybridUrl },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} immersive externalLinksInNewTab>
+  <Fragment slot="head">
+    <link rel="icon" type="image/svg+xml" href={sitePath('/joomdev-logo.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title + ' | JoomDev'} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={hybridUrl} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:alt" content="Juice Financial mobile application" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </Fragment>
+  <div class="mobile-service hybrid-service">
+    <header class="ma-hero">
+      <div class="wrap-wide">
+        <ServiceBreadcrumbs current="Hybrid App Development" parent={{ name: 'Mobile App Development', path: mobilePath }} />
+        <div class="service-split ma-hero-grid">
+          <div>
+            <p class="type-label ma-kicker">Hybrid App Development Company</p>
+            <h1 class="heading-accent">Hybrid App Development Services <em>for iOS and Android</em></h1>
+            <p class="type-lead">Launch on both platforms, extend your web product or get a stalled release back on track. JoomDev builds and maintains apps with React Native, Flutter and Ionic.</p>
+            <div class="service-actions">
+              <a class="button button-primary" href="#app-project">Discuss Your Project</a>
+              <a class="button button-secondary" href="#app-work">Explore Our Work</a>
+            </div>
+            <a class="repair-link" href="#modernize">Need help fixing an existing app?</a>
+          </div>
+          <HybridTrip />
+        </div>
+      </div>
+    </header>
+    <ClientLogos externalLinksInNewTab />
+
+    <section class="service-section" aria-labelledby="opportunities">
+      <div class="wrap-wide">
+        <header class="section-heading">
+          <h2 class="heading-accent" id="opportunities">One Product. Multiple Platforms. <em>More Business Opportunities.</em></h2>
+          <p>When your iPhone and Android teams build the same feature separately, one group of customers can wait months for an update. Sharing common logic helps both teams release changes together while keeping each app familiar to its users.</p>
+        </header>
+        <div class="card-grid paths">
+          {[
+            {image: workshop, alt:'Product team discussing a prototype', title:'Launch a New Mobile Product', body:'Run one pilot across both platforms. Find out which customers return or start a paid plan before investing in more features.', link:'Compare Your Options', href:'#frameworks'},
+            {image: web, alt:'A developer reviewing web application code on a laptop', title:'Extend Your Web Application', body:'Keep the accounts and APIs your customers already use. Add mobile features that matter away from a desk, such as an offline pass.', link:'Explore Web-to-Mobile Development', href:'#web-mobile'},
+            {image: development, alt:'Developer working across two displays', title:'Fix or Upgrade an Existing App', body:'Recurring crashes or an outdated framework can stall every release. We review the existing app and separate urgent repairs from improvements that can wait.', link:'Review Modernization Options', href:'#modernize'},
+          ].map(({image,alt,title,body,link,href}) => (
+            <article>
+              <Image src={image} alt={alt} widths={[400,650,850]} sizes="(max-width: 800px) 95vw, 380px" loading="lazy" />
+              <h3>{title}</h3><p>{body}</p><a href={href}>{link}</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="service-section ma-tint" aria-labelledby="services-title">
+      <div class="wrap-wide">
+        <header class="section-heading">
+          <h2 class="heading-accent" id="services-title">Our Hybrid and Cross-Platform <em>App Development Services</em></h2>
+          <p>Traditional hybrid apps use web screens inside a native container. React Native and Flutter also share code across platforms, but render the interface differently. We help you choose based on your existing product and what customers need to do.</p>
+        </header>
+        <div class="ma-capabilities">
+          {services.map(([icon, name, copy]) => (
+            <article class="content-card"><span class="icon-tile"><LineIcon name={icon} /></span><h3>{name}</h3><p>{copy}</p></article>
+          ))}
+        </div>
+        <div class="service-actions"><a class="button button-primary" href="#app-project">Discuss My App</a><a class="button button-soft" href="#app-project" data-priority="Hire React Native developers">Hire React Native Developers</a></div>
+      </div>
+    </section>
+
+    <MobilePortfolio crossPlatformOnly />
+
+    <section class="service-section" id="modernize" aria-labelledby="support-title">
+      <div class="wrap-wide service-split">
+        <header class="sticky-heading">
+          <p class="type-label">React Native and Hybrid App Maintenance</p>
+          <h2 class="heading-accent" id="support-title">Get Your Existing App <em>Working Again</em></h2>
+          <p>A React Native app can run well on iPhone and crash on Android after a library update. That doesn’t mean you need a rewrite.</p>
+          <p>Tell us which release last worked and what customers can no longer do. We’ll investigate the cause and explain the smallest practical fix, what it costs to test and what can wait.</p>
+          <div class="service-actions">
+            <a class="button button-primary" href="#app-project" data-priority="Fix an existing application">Get Help With My App</a>
+            <a href="#app-project" data-priority="Request a code audit">Request a Code Audit</a>
+          </div>
+        </header>
+        <dl class="ma-tech">
+          {repairs.map(([name,copy]) => <div><dt>{name}</dt><dd>{copy}</dd></div>)}
+        </dl>
+      </div>
+    </section>
+
+    <HybridGuide />
+
+    <section class="service-section" id="web-mobile" aria-labelledby="web-title">
+      <div class="wrap-wide service-split ma-ai-top">
+        <header class="section-heading">
+          <h2 class="heading-accent" id="web-title">Turn Your Web App Into <em>a Mobile Product</em></h2>
+          <p>Start with the task people struggle to finish in a mobile browser. A traveler arriving without a signal needs a pass they can open offline.</p>
+          <p>Keep your booking system and reuse the web screens that work well on a phone. We can build a dedicated mobile interface for the rest, adding features that give customers a reason to install the app.</p>
+          <div class="service-actions"><a class="button button-primary" href="#app-project">Discuss My Web App</a><a href={sitePath(mobilePath) + '#app-services'}>Compare Web App Options</a></div>
+        </header>
+        <HybridJourney />
+      </div>
+    </section>
+
+    <HybridAssistant />
+
+    <section class="service-section systems" aria-labelledby="systems-title">
+      <div class="wrap-wide">
+        <header class="section-heading">
+          <h2 class="heading-accent" id="systems-title">Connect Your App to <em>CRM, ERP and eCommerce Systems</em></h2>
+          <p>Customers expect their account to show the same information on any device. A shared API keeps both apps connected to your business records. Here’s how a reservation change reaches the rest of the business.</p>
+        </header>
+        <div class="hub">
+          <span class="icon-tile"><LineIcon name="plug" /></span>
+          <div><h3>Booking API</h3><p>Checks permissions and availability, then saves the new dates.</p></div>
+        </div>
+        <svg class="branches" viewBox="0 0 900 60" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M450 0V60M145 60V42Q145 30 157 30H743Q755 30 755 42V60" fill="none" stroke="#6a92de" stroke-width="2"/>
+          <circle cx="450" cy="30" r="6" fill="#163df5"/>
+        </svg>
+        <div class="card-grid">
+          <article class="content-card">
+            <span class="icon-tile"><LineIcon name="people" /></span>
+            <h3>Customer Records</h3>
+            <p>Support staff see the latest dates and the change history without asking the guest to repeat the request.</p>
+            <a href={serviceUrl('salesforce-consulting-services')}>Salesforce Integration</a>
+          </article>
+          <article class="content-card">
+            <span class="icon-tile"><LineIcon name="store" /></span>
+            <h3>Availability and Billing</h3>
+            <p>Release the old dates and flag any price difference. For online stores, the same pattern keeps inventory and orders aligned.</p>
+            <div><a href={serviceUrl('shopify-development-services')}>Shopify</a> · <a href={serviceUrl('woocommerce-development-services')}>WooCommerce</a></div>
+          </article>
+          <article class="content-card">
+            <span class="icon-tile"><LineIcon name="automation" /></span>
+            <h3>Staff and Guest Updates</h3>
+            <p>Send the revised confirmation, update the arrival list and alert staff if a system fails to acknowledge the change.</p>
+            <a href={serviceUrl('zapier-experts')}>Workflow Automation</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <Industries title="Cross-Platform Apps by Industry" description="Explore the tasks customers and staff could handle on either platform." useCases={industries} contactHref="#app-project" externalLinksInNewTab />
+
+    <section class="service-section ma-tint" aria-labelledby="process-title">
+      <div class="wrap-wide service-split">
+        <header class="sticky-heading">
+          <h2 class="heading-accent" id="process-title">How We Build and Launch <em>iOS and Android Apps</em></h2>
+          <p>Apple and Google review builds independently and decide whether to approve them. We plan for a period when customers may be using different versions, keeping the backend compatible while each update rolls out.</p>
+          <aside class="content-card safeguards">
+            <h3>Security and Performance</h3>
+            <p>We check how the app stores sign-in tokens, what plugins can access and whether private data appears in logs. We also measure startup time and screen responsiveness on the devices your customers use.</p>
+          </aside>
+          <div class="service-actions"><a href={serviceUrl('ios-app-development-services')}>iOS Development</a><a href={serviceUrl('android-app-development-services')}>Android Development</a></div>
+        </header>
+        <ServiceTimeline steps={process} />
+      </div>
+    </section>
+
+    <section class="service-section" aria-labelledby="team-title">
+      <div class="wrap-wide service-split team">
+        <div>
+          <header class="section-heading">
+            <h2 class="heading-accent" id="team-title">Why Choose JoomDev <em>for Hybrid App Development?</em></h2>
+            <p>Our work on Juice Financial included interface design, React Native development and publishing on both platforms.</p>
+            <div class="service-actions"><a href="#app-work">See the Project</a><a href={sitePath('/about-us/')}>Meet JoomDev</a></div>
+          </header>
+          <Image src={review} alt="A project team comparing interfaces on mobile devices at a shared table" widths={[450,700,900]} sizes="(max-width:800px) 95vw, 470px" loading="lazy" />
+        </div>
+        <div class="ma-checks">
+          {reasons.map(([icon,title,body]) => (
+            <article class="content-card">
+              <span class="icon-tile"><LineIcon name={icon} /></span>
+              <div><h3>{title}</h3><p>{body}</p></div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+    <HybridPlanner />
+    <Testimonials description="Feedback from JoomDev clients across mobile development and other projects." quotes={[...quotes, fundKiteQuote]} externalLinksInNewTab />
+
+    <section class="service-section ma-tint" aria-labelledby="app-faq">
+      <div class="wrap-wide service-split">
+        <header class="sticky-heading"><h2 class="heading-accent" id="app-faq">Hybrid App Development <em>FAQs</em></h2><p>Compare platforms, assess an existing application and plan what happens after launch.</p></header>
+        <div class="faq-groups">
+          {faqGroups.map(group => <div><h3>{group.title}</h3><ServiceFaq items={group.items} /></div>)}
+        </div>
+      </div>
+    </section>
+    <MobileResources />
+    <section class="service-section ma-dark ma-contact" id="app-project" aria-labelledby="app-contact-title" tabindex="-1">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2 class="heading-accent" id="app-contact-title">Discuss Your <em>Mobile App Project</em></h2>
+          <p class="type-lead">Starting a new product? Tell us who will use it and what you want to launch first. Hiring a developer? Include your stack, backlog and preferred start date.</p>
+          <p>For repairs, share a public store link, the affected devices and the steps that trigger the problem. Leave out credentials, signing keys and customer data.</p>
+          <p data-interest></p>
+          <p>We’ll review your request and follow up about the skills needed, scope and next steps for an estimate.</p>
+          <ServiceContactLinks />
+        </div>
+        <div class="ma-form"><ContactForm instanceId="hybrid-app" loading="lazy" /></div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+<style>
+  .hybrid-service .ma-hero {
+    background: radial-gradient(ellipse at 80% 42%, #254887, transparent 57%),
+      linear-gradient(#a2c8f112 1px, transparent 1px),linear-gradient(90deg,#a2c8f112 1px,transparent 1px),var(--color-hero);
+    background-size:auto,48px 48px,48px 48px,auto;
+  }
+  .hybrid-service .ma-hero h1 { max-width:18ch; font-size:clamp(2.2rem,4vw,4rem); }
+  .hybrid-service .service-actions { align-items:center; }
+  .hybrid-service .service-actions a,.paths a { font-weight:var(--weight-heading); }
+  .ma-hero .repair-link { display:inline-block; margin-top:1rem; font-weight:600; }
+  .safeguards { margin-top:1.25rem; }
+  .faq-groups { display:grid; gap:2rem; }
+  .faq-groups h3 { margin:0 0 .8rem; }
+  [data-interest]:empty { display:none; }
+  .paths { gap:1.6rem; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .paths article { display:flex; flex-direction:column; align-items:start; }
+  .paths img { width:100%; height:auto; border-radius:var(--radius-card); }
+  .paths h3 { margin:1rem 0 .45rem; }
+  .paths p { margin:0 0 1rem; }
+  .paths a { margin-top:auto; }
+  .team img { width:100%; height:auto; border-radius:var(--radius-card); }
+  .team .ma-checks h3,.systems h3 { font-size:var(--size-card-title); }
+  .team { align-items:center; }
+  .systems .section-heading { text-align:center; margin-inline:auto; }
+  .systems .hub { display:flex; gap:1rem; align-items:center; width:fit-content; padding:1.25rem; border-radius:var(--radius-card); margin:auto; background:var(--color-navy); color:white; }
+  .systems .hub h3,.systems .hub p { margin:0; color:white; }
+  .systems .icon-tile { flex:none; }
+  .branches { display:block; width:100%; height:3.5rem; }
+  .systems .card-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .systems article { display:flex; flex-direction:column; align-items:start; background:var(--color-surface-muted); }
+  .systems article h3 { margin-top:1rem; }
+  .systems article p { margin-bottom:1rem; }
+  .systems article > :last-child { margin-top:auto; }
+  .systems a { font-weight:var(--weight-heading); }
+  @media(min-width:901px) {
+    .hybrid-service .ma-capabilities { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  }
+  @media(max-width:800px) {
+    .paths,.systems .card-grid { grid-template-columns:1fr; }
+    .branches { display:none; }
+    .systems .card-grid { margin-top:1rem; }
+    .systems .section-heading { text-align:left; }
+    .paths img { max-height:18rem; object-fit:cover; }
+  }
+  @media(max-width:520px) {
+    .hybrid-service .ma-tech > div { grid-template-columns:1fr; gap:.3rem; }
+  }
+</style>

@@ -1,10 +1,15 @@
 ---
 import LineIcon from './LineIcon.astro';
+import { sitePath } from '../utils/site-path';
 import { resources } from '../data/mobile-app';
 import { externalLinkAttributes } from '../utils/external-link';
-interface Props { android?: boolean }
-const { android = false } = Astro.props;
-const guides = android ? [
+interface Props { android?: boolean; web?: boolean }
+const { android = false, web = false } = Astro.props;
+const guides = web ? [
+  ['What Is Quickbase?', 'Consider a low-code platform for internal forms, reporting and team workflows.', 'https://www.joomdev.com/what-is-quickbase/'],
+  resources[1],
+  ['Planning an AI Integration', 'Explore where assistants and document processing fit into your application.', sitePath('/services/ai-integrations/')],
+] : android ? [
   ['Planning Your First Mobile App', 'Identify the decisions to make before you commission an Android build.', 'https://www.joomdev.com/mobile-app-development-guide/'],
   resources[1],
   ['Juice Financial App Case Study', 'See how JoomDev delivered a financial app for Android and iOS using React Native.', resources[2][2]],

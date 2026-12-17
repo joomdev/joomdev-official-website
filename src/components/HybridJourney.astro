@@ -1,0 +1,92 @@
+---
+import { Image } from 'astro:assets';
+import lake from '../assets/hybrid/lake.webp';
+---
+<figure data-pass>
+  <div class="scene" aria-hidden="true">
+    <div class="browser">
+      <div class="toolbar">● ● ● <span>roam.example / trips</span></div>
+      <div class="portal">
+        <strong>Roam</strong> &nbsp; / &nbsp; My reservations
+        <Image src={lake} alt="" width={420} loading="lazy" />
+        <b>Lake Escape</b>
+        <span>June 12–15 · 2 guests</span>
+        <div class="record">Booking #284 &nbsp; ✓ Confirmed</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 100 25">
+      <path d="M32 0V16Q32 20 36 20H78V4" fill="none" stroke="#225fca" stroke-width=".55" stroke-dasharray="1.3 1"/>
+    </svg>
+    <div class="api">Booking API</div>
+    <div class="phone">
+      <i></i>
+      <strong>My trip pass</strong>
+      <Image src={lake} alt="" width={260} loading="lazy" />
+      <b>Lake Escape</b>
+      <span>June 12–15</span>
+      <div class="barcode"></div>
+      <small>ROAM · 284</small>
+      <div class="saved">Online only</div>
+    </div>
+  </div>
+  <figcaption>
+    <b>Roam · Concept demo</b>
+    <span aria-live="polite">One reservation powers both the portal and the mobile pass.</span>
+    <button class="button button-primary" type="button" hidden>Save Pass Offline</button>
+  </figcaption>
+</figure>
+<script>
+  import gsap from 'gsap';
+  const pass = document.querySelector('[data-pass]');
+  if (pass) {
+    const button = pass.querySelector('button')!;
+    const steps = [
+      ['Online only', 'One reservation powers both the portal and the mobile pass.', 'Save Pass Offline'],
+      ['✓ Saved', 'The app has a copy of the pass. Try losing the connection.', 'Go Offline'],
+      ['✓ Available offline', 'The saved pass still opens. Changing dates needs a live availability check.', 'Reconnect and Reset'],
+    ];
+    let index = 0;
+    button.hidden = false;
+    button.onclick = () => {
+      index = (index + 1) % steps.length;
+      const [state, note, label] = steps[index];
+      const status = pass.querySelector('.saved')!;
+      status.textContent = state;
+      pass.classList.toggle('offline',index === 2);
+      pass.querySelector('.api')!.textContent = index === 2 ? 'No signal' : 'Booking API';
+      pass.querySelector('[aria-live]')!.textContent = note;
+      button.textContent = label;
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        gsap.fromTo(status,{y:5,opacity:.3},{y:0,opacity:1,duration:.3,overwrite:true});
+        gsap.fromTo(pass.querySelector('path'),{strokeDashoffset:20},{strokeDashoffset:0,duration:.85,overwrite:true});
+      }
+    };
+  }
+</script>
+<style>
+  figure { margin:0; container-type:inline-size; }
+  .scene { isolation:isolate; background:linear-gradient(125deg,#e6efff,#c6deff); border-radius:var(--radius-card); height:68cqw; position:relative; font-size:2.2cqw; line-height:1.4; overflow:hidden; }
+  .browser,.phone { position:absolute; background:white; box-shadow:0 2cqw 5cqw #10265a24; }
+  .browser { top:6cqw; left:5%; width:75%; border-radius:2cqw; overflow:hidden; }
+  .toolbar { background:var(--color-navy); padding:1.5cqw; color:var(--color-accent); }
+  .toolbar span { margin-left:5cqw; color:white; }
+  .portal { padding:2.5cqw 22cqw 3cqw 3cqw; }
+  img { width:100%; object-fit:cover; height:14cqw; display:block; border-radius:1cqw; margin:1.5cqw 0; }
+  .record { margin-top:1.7cqw; color:#146353; }
+  .scene b { display:block; font-size:2.9cqw; }
+  .phone { width:28%; top:11cqw; right:5%; padding:1.4cqw 2cqw 2cqw; border:1cqw solid #0d1b33; border-radius:4cqw; }
+  i { display:block; margin:0 auto 1.2cqw; background:#111; width:8cqw; height:1.8cqw; border-radius:2cqw; }
+  .phone img { height:16cqw; }
+  .barcode { margin-top:2cqw; height:6cqw; background:repeating-linear-gradient(90deg,#162447 0 .5cqw,transparent .5cqw .9cqw,#162447 .9cqw 1.1cqw,transparent 1.1cqw 1.6cqw); }
+  small { display:block; text-align:center; letter-spacing:.45cqw; }
+  .saved,.api { margin-top:1.5cqw; text-align:center; background:#cff8e6; color:#0c5545; padding:1cqw; border-radius:2cqw; font-weight:650; }
+  .api { position:absolute; left:20%; bottom:5cqw; background:var(--color-primary); color:white; padding-inline:2.5cqw; }
+  svg { z-index:-1; position:absolute; bottom:2cqw; width:100%; }
+  .offline :is(.browser,svg) { opacity:.4; filter:grayscale(1); }
+  .offline .api { background:var(--color-navy); }
+  figcaption { text-align:center; padding-top:1rem; font-size:var(--size-small); }
+  figcaption span { display:block; margin:.3rem auto 1rem; min-height:3.2em; max-width:47ch; }
+  button { cursor:pointer; }
+  button[hidden] { display:none; }
+  button.button:focus-visible { outline-color:var(--color-link); }
+</style>

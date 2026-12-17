@@ -1,0 +1,125 @@
+---
+const presets = [
+  ['Startup MVP',100,70,0,'One sign-up flow and common validation rules.'],
+  ['Customer portal',160,80,10,'Existing APIs and similar account screens.'],
+  ['Online store',240,65,35,'A shared catalog with platform-specific checkout work.'],
+  ['Enterprise app',320,55,55,'Shared approvals with separate device management integrations.'],
+  ['Hardware-intensive app',300,20,100,'Device SDKs require extensive native work on each platform.'],
+] as const;
+const fields = [
+  ['hours','Development hours for one app',100,10,500,10],
+  ['reuse','Work the apps have in common',70,0,100,5],
+  ['extra','Extra hours to connect shared code',0,0,200,5],
+] as const;
+---
+<section class="service-section ma-tint section-motif" id="planner" aria-labelledby="planner-title">
+  <div class="wrap-wide">
+    <header class="section-heading">
+      <h2 class="heading-accent" id="planner-title">What Drives <em>Hybrid App Development Cost?</em></h2>
+      <p>Two apps with the same screens can have very different budgets. A working backend can eliminate duplicate work, while separate payment flows or hardware integrations can add engineering and testing time.</p>
+      <p>Choose a sample project to compare developer hours. These numbers illustrate how the calculation works. They aren’t estimates for your app.</p>
+    </header>
+    <div class="service-split" data-planner>
+      <form class="content-card">
+        <h3>Compare Development Hours</h3>
+        <label>Example project
+          <select disabled>
+            {presets.map(([title,hours,reuse,extra,note]) => <option value={[hours,reuse,extra].join(',')} data-note={note}>{title}</option>)}
+            <option value="" disabled>Custom inputs</option>
+          </select>
+        </label>
+        <p data-note>{presets[0][4]}</p>
+        {fields.map(([name,title,value,min,max,step]) => (
+          <label>{title}<span>{value}{name === 'reuse' ? '%' : ' h'}</span>
+            <input type="range" name={name} min={min} max={max} step={step} value={value} disabled aria-label={title} />
+          </label>
+        ))}
+        <p data-split>70 shared hours + 30 hours per platform.</p>
+        <button type="reset" class="button button-soft" disabled>Reset Example</button>
+      </form>
+      <div class="results">
+        <div class="row">Two separate apps <b data-total>200 h</b></div>
+        <div class="bar"><i></i></div>
+        <div class="row">One shared codebase <b data-shared>130 h</b></div>
+        <div class="bar"><i style="width:65%"></i></div>
+        <strong data-difference aria-live="polite">70 fewer hours (35%)</strong>
+        <p data-math>70 shared + 30 iOS + 30 Android + 0 extra = 130 hours.</p>
+        <p class="fine">Illustration only. This assumes equal effort per platform and excludes design, backend work, testing and store reviews. Hours measure developer time, not delivery dates or guaranteed savings.</p>
+        <details><summary>What about ongoing maintenance?</summary>
+          <p>Common fixes can carry over to both apps. Allow separate time for plugin upgrades, operating system changes and testing each release. These costs aren’t included above.</p>
+        </details>
+        <p>Unsure what to enter? Send us your requirements. We’ll scope design, shared features, platform work and testing separately.</p>
+        <a href="#app-project" class="button button-primary">Get a Project Estimate</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const planner = document.querySelector<HTMLElement>('[data-planner]');
+  if (planner) {
+    const form = planner.querySelector('form')!;
+    const inputs = form.querySelectorAll('input');
+    const bars = planner.querySelectorAll('i');
+    function draw() {
+      inputs.forEach(input => {
+        const display = input.value + (input.name === 'reuse' ? '%' : ' h');
+        input.previousElementSibling!.textContent = display;
+        input.setAttribute('aria-valuetext',display);
+      });
+      const [hours,reuse,extra] = Array.from(inputs,input => input.valueAsNumber);
+      const once = hours * reuse / 100;
+      const each = hours - once;
+      const separate = 2 * hours;
+      const shared = once + 2 * each + extra;
+      const delta = separate - shared;
+      const scale = Math.max(separate,shared);
+      bars[0].style.width = separate / scale * 100 + '%';
+      bars[1].style.width = shared / scale * 100 + '%';
+      const write = (key:string, text:string) => planner!.querySelector('[data-'+key+']')!.textContent = text;
+      write('total', separate + ' h');
+      write('shared', shared + ' h');
+      write('split', once + ' shared hours + ' + each + ' hours per platform.');
+      write('math', once + ' shared + ' + each + ' iOS + ' + each + ' Android + ' + extra + ' extra = ' + shared + ' hours.');
+      const percent = Number((Math.abs(delta)*100/separate).toFixed(2));
+      write('difference', delta === 0 ? 'Same number of hours' : Math.abs(delta) + (delta > 0 ? ' fewer' : ' additional') + (Math.abs(delta) === 1 ? ' hour' : ' hours') + ' (' + percent + '%)');
+    }
+    inputs.forEach(input => input.disabled = false);
+    form.querySelector('button')!.disabled = false;
+    const presets = form.querySelector('select')!;
+    const note = form.querySelector<HTMLElement>('[data-note]')!;
+    function usePreset() {
+      if (!presets.value) return;
+      const values = presets.value.split(',');
+      inputs.forEach((input,i) => input.value = values[i]);
+      note.textContent = presets.selectedOptions[0].dataset.note!;
+      draw();
+    }
+    presets.disabled = false;
+    presets.onchange = usePreset;
+    inputs.forEach(input => input.oninput = () => {
+      presets.value = '';
+      note.textContent = 'Using your own assumptions for this comparison.';
+      draw();
+    });
+    form.onreset = () => requestAnimationFrame(usePreset);
+    draw();
+  }
+</script>
+<style>
+  select { width:100%; padding:.65rem; border:1px solid var(--color-link); border-radius:.6rem; background:white; font:inherit; color:var(--color-text); }
+  [data-note] { font-size:var(--size-small); }
+  form { display:grid; gap:1rem; align-content:center; }
+  label,.row { display:flex; flex-wrap:wrap; justify-content:space-between; font-weight:600; gap:.2rem; }
+  label span,b { color:var(--color-link-strong); }
+  input { width:100%; margin:0; accent-color:var(--color-primary); height:2rem; cursor:pointer; }
+  button { justify-self:start; cursor:pointer; }
+  button.button:focus-visible { outline-color:var(--color-link); }
+  .results { align-self:center; }
+  .bar { height:1rem; border-radius:1rem; background:#d2e0f6; margin:.4rem 0 1rem; }
+  i { display:block; height:100%; background:#395477; border-radius:inherit; }
+  .row:has([data-shared]) + .bar i { background:var(--color-primary); }
+  strong { display:block; font-size:var(--size-subheading); color:var(--color-primary-hover); }
+  details,.fine { font-size:var(--size-small); margin-bottom:1.25rem; }
+  summary { font-weight:650; cursor:pointer; }
+  @media(prefers-reduced-motion:no-preference) { i { transition:width .25s; } }
+</style>
