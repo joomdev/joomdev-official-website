@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import customer from '../assets/android/mobile-customer.webp';
+import warehouse from '../assets/android/warehouse.webp';
+import review from '../assets/android/product-review.webp';
+
+const goals = [
+  {
+    image: customer, alt: 'Customer using a smartphone', title: 'Launch a New Revenue Channel',
+    copy: 'Offer paid memberships, take bookings or bring a subscription service to Android. Start with a pilot to see what customers come back for.',
+    link: 'Plan a First Release', href: '#app-process',
+  },
+  {
+    image: warehouse, alt: 'Warehouse staff checking inventory between rows of stock', title: 'Cut Down on Manual Work',
+    copy: 'Let employees record stock, job notes or signatures on site. The office can act on the same information without waiting for someone to retype it.',
+    link: 'Explore Business Integrations', href: '#connections',
+  },
+  {
+    image: review, alt: 'Product team reviewing designs together at a table', title: 'Improve an Existing App',
+    copy: 'A slow screen can be a symptom of a backend delay. We investigate what’s happening before you decide how much of the app needs to change.',
+    link: 'Explore Repairs and Support', href: '#android-support',
+  },
+];
+---
+<section class="service-section" aria-labelledby="goal-title">
+  <div class="wrap-wide">
+    <header class="section-heading">
+      <h2 class="heading-accent" id="goal-title">What Can an Android App <em>Do for Your Business?</em></h2>
+    </header>
+    <div class="card-grid">
+      {goals.map(goal => (
+        <article>
+          <Image src={goal.image} alt={goal.alt} widths={[400, 640, 960]} sizes="(max-width: 800px) 95vw, 380px" loading="lazy" />
+          <h3>{goal.title}</h3>
+          <p>{goal.copy}</p>
+          <a href={goal.href}>{goal.link}</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .card-grid { gap: clamp(1.2rem, 2.5vw, 2rem); grid-template-columns: repeat(3,minmax(0,1fr)); }
+  article { display:flex; flex-direction:column; align-items:start; }
+  img { width:100%; height:auto; border-radius:var(--radius-card); }
+  h3 { margin:1.2rem 0 .5rem; }
+  p { margin:0 0 1rem; }
+  a { margin-top:auto; font-weight:var(--weight-heading); }
+  @media (max-width:800px) {
+    .card-grid { grid-template-columns:1fr; gap:2rem; }
+    img { max-height:18rem; object-fit:cover; }
+  }
+</style>

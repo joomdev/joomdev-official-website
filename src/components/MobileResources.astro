@@ -1,0 +1,18 @@
+---
+import LineIcon from './LineIcon.astro';
+import { resources } from '../data/mobile-app';
+import { externalLinkAttributes } from '../utils/external-link';
+interface Props { android?: boolean }
+const { android = false } = Astro.props;
+const guides = android ? [
+  ['Planning Your First Mobile App', 'Identify the decisions to make before you commission an Android build.', 'https://www.joomdev.com/mobile-app-development-guide/'],
+  resources[1],
+  ['Juice Financial App Case Study', 'See how JoomDev delivered a financial app for Android and iOS using React Native.', resources[2][2]],
+] : resources;
+---
+    <section class="service-section" aria-labelledby="app-resources">
+      <div class="wrap-wide">
+        <header class="section-heading"><h2 class="heading-accent" id="app-resources">App Development <em>Guides and Resources</em></h2></header>
+        <div class="card-grid ma-linked">{guides.map(([name, copy, href]) => <article class="content-card"><span class="icon-tile"><LineIcon name="book" /></span><h3><a href={href} {...externalLinkAttributes(href)}>{name}</a></h3><p>{copy}</p></article>)}</div>
+      </div>
+    </section>

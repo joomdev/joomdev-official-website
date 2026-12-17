@@ -11,10 +11,10 @@ import ServiceIcon from '../../../components/ServiceIcon.astro';
 import ServiceTimeline from '../../../components/ServiceTimeline.astro';
 import Testimonials from '../../../components/Testimonials.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { capabilities, faq, industries, integrations, juiceCase, mobileUrl, platforms, process, resources, technology } from '../../../data/mobile-app';
-import infinityApp from '../../../assets/mobile-app/infinity.webp';
+import { capabilities, faq, industries, integrations, juiceCase, mobileUrl, platforms, process, quotes, technology } from '../../../data/mobile-app';
 import juiceApp from '../../../assets/mobile-app/juice.png';
-import momentumApp from '../../../assets/mobile-app/momentum.webp';
+import MobilePortfolio from '../../../components/MobilePortfolio.astro';
+import MobileResources from '../../../components/MobileResources.astro';
 import { externalLinkAttributes } from '../../../utils/external-link';
 import { sitePath } from '../../../utils/site-path';
 import '../../../styles/mobile-app-service.css';
@@ -49,16 +49,6 @@ const schema = {
     },
   ],
 };
-const projects = [
-  { name: 'Juice Financial', sector: 'Fintech', heading: 'Card Management From a Phone', image: juiceApp, alt: 'Juice Financial mobile app screen from the published case study', copy: 'Cardholders needed a simpler way to see transactions and manage their accounts. JoomDev designed and developed the mobile experience and connected it to the systems that supply account data.', href: juiceCase },
-  { name: 'Infinity Energy', sector: 'Solar Sales', heading: 'Customer Information for Field Reps', image: infinityApp, alt: 'Infinity Energy mobile app visual published by JoomDev', copy: 'The sales team needed access to up-to-date customer information on site. The mobile app connected field reps with the records they needed during solar sales conversations.' },
-  { name: 'Momentum Solar', sector: 'Solar Operations', heading: 'Track What Happens After a Sale', image: momentumApp, alt: 'Momentum Solar installation management app visual published by JoomDev', copy: 'Coordinators needed visibility into what stood between a sale and installation. The app brought permit and approval tracking, scheduling, and customer updates into one workflow.' },
-] as const;
-const quotes = [
-  { before: '', highlight: 'connect field reps with real-time data', after: '', name: 'Achilles', attribution: 'Infinity Energy', source: mobileUrl },
-  { before: '', highlight: 'Post-launch, their support has been outstanding', after: '', name: 'Moshe', attribution: 'JuiceFin', source: mobileUrl },
-  { before: '', highlight: 'From tracking approvals and permits to scheduling and customer updates', after: '', name: 'Jaime', attribution: 'Momentum Solar', source: mobileUrl },
-];
 const standards = [
   ['speed', 'Performance on Real Devices', 'Measure startup and important screens. Test slower connections and decide what users should still be able to do when the app can’t reach the server.'],
   ['shield', 'Access and Data Protection', 'Decide what information each role can see or change. Test sign-in, account recovery, and permission limits before release.'],
@@ -112,26 +102,7 @@ const standards = [
       <a href="#app-work">App Portfolio</a><a href="#app-services">Platforms</a><a href="#app-ai">AI Integration</a><a href="#app-process">Process</a><a href="#app-cost">Cost</a><a href="#app-faq">FAQs</a><a href="#app-project">Contact</a>
     </nav>
 
-    <section class="service-section ma-dark" id="app-work" aria-labelledby="app-work-title">
-      <div class="wrap-wide">
-        <header class="section-heading"><h2 class="heading-accent" id="app-work-title">Mobile Applications <em>We’ve Built</em></h2><p>See what the apps do for cardholders, sales reps, and installation teams.</p></header>
-        <div class="ma-work-controls" data-app-work-controls hidden>
-          <button class="button button-secondary" type="button" data-work-previous aria-controls="app-portfolio-track">Previous Project</button>
-          <button class="button button-secondary" type="button" data-work-next aria-controls="app-portfolio-track">Next Project</button>
-          <p class="type-label" data-work-status aria-live="polite"></p>
-        </div>
-        <div class="ma-work-grid" id="app-portfolio-track" data-app-work role="region" aria-label="App projects" tabindex="0">
-          {projects.map((project) => (
-            <article class="content-card ma-work-card" data-project={project.name}>
-              <div class="ma-work-image"><Image src={project.image} alt={project.alt} width={project.image.width} format="webp" loading="lazy" /></div>
-              <div class="ma-work-copy"><p class="type-label ma-kicker">{project.sector} · {project.name}</p><h3>{project.heading}</h3><p>{project.copy}</p>
-                {'href' in project && <a href={project.href} {...externalLinkAttributes(project.href)}>Read the Juice Financial Case Study</a>}
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
+    <MobilePortfolio />
 
     <section class="service-section" id="app-services" aria-labelledby="app-services-title">
       <div class="wrap-wide">
@@ -248,12 +219,7 @@ const standards = [
       </div>
     </section>
 
-    <section class="service-section" aria-labelledby="app-resources">
-      <div class="wrap-wide">
-        <header class="section-heading"><h2 class="heading-accent" id="app-resources">App Development <em>Guides and Resources</em></h2></header>
-        <div class="card-grid ma-linked">{resources.map(([name, copy, href]) => <article class="content-card"><span class="icon-tile"><LineIcon name="book" /></span><h3><a href={href} {...externalLinkAttributes(href)}>{name}</a></h3><p>{copy}</p></article>)}</div>
-      </div>
-    </section>
+    <MobileResources />
 
     <section class="service-section ma-dark ma-contact" id="app-project" aria-labelledby="app-contact-title" tabindex="-1">
       <div class="wrap-wide service-split">
@@ -267,54 +233,3 @@ const standards = [
     </section>
   </div>
 </BaseLayout>
-
-<script>
-  import gsap from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-  const track = document.querySelector<HTMLElement>('[data-app-work]');
-  const controls = document.querySelector<HTMLElement>('[data-app-work-controls]');
-
-  if (track && controls) {
-    const slides = Array.from(track.querySelectorAll<HTMLElement>('[data-project]'));
-    const previous = controls.querySelector<HTMLButtonElement>('[data-work-previous]');
-    const next = controls.querySelector<HTMLButtonElement>('[data-work-next]');
-    const status = controls.querySelector<HTMLElement>('[data-work-status]');
-    if (slides.length > 1 && previous && next && status) {
-      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-      const offset = (slide: HTMLElement) => slide.offsetLeft;
-      let current = 0;
-
-      const update = () => {
-        current = slides.reduce((closest, slide, index) =>
-          Math.abs(offset(slide) - track.scrollLeft) < Math.abs(offset(slides[closest]) - track.scrollLeft)
-            ? index
-            : closest, 0);
-        previous.setAttribute('aria-disabled', String(current === 0));
-        next.setAttribute('aria-disabled', String(current === slides.length - 1));
-        const label = `${current + 1} of ${slides.length} · ${slides[current].dataset.project}`;
-        if (status.textContent !== label) status.textContent = label;
-      };
-
-      const move = (direction: number) => {
-        const slide = slides[current + direction];
-        if (slide) track.scrollTo({ left: offset(slide), behavior: reduceMotion.matches ? 'instant' : 'smooth' });
-      };
-
-      previous.addEventListener('click', () => move(-1));
-      next.addEventListener('click', () => move(1));
-      track.addEventListener('scroll', update, { passive: true });
-      controls.hidden = false;
-      update();
-    }
-  }
-
-  gsap.registerPlugin(ScrollTrigger);
-  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    const featuredProject = track?.querySelector('.ma-work-card > .ma-work-image');
-    if (track && featuredProject) gsap.from(featuredProject, {
-      y: 10, duration: .42, clearProps: 'transform', immediateRender: false,
-      scrollTrigger: { trigger: track, start: 'top 88%', once: true },
-    });
-  });
-</script>

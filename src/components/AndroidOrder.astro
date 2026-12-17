@@ -1,0 +1,95 @@
+<figure data-order>
+  <div class="stage" aria-hidden="true">
+    <div class="tablet">
+      <div class="row"><b>Counter / West</b> <small>● Online</small></div>
+      <strong>Pickup Orders</strong>
+      <div class="row"><span>Today</span><span>Queue</span><span>Ready</span></div>
+      <div class="row ticket"><b>#184 · Maya</b><span data-state>New</span></div>
+      <div class="row"><b>#183 · Leo</b> Ready</div>
+      <div class="row"><b>#182 · Jay</b> Collected</div>
+    </div>
+    <div class="phone">
+      <div class="row">9:41 <i></i> ▰</div>
+      <strong>Bean & Co.</strong>
+      <svg viewBox="0 0 150 130">
+        <defs>
+          <linearGradient id="cup" x2="1" y2=".3"><stop stop-color="#2946dc"/><stop offset=".6" stop-color="#557bff"/><stop offset="1" stop-color="#1530a1"/></linearGradient>
+        </defs>
+        <rect width="150" height="130" rx="16" fill="#b8f4dd"/>
+        <circle cx="109" cy="34" r="25" fill="#fff6bd"/>
+        <ellipse cx="81" cy="110" rx="43" ry="6" fill="#86cbb8"/>
+        <g transform="rotate(-9 75 65)">
+          <path d="M41 36h68l-9 70q-24 8-50 0Z" fill="url(#cup)"/>
+          <path d="M37 32h76v9H37zM42 32l4-10h58l4 10" fill="#fff"/>
+          <path d="M64 71l11-11 11 11-11 11Z" stroke="white" stroke-width="4" fill="none"/>
+        </g>
+      </svg>
+      <b>Oat latte</b>Pickup · #184
+      <span data-state>Order sent</span>
+    </div>
+    <div class="fold">
+      <div><b>Barista</b><small>#184</small><small>#183</small></div>
+      <div><b>Oat latte</b> No syrup <small data-state>In queue</small></div>
+    </div>
+    <svg class="flow" viewBox="0 0 100 16">
+      <path d="M18 0v8h61V0M49 8v8" fill="none" stroke="#a7dbff" stroke-dasharray="1 1"/>
+      <circle cx="49" cy="8" r="1.4" fill="#85f7cf"/>
+    </svg>
+    <small class="server">Order service</small>
+  </div>
+  <figcaption>
+    <span aria-live="polite">Concept demo · The store receives Maya’s order.</span>
+    <button class="button button-secondary" hidden type="button">Start Preparing</button>
+  </figcaption>
+</figure>
+<script>
+  import gsap from 'gsap';
+  const root = document.querySelector('[data-order]');
+  const action = root?.querySelector('button');
+  if (root && action) {
+    const steps = [
+      ['New', 'Order sent', 'In queue', 'The store receives Maya’s order.', 'Start Preparing'],
+      ['In progress', 'Preparing', 'Making', 'The barista starts making the latte.', 'Mark Ready'],
+      ['Ready', 'Pick up now', 'Done', 'Maya gets a pickup alert.', 'Replay Order'],
+    ];
+    let index = 0;
+    const states = root.querySelectorAll('[data-state]');
+    action.hidden = false;
+    action.onclick = () => {
+      index = (index + 1) % steps.length;
+      const step = steps[index];
+      states.forEach((item, i) => item.textContent = step[i]);
+      root.querySelector('figcaption span')!.textContent = 'Concept demo · ' + step[3];
+      action.textContent = step[4];
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        gsap.fromTo(states, {y: 6, opacity: .5}, {y: 0, opacity: 1, duration: .3, stagger: .08, overwrite: true});
+        gsap.fromTo(root.querySelector('.flow path'), {strokeDashoffset: 12}, {strokeDashoffset: 0, duration: .75});
+      }
+    };
+  }
+</script>
+<style>
+  figure { margin:0; container-type:inline-size; }
+  .stage { isolation:isolate; position:relative; height:84cqw; font-size:2.4cqw; color:var(--color-navy); line-height:1.4; }
+  .tablet,.phone,.fold { position:absolute; box-sizing:border-box; border:1.1cqw solid #070d1b; border-radius:3cqw; box-shadow:0 0 0 .3cqw #afc1db,0 3cqw 7cqw #0005; }
+  .tablet { top:1%; right:1%; width:81%; height:56cqw; background:linear-gradient(120deg,#dee8ff,white); padding:3cqw 4cqw 0 17cqw; }
+  .row { display:flex; justify-content:space-between; align-items:center; margin-bottom:2cqw; }
+  .ticket { padding:1.6cqw; background:var(--color-primary); color:white; border-radius:1.4cqw; }
+  strong { display:block; font-size:3.85cqw; letter-spacing:var(--tracking-heading); margin-bottom:2cqw; }
+  .tablet small { color:#116c50; }
+  .phone { top:12%; left:1%; display:grid; padding:1.4cqw 2cqw 3cqw; width:32%; background:white; border-radius:4cqw; }
+  .phone .row { font-size:1.7cqw; }
+  i { width:1.6cqw; height:1.6cqw; border-radius:50%; background:#131722; }
+  .phone svg { width:100%; margin-bottom:1.8cqw; }
+  .phone span,.fold small { display:block; margin-top:1cqw; padding:.8cqw; background:#c5f6e7; color:#105441; border-radius:1cqw; text-align:center; font-weight:600; }
+  .fold { width:46%; right:3%; top:51%; display:grid; grid-template-columns:1fr 1fr; background:#192f62; color:white; }
+  .fold div { padding:2.2cqw; }
+  .fold div+div { border-left:.5cqw solid #0b1932; background:#243e79; border-radius:0 2cqw 2cqw 0; }
+  .fold b { display:block; margin-bottom:1.4cqw; }
+  .fold small+small { color:white; background:#34518c; }
+  .flow { position:absolute; width:100%; bottom:5cqw; z-index:-1; }
+  .server { position:absolute; bottom:1cqw; left:49%; transform:translateX(-50%); background:#1b3968; border:1px solid #7ea4ce; color:white; padding:.5cqw 2cqw; border-radius:var(--radius-pill); font-size:2.4cqw; }
+  figcaption { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.75rem; font-size:var(--size-small); text-align:center; }
+  button[hidden] { display:none; }
+  button { cursor:pointer; min-width:10rem; }
+</style>

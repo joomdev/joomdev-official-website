@@ -1,0 +1,294 @@
+---
+import AndroidOrder from '../../../components/AndroidOrder.astro';
+import AndroidExplorer from '../../../components/AndroidExplorer.astro';
+import { Image } from 'astro:assets';
+import counter from '../../../assets/android/counter.webp';
+import planning from '../../../assets/android/planning.webp';
+import ClientLogos from '../../../components/ClientLogos.astro';
+import ContactForm from '../../../components/ContactForm.astro';
+import Industries from '../../../components/Industries.astro';
+import LineIcon from '../../../components/LineIcon.astro';
+import ServiceContactLinks from '../../../components/ServiceContactLinks.astro';
+import ServiceBreadcrumbs from '../../../components/ServiceBreadcrumbs.astro';
+import ServiceFaq from '../../../components/ServiceFaq.astro';
+import ServiceTimeline from '../../../components/ServiceTimeline.astro';
+import Testimonials from '../../../components/Testimonials.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { fundKiteQuote, industries, mobileUrl, mobilePath, quotes } from '../../../data/mobile-app';
+import { services, process, faq, costs, support } from '../../../data/android';
+import { serviceUrl } from '../../../data/services';
+import MobilePortfolio from '../../../components/MobilePortfolio.astro';
+import MobileResources from '../../../components/MobileResources.astro';
+import { sitePath } from '../../../utils/site-path';
+import '../../../styles/mobile-app-service.css';
+
+
+const title = 'Android App Development Services for Businesses';
+const description = 'JoomDev provides custom Android app development services for businesses, from MVP design and native development to app modernization, integration and support.';
+const androidUrl = new URL('/services/android-app-development-services/', mobileUrl).href;
+const home = new URL('/', mobileUrl).href;
+const organizationId = home + '#organization';
+const shareImage = home + 'wp-content/uploads/2023/05/juice-landing-img-2.png';
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': home + '#website', url: home, name: 'JoomDev' },
+    { '@type': 'Organization', '@id': organizationId, name: 'JoomDev', url: home },
+    {
+      '@type': 'Service', '@id': androidUrl + '#service', name: title,
+      serviceType: 'Custom Android App Development', url: androidUrl, description, provider: { '@id': organizationId },
+    },
+    {
+      '@type': ['WebPage', 'FAQPage'], '@id': androidUrl + '#webpage', url: androidUrl, name: title, description, isPartOf: { '@id': home + '#website' },
+      about: { '@id': androidUrl + '#service' }, breadcrumb: { '@id': androidUrl + '#breadcrumbs' },
+      mainEntity: faq.map(([question, answer]) => ({
+        '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList', '@id': androidUrl + '#breadcrumbs',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: home },
+        { '@type': 'ListItem', position: 2, name: 'Services', item: new URL('/services/', home).href },
+        { '@type': 'ListItem', position: 3, name: 'Mobile App Development Services', item: mobileUrl },
+        { '@type': 'ListItem', position: 4, name: title, item: androidUrl },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} immersive externalLinksInNewTab>
+  <Fragment slot="head">
+    <link rel="icon" type="image/svg+xml" href={sitePath('/joomdev-logo.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title + ' | JoomDev'} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={androidUrl} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:alt" content="Juice Financial mobile application" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </Fragment>
+  <div class="mobile-service android-service">
+    <header class="ma-hero">
+      <div class="wrap-wide">
+        <ServiceBreadcrumbs current="Android App Development" parent={{ name: 'Mobile App Development', path: mobilePath }} />
+        <div class="service-split ma-hero-grid">
+          <div>
+            <p class="type-label ma-kicker">Android App Development Company</p>
+            <h1 class="heading-accent">Android App Development Services <em>for Your Business</em></h1>
+            <p class="type-lead">Launch a digital product, extend your service to Android or help employees work away from their desks. JoomDev builds custom apps for phones and tablets and takes over existing apps that need repairs or ongoing support.</p>
+            <div class="service-actions">
+              <a class="button button-primary" href="#app-project">Discuss Your Android App</a>
+              <a class="button button-secondary" href="#app-work">See Our Work</a>
+            </div>
+          </div>
+          <AndroidOrder />
+        </div>
+      </div>
+    </header>
+    <ClientLogos externalLinksInNewTab />
+    <AndroidExplorer />
+
+    <section class="service-section ma-tint" aria-labelledby="android-services">
+      <div class="wrap-wide">
+        <header class="section-heading"><h2 class="heading-accent" id="android-services">Our Android App <em>Development Services</em></h2>
+          <p>Work with us from the first prototype through Google Play submission, or bring us in for a specific part of your project.</p>
+        </header>
+        <div class="ma-capabilities">
+          {services.map(([icon, title, copy]) => (
+            <article class="content-card"><span class="icon-tile"><LineIcon name={icon} /></span><h3>{title}</h3><p>{copy}</p></article>
+          ))}
+        </div>
+        <div class="service-actions">
+          <a class="button button-primary" href="#app-project">Discuss Your Android Project</a>
+          <a class="button button-soft" href="#app-cost">Explore Development Costs</a>
+        </div>
+      </div>
+    </section>
+
+    <MobilePortfolio androidOnly />
+
+    <section class="service-section" aria-labelledby="connections">
+      <div class="wrap-wide service-split checkout">
+        <div>
+          <header class="section-heading">
+            <h2 class="heading-accent" id="connections">Connect Your App to <em>Your Business Systems</em></h2>
+            <p>Customers expect the same account, prices and service history on mobile as they see online. We check what your existing software can share and build the connections needed to keep those records consistent.</p>
+          </header>
+          <Image src={counter} alt="A customer holding a phone at a café counter while a staff member checks a tablet" widths={[480,720,960]} sizes="(max-width: 800px) 95vw, 480px" loading="lazy" />
+        </div>
+        <ol class="ma-editorial">
+          <li><span class="icon-tile"><LineIcon name="store" /></span><div>
+            <h3>eCommerce and Payments</h3>
+            <p>Bring your catalog, stock levels and purchase history into the app. We review billing requirements separately for physical goods and digital subscriptions.</p>
+            <a href={serviceUrl('shopify-development-services')}>Shopify</a> · <a href={serviceUrl('woocommerce-development-services')}>WooCommerce</a>
+          </div></li>
+          <li><span class="icon-tile"><LineIcon name="plug" /></span><div>
+            <h3>CRM and ERP Integration</h3>
+            <p>A sales rep can update a quote during a visit and send it for approval. Permissions and pricing rules stay with the system your office already manages.</p>
+            <a href={serviceUrl('salesforce-consulting-services')}>Explore Salesforce Integration</a>
+          </div></li>
+          <li><span class="icon-tile"><LineIcon name="phone" /></span><div>
+            <h3>Business Process Automation</h3>
+            <p>Use a completed job to trigger an invoice draft and a customer update. Route incomplete records back to the employee who can correct them.</p>
+            <a href={serviceUrl('zapier-experts')}>Explore Workflow Automation</a>
+          </div></li>
+        </ol>
+      </div>
+    </section>
+
+    <Industries title="Android Apps by Industry" description="Explore examples of tasks an Android app could handle for customers and staff." useCases={industries} contactHref="#app-project" externalLinksInNewTab />
+
+    <section class="service-section" id="android-support" aria-labelledby="support-title">
+      <div class="wrap-wide service-split">
+        <header class="sticky-heading">
+          <p class="type-label">Android App Maintenance and Support</p>
+          <h2 class="heading-accent" id="support-title">Does Your Android App <em>Need a Fix?</em></h2>
+          <p>If customers can’t sign in after an Android update, the first useful clue is who’s affected. A problem on one phone model calls for a different investigation than a failure across every device.</p>
+          <p>Tell us when it started and what changed. We’ll scope the immediate repair separately from longer-term maintenance.</p>
+          <div class="service-actions"><a class="button button-primary" href="#app-project">Get Help With My App</a></div>
+        </header>
+        <div class="ma-checks">
+          {support.map(([icon, name, copy]) => (
+            <article class="content-card">
+              <span class="icon-tile"><LineIcon name={icon} /></span>
+              <div><h3>{name}</h3><p>{copy}</p></div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="service-section ma-ai ma-dark section-motif" aria-labelledby="android-ai">
+      <div class="wrap-wide service-split ma-ai-top">
+        <header class="section-heading">
+          <p class="type-label ma-kicker">AI Integration for Android Apps</p>
+          <h2 class="heading-accent" id="android-ai">Help Customers Find <em>the Right Answer</em></h2>
+          <p>A customer who asks “Can I pause my membership?” needs an answer that matches their plan. An in-app assistant can check the terms they’re entitled to see and take them to the right setting.</p>
+          <p>We can pilot this in an existing app and measure how often customers finish the task or still need a support agent.</p>
+          <div class="service-actions"><a class="button button-primary" href="#app-project">Discuss AI for My App</a><a class="button button-secondary" href={serviceUrl('ai-integrations')}>Explore AI Integration</a></div>
+        </header>
+        <figure class="ma-ai-example">
+          <figcaption class="type-label">Other Ways to Use AI on Android</figcaption>
+          <ol>
+            <li><span class="icon-tile"><LineIcon name="search" /></span><div><strong>Product Discovery</strong><p>Match a shopper’s description to available products and show which features meet their needs.</p></div></li>
+            <li><span class="icon-tile"><LineIcon name="automation" /></span><div><strong>Document Processing</strong><p>Read a receipt photo and flag uncertain amounts for review before an expense reaches finance.</p></div></li>
+            <li><span class="icon-tile"><LineIcon name="people" /></span><div><strong>Employee Assistance</strong><p>Find relevant instructions in approved manuals and link to the source so staff can verify the answer.</p></div></li>
+          </ol>
+        </figure>
+      </div>
+    </section>
+
+    <section class="service-section ma-tint" aria-labelledby="app-process">
+      <div class="wrap-wide service-split">
+        <header class="sticky-heading"><h2 class="heading-accent" id="app-process">From Product Idea <em>to Google Play</em></h2><p>You’ll see working builds before launch. We plan Google Play testing and verification around your developer account, or work with IT on private distribution for a managed fleet.</p>
+          <aside class="engineering content-card">
+            <h3>Security and Privacy</h3>
+            <p>We map which records can stay on a device, enforce access on the server and review what gets logged. Android Keystore can protect encryption keys used for sensitive local data.</p>
+          </aside></header>
+        <ServiceTimeline steps={process} />
+      </div>
+    </section>
+
+    <section class="service-section" aria-labelledby="android-partner">
+      <div class="wrap-wide service-split partner">
+        <div>
+          <header class="section-heading">
+            <h2 class="heading-accent" id="android-partner">Why Choose JoomDev <em>for Android?</em></h2>
+          </header>
+          <Image src={planning} alt="A team planning a product release with notes on a shared board" widths={[480,720,960]} sizes="(max-width: 800px) 95vw, 480px" loading="lazy" />
+        </div>
+        <div class="ma-editorial">
+          <h3>Keep What Already Works</h3>
+          <p>We review the accounts, APIs and payment flows behind your website or <a href={serviceUrl('ios-app-development-services')}>iPhone app</a>. Your estimate separates what we can reuse from what Android needs us to build.</p>
+          <h3>See the Product Before Launch</h3>
+          <p>Try a working build on your own devices while changes are still affordable. A warehouse supervisor can test a scan on the floor and flag missing steps before the rest of the team switches over.</p>
+          <h3>One Team for the App and Backend</h3>
+          <p>If the mobile app shows an old balance, you shouldn’t have to coordinate two suppliers to find out why. Our developers can trace the request from the screen to the underlying service.</p>
+          <h3>Plan for Life After Release</h3>
+          <p>We agree who will monitor crashes, test Android updates and manage releases. You can bring us an existing Java or Kotlin app even if another company built it.</p>
+          <a href={sitePath('/about-us/')}>Meet the JoomDev Team</a>
+        </div>
+      </div>
+    </section>
+    <section class="service-section ma-tint section-motif" aria-labelledby="app-cost">
+      <div class="wrap-wide service-split">
+        <header class="section-heading"><h2 class="heading-accent" id="app-cost">How Much Does <em>Android App Development Cost?</em></h2>
+          <p>Two apps can look identical and cost very different amounts to build. One may use a working customer portal. The other may need new accounts, billing rules and an admin dashboard.</p>
+          <p>Send us a walkthrough of what you have and your target date. We’ll identify what can be reused, separate launch costs from ongoing work and flag dependencies that could affect timing.</p>
+          <div class="service-actions"><a class="button button-primary" href="#app-project">Request an Android App Estimate</a></div>
+        </header>
+        <dl class="ma-tech">
+          {costs.map(([name, factors]) => <div><dt>{name}</dt><dd>{factors}</dd></div>)}
+        </dl>
+      </div>
+    </section>
+    <Testimonials description="Hear from JoomDev clients and read feedback from our mobile app projects." quotes={[...quotes, fundKiteQuote]} externalLinksInNewTab />
+
+    <section class="service-section ma-tint" aria-labelledby="app-faq">
+      <div class="wrap-wide service-split">
+        <header class="sticky-heading"><h2 class="heading-accent" id="app-faq">Android App Development <em>FAQs</em></h2><p>Planning a launch or taking over an existing app? Find out what affects timing, what access you’ll need and how support works after release.</p>
+          <p>Comparing platforms? Explore <a href={serviceUrl('hybrid-app-development-services')}>hybrid development</a> or <a href={sitePath(mobilePath) + '#app-services'}>web app options</a>.</p></header>
+        <ServiceFaq items={faq} />
+      </div>
+    </section>
+
+    <MobileResources android />
+
+    <section class="service-section ma-dark ma-contact" id="app-project" aria-labelledby="app-contact-title" tabindex="-1">
+      <div class="wrap-wide service-split">
+        <div><h2 class="heading-accent" id="app-contact-title">Let’s Talk About <em>Your Android Project</em></h2>
+          <p class="type-lead">Tell us who needs the app, which devices they use and what they should be able to accomplish.</p>
+          <p>For an existing app, include its public listing and the issue you want to resolve. Please leave out passwords, signing keys, API credentials and customer records.</p>
+          <p>We’ll review your brief and follow up to clarify scope, timing and what we need to prepare an estimate.</p>
+          <ServiceContactLinks />
+        </div>
+        <div class="ma-form"><ContactForm instanceId="android-app" loading="lazy" /></div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .android-service .ma-hero {
+    background: radial-gradient(ellipse at 82% 45%, #254887, transparent 56%),
+      linear-gradient(#a2c8f112 1px, transparent 1px), linear-gradient(90deg, #a2c8f112 1px, transparent 1px), var(--color-hero);
+    background-size: auto,48px 48px,48px 48px,auto;
+  }
+  .android-service .ma-hero h1 { max-width: 19ch; font-size: clamp(2.25rem,3.95vw,4.1rem); }
+  .android-service .ma-hero h1 em { display: block; }
+  .android-service .service-section .ma-editorial p {
+    color:var(--color-hero);
+    --link-color:#225fca;
+    --link-hover-color:var(--color-primary-hover);
+  }
+  .engineering { margin-top:1.5rem; }
+  .engineering p { margin:0; }
+  .android-service .ma-checks h3 { font-size:var(--size-card-title); }
+  .android-service .ma-ai-example p { font-size:var(--size-body); }
+  .android-service .ma-tech > div { grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); }
+  @media(max-width:540px) {
+    .android-service .ma-tech > div { grid-template-columns:1fr; gap:.3rem; }
+  }
+  .ma-editorial h3 { margin: 0; }
+  .ma-editorial p { margin-top: .5rem; }
+  .ma-editorial p + h3 { margin-top:1.5rem; }
+  .android-service .sticky-heading p:has(a) { color:var(--color-hero); --link-color:#225fca; }
+  .checkout, .partner { align-items:center; }
+  .checkout img, .partner img { width:100%; height:auto; border-radius:var(--radius-card); object-fit:cover; display:block; }
+  .checkout img { aspect-ratio: 1.45; object-position:center 60%; }
+  .checkout ol { display:grid; gap:1.6rem; list-style:none; margin:0; border:0; padding:0; }
+  .checkout li { display:flex; align-items:start; gap:1rem; }
+  .checkout .icon-tile { flex:none; }
+  .checkout p { margin-bottom:.45rem; }
+  .checkout a, .partner a { font-weight:var(--weight-heading); }
+  @media(max-width:800px) {
+    .checkout img, .partner img { max-height:20rem; }
+    .checkout li { gap:.75rem; }
+  }
+  @media(min-width:901px) {
+    .android-service .ma-capabilities { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  }
+</style>

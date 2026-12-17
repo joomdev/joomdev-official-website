@@ -1,11 +1,12 @@
+import { serviceUrl } from './services';
 const site = 'https://www.joomdev.com';
 export const mobilePath = '/services/mobile-app-development-services/';
 export const mobileUrl = site + mobilePath;
 export const juiceCase = site + '/case-studies/juice-finance/';
 
 export const platforms = [
-  { name: 'iOS App Development', icon: 'ios', copy: 'Build a native iPhone or iPad app around how your customers use Apple devices. We can design a new app, update an existing Swift or Objective-C codebase, and prepare your release for App Store review.', href: site + '/services/ios-app-development-services/' },
-  { name: 'Android App Development', icon: 'android', copy: 'Build for the range of Android phones and tablets your users already carry. We work in Kotlin and Java, test on representative devices, and help prepare your app for Google Play.', href: site + '/services/android-app-development-services/' },
+  { name: 'iOS App Development', icon: 'ios', copy: 'Build a native iPhone or iPad app around how your customers use Apple devices. We can design a new app, update an existing Swift or Objective-C codebase, and prepare your release for App Store review.', href: serviceUrl('ios-app-development-services') },
+  { name: 'Android App Development', icon: 'android', copy: 'Build for the range of Android phones and tablets your users already carry. We work in Kotlin and Java, test on representative devices, and help prepare your app for Google Play.', href: serviceUrl('android-app-development-services') },
   { name: 'Hybrid and Cross-Platform App Development', icon: 'hybrid', copy: 'Share code across iOS and Android when the product needs a consistent experience. Flutter and React Native can share code across platforms, with native work where device features require it. A WebView-based hybrid app can reuse existing web screens. Both approaches need testing on iOS and Android.', href: site + '/services/hybrid-app-development-services/' },
   { name: 'Web App Development', icon: 'browser', copy: 'Give customers or staff a tool they can open in a browser. A web app works well for portals, dashboards, and workflows people use across devices. We can assess whether installability or offline access through a progressive web app fits your users.' },
 ] as const;
@@ -85,3 +86,11 @@ export const resources = [
   ['Mobile Apps vs. Web Apps', 'Understand the practical differences between installing an app and using one in a browser.', site + '/mobile-apps-vs-web-apps/'],
   ['Juice Financial App Case Study', 'See how app design, backend work, and integrations came together in a fintech project.', juiceCase],
 ] as const;
+
+export const quotes = [
+  { before: '', highlight: 'connect field reps with real-time data', after: '', name: 'Achilles', attribution: 'Infinity Energy', source: mobileUrl },
+  { before: '', highlight: 'Post-launch, their support has been outstanding', after: '', name: 'Moshe', attribution: 'JuiceFin', source: mobileUrl },
+  { before: '', highlight: 'From tracking approvals and permits to scheduling and customer updates', after: '', name: 'Jaime', attribution: 'Momentum Solar', source: mobileUrl },
+];
+
+export const fundKiteQuote = { before: '', highlight: 'The team brought our ideas to life', after: ' and created the customized application that we only imagined in our minds.', name: 'Alex Shvarts', attribution: 'FundKite', source: mobileUrl };

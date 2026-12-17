@@ -94,6 +94,8 @@ const localServices = new Set([
   'joomla-development-services',
   'joomla-migration',
   'mobile-app-development-services',
+  'ios-app-development-services',
+  'android-app-development-services',
   'ai-integrations',
 ]);
 

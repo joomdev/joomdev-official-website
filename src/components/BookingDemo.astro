@@ -1,0 +1,99 @@
+---
+const times = ['09:00', '11:30', '15:00'];
+const sessions = ['Mobility', 'Strength', 'Recovery'];
+---
+<figure data-booking>
+  <div class="devices">
+    <div class="tablet">
+      <div class="bar"><b>9:41 &nbsp; Fri 12 Jun</b><span>●●● &nbsp; ▰</span></div>
+      <div class="bar"><strong>Studio Schedule</strong><b class="avatar">JD</b></div>
+      <div class="week">{['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((day,i) => <span>{day}<b>{8+i}</b></span>)}</div>
+      <div class="bar"><b>Friday, June 12</b><span>Studio 01</span></div>
+      {times.map((time,index) => (
+        <ul data-switch-panel hidden={index !== 0}>
+          {times.map((slot,i) => (
+            <li class:list={{active: slot === time}}>
+              <time>{slot}</time>
+              <div><b>{sessions[i]}</b><small>{slot === time ? 'Maya Chen · Confirmed' : 'Available · 45 min'}</small></div>
+              <span>{slot === time ? '✓' : '○'}</span>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+    <div class="phone">
+      <div class="bar">9:41 <i></i> ▰</div>
+      <strong>My Training</strong>
+      <div class="activity">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          {[42,31,20].map((r,i) => (
+            <g fill="none" stroke={['#8cf4cf','#9daaff','#ffba88'][i]} stroke-width="8">
+              <circle cx="50" cy="50" r={r} opacity=".2"/>
+              <circle cx="50" cy="50" r={r} transform="rotate(-90 50 50)" pathLength="100" stroke-dasharray={85-i*13+' 100'} stroke-linecap="round"/>
+            </g>
+          ))}
+        </svg>
+        <div>This week<b>4 / 5</b>sessions</div>
+      </div>
+      <b>Next Session</b>
+      <div class="ticket" aria-live="polite">
+        <b data-session>Mobility</b>
+        <span>Jun 12 · <time data-time>09:00</time></span>
+        <small>✓ &nbsp; Confirmed</small>
+      </div>
+    </div>
+  </div>
+  <figcaption>
+    <span>Booking demo · Choose a session</span>
+    <div data-controls hidden>
+      {sessions.map((name,i) => <button class="button button-secondary" data-switch-key data-time={times[i]} data-session={name}>{name}</button>)}
+    </div>
+  </figcaption>
+</figure>
+<script>
+  import { setupSwitches } from '../utils/product-switch';
+  setupSwitches('[data-booking]');
+  const root = document.querySelector('[data-booking]');
+  root?.querySelectorAll<HTMLButtonElement>('button').forEach(button => {
+    button.addEventListener('click', () => {
+      root.querySelector('.ticket b')!.textContent = button.dataset.session!;
+      root.querySelector('.ticket time')!.textContent = button.dataset.time!;
+    });
+  });
+</script>
+<style>
+  figure { margin: 0; container-type: inline-size; }
+  .devices { position: relative; height: 81cqw; color: var(--color-text); font-size: 2.45cqw; line-height: 1.3; }
+  .tablet,.phone {
+    position: absolute; box-sizing: border-box; border: 1.5cqw solid #080911;
+    box-shadow: 0 0 0 .25cqw #46526c, 0 0 0 .49cqw #d0d9ed, 0 0 0 .7cqw #67738a, 0 4cqw 8cqw #02081788;
+  }
+  .tablet { right: 1%; top: 1%; width: 79%; border-radius: 4cqw; padding: 1.5cqw 3cqw 3cqw 15cqw; background: linear-gradient(115deg,#dee6ff,#f9fbff 55%,#eef1fc); }
+  .bar,.week,.activity { display:flex; align-items:center; justify-content:space-between; }
+  .bar:first-child { font-size: 1.65cqw; margin-bottom: 2cqw; }
+  strong { font-size: 3.85cqw; letter-spacing: var(--tracking-heading); }
+  .avatar { border-radius:50%; background:#d7e2ff; padding:1cqw; font-size:2cqw; }
+  .week { margin: 2cqw 0 3cqw; font-size: 2cqw; text-align:center; }
+  .week span { padding:1cqw; border-radius: 2cqw; }
+  .week b,small,.activity b { display:block; margin-top:.5cqw; }
+  .week b { font-size: 2.65cqw; }
+  .week span:nth-child(5),li.active { background:var(--color-primary); color:white; }
+  ul { padding:0; margin: 1.5cqw 0 0; }
+  li { display:flex; align-items:center; gap:2cqw; margin-top:1.2cqw; padding:1.7cqw; background:white; border-radius:2cqw; box-shadow:0 .4cqw 1.4cqw #24335b0c; }
+  li div { padding-left:2cqw; border-left:.4cqw solid #afc2ff; }
+  li span { margin-left:auto; padding-right:1cqw; }
+  li time { font-weight:600; }
+  .phone { bottom: 2%; left: 1%; width: 35%; border-radius: 5.5cqw; padding: 1.4cqw 2cqw 4cqw; background: linear-gradient(150deg,#2f3967,#121932 60%); color:white; }
+  .phone::after { content:''; position:absolute; bottom:1cqw; left:32%; width:36%; height:.55cqw; border-radius:1cqw; background:white; }
+  i { width:10cqw; height:2.7cqw; background:black; border-radius:var(--radius-pill); }
+  .activity { margin:2cqw 0 3cqw; font-size:1.9cqw; color:#dce3fd; }
+  .activity b { font-size:3.3cqw; color:white; }
+  svg { width:16cqw; }
+  .ticket { margin-top:1cqw; background:#ffffff13; border:1px solid #ffffff21; padding:2cqw; border-radius:2cqw; display:grid; gap:.6cqw; }
+  .ticket b { font-size:3cqw; }
+  .ticket small { color:#8cf4cf; }
+  figcaption { text-align:center; color:var(--color-text-inverse-muted); font-size:var(--size-small); }
+  [data-controls]:not([hidden]) { display:flex; justify-content:center; gap:.4rem; margin-top:.7rem; }
+  button.button { font-size:var(--size-caption); padding:.6rem clamp(.45rem,3cqw,1.2rem); cursor:pointer; }
+  button[aria-pressed=true] { background:var(--color-primary-soft); color:var(--color-navy); }
+</style>

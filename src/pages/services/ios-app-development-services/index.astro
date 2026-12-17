@@ -1,0 +1,230 @@
+---
+import BookingDemo from '../../../components/BookingDemo.astro';
+import ClientLogos from '../../../components/ClientLogos.astro';
+import ContactForm from '../../../components/ContactForm.astro';
+import Industries from '../../../components/Industries.astro';
+import LineIcon from '../../../components/LineIcon.astro';
+import ServiceContactLinks from '../../../components/ServiceContactLinks.astro';
+import ServiceBreadcrumbs from '../../../components/ServiceBreadcrumbs.astro';
+import ServiceFaq from '../../../components/ServiceFaq.astro';
+import ServiceTimeline from '../../../components/ServiceTimeline.astro';
+import Testimonials from '../../../components/Testimonials.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { fundKiteQuote, industries, mobileUrl, mobilePath, quotes } from '../../../data/mobile-app';
+import { assistants, budget, capabilities, faq, process, support, technology } from '../../../data/ios';
+import MobilePortfolio from '../../../components/MobilePortfolio.astro';
+import MobileResources from '../../../components/MobileResources.astro';
+import { sitePath } from '../../../utils/site-path';
+import '../../../styles/mobile-app-service.css';
+import '../../../styles/ios-service.css';
+
+const title = 'iOS App Development Services for iPhone and iPad';
+const description = 'Build, modernize and maintain iPhone and iPad apps with JoomDev. Get help with custom iOS development, integrations, crash fixes and ongoing support.';
+const iosUrl = new URL('/services/ios-app-development-services/', mobileUrl).href;
+const home = new URL('/', mobileUrl).href;
+const organizationId = home + '#organization';
+const shareImage = home + 'wp-content/uploads/2023/05/juice-landing-img-2.png';
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': organizationId, name: 'JoomDev', url: home },
+    {
+      '@type': 'Service', '@id': iosUrl + '#service', name: title,
+      serviceType: 'Custom iOS App Development', url: iosUrl, description, provider: { '@id': organizationId },
+    },
+    {
+      '@type': 'FAQPage', '@id': iosUrl + '#webpage', url: iosUrl, name: title, description,
+      about: { '@id': iosUrl + '#service' }, breadcrumb: { '@id': iosUrl + '#breadcrumbs' },
+      mainEntity: faq.map(([question, answer]) => ({
+        '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList', '@id': iosUrl + '#breadcrumbs',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: home },
+        { '@type': 'ListItem', position: 2, name: 'Services', item: new URL('/services/', home).href },
+        { '@type': 'ListItem', position: 3, name: 'Mobile App Development Services', item: mobileUrl },
+        { '@type': 'ListItem', position: 4, name: title, item: iosUrl },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} immersive externalLinksInNewTab>
+  <Fragment slot="head">
+    <link rel="icon" type="image/svg+xml" href={sitePath('/joomdev-logo.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title + ' | JoomDev'} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={iosUrl} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:alt" content="Juice Financial mobile application" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </Fragment>
+  <div class="mobile-service ios-service">
+    <header class="ma-hero">
+      <div class="wrap-wide">
+        <ServiceBreadcrumbs current="iOS App Development" parent={{ name: 'Mobile App Development', path: mobilePath }} />
+        <div class="service-split ma-hero-grid">
+          <div>
+            <p class="type-label ma-kicker">iOS App Development Company</p>
+            <h1 class="heading-accent">Build iOS Apps That Move Your <em>Business Forward.</em></h1>
+            <p class="type-lead">Launch a new product, bring your existing service to iPhone and iPad, or get a struggling app back on track. JoomDev handles custom iOS development, bug fixes and ongoing support.</p>
+            <div class="service-actions">
+              <a class="button button-primary" href="#app-project">Discuss Your iOS Project</a>
+              <a class="button button-secondary" href="#app-support">Fix an Existing App</a>
+            </div>
+          </div>
+          <BookingDemo />
+        </div>
+      </div>
+    </header>
+
+    <ClientLogos externalLinksInNewTab />
+
+    <section class="service-section" id="app-services" aria-labelledby="app-capabilities">
+      <div class="wrap-wide">
+        <header class="section-heading"><h2 class="heading-accent" id="app-capabilities">Our iOS App <em>Development Services</em></h2><p>Start with a prototype, a full build or a specific problem in your current app. We can manage the release or work alongside your developers.</p></header>
+        <div class="ma-capabilities">
+          {capabilities.map(([icon, name, copy]) => (
+            <article class="content-card">
+              <span class="icon-tile"><LineIcon name={icon} /></span>
+              <div><h3>{name}</h3><p>{copy}</p></div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <MobilePortfolio namedControls />
+
+    <section class="service-section" id="app-support" aria-labelledby="support-title">
+      <div class="wrap-wide service-split">
+        <header class="sticky-heading">
+          <p class="type-label">iOS App Maintenance and Support</p>
+          <h2 class="heading-accent" id="support-title">Already Have an App <em>That Needs Work?</em></h2>
+          <p>If customers can’t sign in after an update or orders are going missing, tell us what changed and who is affected. We’ll investigate the problem and explain what it would take to restore the service.</p>
+          <div class="service-actions"><a class="button button-primary" href="#app-project">Get Help With My App</a></div>
+        </header>
+        <div class="ma-checks">
+          {support.map(([icon, title, copy]) => (
+            <article class="content-card">
+              <span class="icon-tile"><LineIcon name={icon} /></span>
+              <div><h3>{title}</h3><p>{copy}</p></div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="service-section ma-tint" aria-labelledby="ios-ai">
+      <div class="wrap-wide service-split ma-ai-top" data-ios-ai>
+        <header class="section-heading">
+          <span class="icon-tile"><LineIcon name="automation" /></span>
+          <h2 class="heading-accent" id="ios-ai">AI Integration for <em>iPhone and iPad Apps</em></h2>
+          <p>A technician can dictate a few notes and review a draft report before leaving the site. A shopper can ask about a delivery without hunting through an order history.</p>
+          <p>We can add these features to an existing app, limit the assistant to records the user can access and require approval before it saves changes.</p>
+          <div class="service-actions" data-controls hidden>
+            {assistants.map(({ label }) => <button class="button" type="button" data-switch-key>{label}</button>)}
+          </div>
+          <a href={sitePath('/services/ai-integrations/')}>Explore AI Integration Services</a>
+        </header>
+        <div class="examples">
+          {assistants.map(({ label, steps }) => (
+            <figure class="ma-ai-example ma-dark" data-switch-panel>
+              <figcaption class="type-label">Example · {label}</figcaption>
+              <ol>
+                {steps.map(([icon, title, copy]) => (
+                  <li><span class="icon-tile"><LineIcon name={icon} /></span><div><strong>{title}</strong><p>{copy}</p></div></li>
+                ))}
+              </ol>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="service-section section-motif" id="app-cost" aria-labelledby="app-cost-title">
+      <div class="wrap-wide service-split">
+        <header class="section-heading">
+          <h2 class="heading-accent" id="app-cost-title">How Much Will Your <em>iOS App Cost?</em></h2>
+          <p>The same checkout screen could connect to a working store or require a new payment and inventory system. We estimate the app and backend separately so you can see where the budget goes and what can wait.</p>
+          <a class="button button-primary" href="#app-project">Get an iOS App Estimate</a>
+        </header>
+        <div class="ma-cost">
+          {budget.map(([icon, title, copy]) => (
+            <article class="content-card brand-corner">
+              <span class="icon-tile"><LineIcon name={icon} /></span>
+              <div><h3>{title}</h3><p>{copy}</p></div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="service-section ma-tint" aria-labelledby="app-process">
+      <div class="wrap-wide service-split">
+        <header class="sticky-heading"><h2 class="heading-accent" id="app-process">From the First Sketch <em>to App Store Updates</em></h2><p>You’ll see the design before development and have a chance to try working builds before launch.</p></header>
+        <ServiceTimeline steps={process} />
+      </div>
+    </section>
+
+    <section class="service-section" aria-labelledby="ios-tools">
+      <div class="wrap-wide service-split">
+        <header class="section-heading">
+          <h2 class="heading-accent" id="ios-tools">Which Technology <em>Fits Your App?</em></h2>
+          <p>A warehouse running entirely on iPads has different needs from a subscription service with customers on both iOS and Android. We compare device requirements, existing code and the cost of maintaining each option.</p>
+          <a href={sitePath(mobilePath)}>Compare Mobile App Development Options</a>
+        </header>
+        <dl class="ma-tech">
+          {technology.map(([name, copy]) => <div><dt>{name}</dt><dd>{copy}</dd></div>)}
+        </dl>
+      </div>
+    </section>
+
+    <Industries title="iPhone and iPad Apps by Industry" description="See how an app can support the work your customers and staff do every day." useCases={industries} contactHref="#app-project" externalLinksInNewTab />
+
+    <section class="service-section ma-tint section-motif" aria-labelledby="ios-team">
+      <div class="wrap-wide service-split">
+        <header class="section-heading"><h2 class="heading-accent" id="ios-team">Why Choose JoomDev <em>for iOS Development?</em></h2></header>
+        <div class="ma-editorial">
+          <p class="type-lead">Our team works on both the app your customers see and the systems your staff use to run the business.</p>
+          <p>For Juice Financial, that meant bringing card transactions into a mobile account view. For Momentum Solar, it meant giving coordinators a way to track permits, appointments and customer updates together.</p>
+          <p>You can review working builds with the people developing the app and bring the same team back to investigate issues after launch.</p>
+          <div class="service-actions"><a href="#app-work">See Our Mobile Projects</a><a href={sitePath('/about-us/')}>Meet JoomDev</a></div>
+        </div>
+      </div>
+    </section>
+
+    <Testimonials description="Hear from JoomDev clients and read feedback from our mobile app projects." quotes={[...quotes, fundKiteQuote]} externalLinksInNewTab />
+
+    <section class="service-section ma-tint" aria-labelledby="app-faq">
+      <div class="wrap-wide service-split">
+        <header class="sticky-heading"><h2 class="heading-accent" id="app-faq">iOS App Development <em>FAQs</em></h2><p>Planning a launch or taking over an existing app? Find out what affects timing, what access you’ll need and how support works after release.</p></header>
+        <ServiceFaq items={faq} />
+      </div>
+    </section>
+
+    <MobileResources />
+
+    <section class="service-section ma-dark ma-contact" id="app-project" aria-labelledby="app-contact-title" tabindex="-1">
+      <div class="wrap-wide service-split">
+        <div><h2 class="heading-accent" id="app-contact-title">Let’s Talk About <em>Your iOS Project</em></h2>
+          <p class="type-lead">Planning a new app? Tell us who it’s for, what they need to do and when you’d like to launch.</p>
+          <p>For repairs or maintenance, include the App Store link and describe what happens when the issue occurs. Please leave out passwords and customer data.</p>
+          <p>We’ll review your request and follow up with questions about scope, timing and next steps.</p>
+          <ServiceContactLinks />
+        </div>
+        <div class="ma-form"><ContactForm instanceId="ios-app" /></div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import { setupSwitches } from '../../../utils/product-switch';
+  setupSwitches('[data-ios-ai]');
+</script>
