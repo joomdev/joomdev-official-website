@@ -1,0 +1,1046 @@
+---
+import { Image } from 'astro:assets';
+import LineIcon from '../../../components/LineIcon.astro';
+import founder from '../../../assets/quickbase/chetan.webp';
+import dashboard from '../../../assets/quickbase/operations.png';
+import planning from '../../../assets/quickbase/planning.jpg';
+import Industries from '../../../components/Industries.astro';
+import QuickbaseJobs from '../../../components/QuickbaseJobs.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ServiceBreadcrumbs from '../../../components/ServiceBreadcrumbs.astro';
+import ClientLogos from '../../../components/ClientLogos.astro';
+import ServiceFaq from '../../../components/ServiceFaq.astro';
+import Testimonials from '../../../components/Testimonials.astro';
+import ServiceContactLinks from '../../../components/ServiceContactLinks.astro';
+import '../../../styles/mobile-app-service.css';
+import ContactForm from '../../../components/ContactForm.astro';
+import { sitePath } from '../../../utils/site-path';
+import { serviceUrl } from '../../../data/services';
+import ServiceTimeline from '../../../components/ServiceTimeline.astro';
+import { services, steps, faq, industries, integrations } from '../../../data/quickbase';
+const icons = [
+  'search',
+  'layout',
+  'layers',
+  'plug',
+  'automation',
+  'maintenance',
+  'migration',
+  'refresh',
+  'people',
+] as const;
+const repairs = [
+  [
+    'maintenance',
+    'Forms Take Too Long to Save',
+    'Tell us which form slows staff down. We time the same action before and after checking formulas, lookup fields and how much related data the form loads.',
+  ],
+  [
+    'plug',
+    'Two Systems Stopped Syncing',
+    'When a payment disappears between systems, we check API access, account changes and error logs before retrying the missing update.',
+  ],
+  [
+    'layers',
+    'The App No Longer Fits',
+    'If every new branch needs a copy of the same table, we’ll review the relationships and roles to see whether one shared structure could serve all locations.',
+  ],
+  [
+    'speed',
+    'Reports Don’t Agree',
+    'Pick a job that shows up in one report but disappears from another. We check filters, role permissions and the child records counted by each summary field.',
+  ],
+  [
+    'refresh',
+    'A Pipeline Stopped Running',
+    'We trace a missed update from its trigger to the connected app. Before replaying it, we check whether a retry could create duplicate records.',
+  ],
+  [
+    'people',
+    'Your App Builder Left',
+    'We identify which accounts run your integrations, document the rules and walk a second administrator through the changes your team makes most often.',
+  ],
+] as const;
+const costs = [
+  [
+    'Repair',
+    'One Report or Automation',
+    'An example of the error and the result you expected help us reproduce the issue and check which other records it affects.',
+    'Send a redacted screenshot and the steps that led to the problem.',
+  ],
+  [
+    'Build',
+    'A New Quickbase App',
+    'The number of roles, forms and approval rules affects the build. A trial import helps reveal the effort needed to clean up old data.',
+    'List the people who need access and the tasks they must complete on day one.',
+  ],
+  [
+    'Connect',
+    'An Integration or AI Pilot',
+    'A one-way update takes less work than keeping two systems in sync. We check access, exceptions and usage fees before scoping the connection.',
+    'Name the tools, what should move between them and how often.',
+  ],
+  [
+    'Maintain',
+    'Ongoing Quickbase Support',
+    'The number of apps, frequency of changes and response times you need determine the level of support.',
+    'Share a typical month of requests and flag anything that stops work.',
+  ],
+] as const;
+const title = 'Hire Quickbase Developers & Consultants';
+const description =
+  'Hire Quickbase developers to build custom apps, fix reports and Pipelines, or connect your software through APIs. Get help with a new or existing app.';
+const home = Astro.site!.href;
+const url = new URL(Astro.url.pathname, home).href;
+const ref = (id: string) => ({ '@id': id });
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', ...ref(home + '#organization'), name: 'JoomDev', url: home },
+    { '@type': 'WebSite', ...ref(home + '#website'), url: home, publisher: ref(home + '#organization') },
+    {
+      '@type': 'WebPage',
+      ...ref(url + '#page'),
+      name: title,
+      description,
+      url,
+      isPartOf: ref(home + '#website'),
+      mainEntity: ref(url + '#service'),
+      breadcrumb: ref(url + '#breadcrumbs'),
+    },
+    {
+      '@type': 'Service',
+      ...ref(url + '#service'),
+      name: 'Quickbase Development and Consulting Services',
+      url,
+      description,
+      provider: ref(home + '#organization'),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      ...ref(url + '#breadcrumbs'),
+      itemListElement: [
+        ['Home', home],
+        ['Services', home + 'services/'],
+        ['Quickbase Services', url],
+      ].map(([name, item], i) => ({ '@type': 'ListItem', name, item, position: i + 1 })),
+    },
+    {
+      '@type': 'FAQPage',
+      ...ref(url + '#faq'),
+      mainEntity: faq.map(([name, text]) => ({
+        '@type': 'Question',
+        name,
+        acceptedAnswer: { '@type': 'Answer', text },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout {title} {description} immersive>
+  <Fragment slot="head">
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href={sitePath('/joomdev-logo.svg') + '#svgView(viewBox(0,0,52,50))'}
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:url" content={url} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(planning.src, home).href} />
+    <meta name="twitter:image" content={new URL(planning.src, home).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </Fragment>
+  <div class="mobile-service qb">
+    <header class="ma-hero">
+      <div class="wrap-wide">
+        <ServiceBreadcrumbs current="Quickbase Services" />
+        <div class="service-split ma-hero-grid">
+          <div>
+            <p class="type-label ma-kicker">Quickbase Consulting Services</p>
+            <h1>
+              Hire Quickbase Developers <em>to Build, Fix and Improve Your Apps</em>
+            </h1>
+            <p class="type-lead">
+              Need a new app, a fix for a broken Pipeline or help taking over a system someone else built? Our
+              Quickbase developers can handle a single issue or work through your backlog alongside your team.
+            </p>
+            <div class="service-actions">
+              <a href="#quickbase-project" class="button button-primary">
+                Talk to a Quickbase Developer
+              </a>
+              <a href="#qb-service-details" id="qb-help" class="button button-secondary">
+                Get Help With My App
+              </a>
+            </div>
+          </div>
+          <div>
+            <QuickbaseJobs />
+            <p class="caption">Drag a task between columns or open a card to change its status.</p>
+          </div>
+        </div>
+      </div>
+    </header>
+    <ClientLogos />
+    <section class="service-section">
+      <div class="wrap-wide service-split ma-hero-grid">
+        <figure class="scene">
+          <Image
+            src={planning}
+            class="photo"
+            alt="A team reviewing its project schedule"
+            loading="lazy"
+            widths={[460, 760, 1100]}
+            sizes="(max-width:800px) 94vw, 44vw"
+            format="webp"
+          />
+          <figcaption>
+            <span class="icon-tile">
+              <LineIcon name="refresh" />
+            </span>
+            <div>
+              <strong>Parts Received</strong>
+              <span>Dispatch can now schedule the crew.</span>
+            </div>
+          </figcaption>
+        </figure>
+        <div>
+          <h2 class="heading-accent">
+            Has Your Team Outgrown <em>the Shared Spreadsheet?</em>
+          </h2>
+          <p class="type-lead">
+            Purchasing says the parts arrived. Dispatch still has the job on hold. The crew finds out after
+            driving to another site.
+          </p>
+          <p>
+            Quickbase is a low-code platform for building business apps. Here’s how one shared job record
+            could keep those teams working from the same information.
+          </p>
+          <div class="steps">
+            {(
+              [
+                [
+                  'layers',
+                  'One Job Record',
+                  'Keep the parts list, site details and schedule together so everyone sees the same update.',
+                ],
+                [
+                  'automation',
+                  'A Clear Next Step',
+                  'When the last part arrives, move the job into the dispatcher’s ready list.',
+                ],
+                [
+                  'phone',
+                  'Updates From the Field',
+                  'Let the crew add completion notes from the job site so billing can pick up the work.',
+                ],
+              ] as const
+            ).map(([icon, title, text]) => (
+              <div>
+                <span class="icon-tile">
+                  <LineIcon name={icon} />
+                </span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="service-section ma-tint" id="quickbase-services">
+      <div class="wrap-wide service-split" data-qb>
+        <div>
+          <h2 class="heading-accent">
+            Quickbase Development <em>and Consulting Services</em>
+          </h2>
+          <p>
+            Choose what you need help with, from a single formula to a custom database for several
+            departments.
+          </p>
+          <div class="switches" data-controls hidden>
+            {services.map(([label], i) => (
+              <button type="button" data-switch-key data-repair={label === 'App Repairs' || undefined}>
+                <LineIcon name={icons[i]} />
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div id="qb-service-details" tabindex="-1" aria-live="polite">
+          {services.map(([label, title, copy, result, cta], i) => (
+            <article class="content-card" data-switch-panel>
+              <div class="service-icon-row">
+                <span class="icon-tile">
+                  <LineIcon name={icons[i]} />
+                </span>
+                <span class="type-label">
+                  {label === 'AI Integration' ? 'Optional Add-On' : 'Quickbase Services'}
+                </span>
+              </div>
+              <h3>{title}</h3>
+              <p>{copy}</p>
+              <strong class="deliver">What You Get</strong>
+              <p>{result}</p>
+              <a href="#quickbase-project" class="button button-primary">
+                {cta}
+              </a>
+              {label === 'AI Integration' && (
+                <p>
+                  <a href={serviceUrl('ai-integrations')} target="_blank" rel="noopener noreferrer">
+                    Explore AI Integration Services
+                  </a>
+                </p>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="service-section support">
+      <div class="wrap-wide service-split ma-hero-grid">
+        <div>
+          <h2 class="heading-accent">
+            Need a Quickbase Developer <em>on Your Team?</em>
+          </h2>
+          <p class="type-lead">
+            When your administrator is busy keeping the business running, improvements can sit on a list for
+            months. Give us the backlog or start with one overdue fix.
+          </p>
+          <ul class="checklist">
+            {[
+              'Audit an inherited app and map its dependencies.',
+              'Fix formulas, table relationships and slow reports.',
+              'Build dashboards for managers and reports for field teams.',
+              'Repair Pipelines and connect tools through custom APIs.',
+              'Document changes so your administrator can maintain them.',
+            ].map((text) => (
+              <li>{text}</li>
+            ))}
+          </ul>
+          <a class="button button-primary" href="#quickbase-project" data-interest="Development support">
+            Tell Us About Your Project
+          </a>
+        </div>
+        <figure class="founder">
+          <Image
+            src={founder}
+            widths={[360, 520, 643]}
+            sizes="(max-width:800px) 92vw, 32vw"
+            loading="lazy"
+            alt=""
+          />
+          <figcaption>
+            <strong>Chetan Madaan</strong> · Founder, JoomDev
+          </figcaption>
+          <blockquote>
+            “They went above and beyond by deploying external code on AWS Lambda to handle tasks that
+            Quickbase couldn’t manage on its own.”
+          </blockquote>
+          <div>Jordan Baron · Upwork</div>
+        </figure>
+      </div>
+    </section>
+    <section id="qb-integrations" class="service-section ma-tint">
+      <div class="wrap-wide">
+        <div class="service-split" data-qb>
+          <div>
+            <h2 class="heading-accent">
+              Quickbase API Integrations <em>and AI Workflows</em>
+            </h2>
+            <p>
+              Where does your team still copy information by hand? Explore what could happen when two systems
+              share an update.
+            </p>
+            <div class="switches" data-controls hidden>
+              {integrations.map(([label]) => (
+                <button type="button" data-switch-key>
+                  {label}
+                </button>
+              ))}
+            </div>
+            <p>
+              We check your subscription, permissions and available connectors before recommending Quickbase
+              Pipelines, webhooks or a custom REST API integration.
+            </p>
+          </div>
+          <div aria-live="polite">
+            {integrations.map(([label, title, tools, copy, slug, link]) => (
+              <article class="content-card" data-switch-panel>
+                <span class="type-label">{tools}</span>
+                <h3>{title}</h3>
+                <p>{copy}</p>
+                {label === 'AI Assistant' && (
+                  <p>
+                    Before a pilot, agree on which fields the AI can read, where the provider processes the
+                    data and how much each request could cost.
+                  </p>
+                )}
+                <a
+                  class="button button-primary"
+                  href="#quickbase-project"
+                  data-topic={label === 'AI Assistant' ? 'AI integration' : tools + ' integration'}
+                >
+                  {slug ? 'Discuss This Workflow' : link}
+                </a>
+                {slug && (
+                  <p>
+                    <a href={serviceUrl(slug)} target="_blank" rel="noopener noreferrer">
+                      {link}
+                    </a>
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
+        <figure class="dashboard">
+          <figcaption>
+            <strong>Inside Quickbase</strong>
+            <span>Product example · Ordering and Operations dashboard</span>
+          </figcaption>
+          <a
+            href={dashboard.src}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open the full Quickbase dashboard image in a new tab"
+          >
+            <Image
+              src={dashboard}
+              widths={[640, 1100, 1600, 2200]}
+              sizes="(max-width:1200px) 92vw, 1100px"
+              format="webp"
+              quality={90}
+              loading="lazy"
+              alt="Quickbase order dashboard with date filters, search, key metrics and an order status chart"
+            />
+          </a>
+        </figure>
+        <a
+          href="https://help.quickbase.com/docs/quickbase-using-dashboards"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Dashboard image from Quickbase documentation
+        </a>
+      </div>
+    </section>
+    <section class="service-section ma-dark lending">
+      <div class="wrap-wide">
+        <span class="type-label ma-kicker">Client Story · Business Lines of Credit</span>
+        <div class="story-head">
+          <h2 class="heading-accent">
+            How a California Lender Used Quickbase CRM to Reach <em>30-Minute Credit Decisions</em>
+          </h2>
+          <div class="metric">
+            <strong>30</strong>
+            <span>
+              Minutes per
+              <br />
+              Credit Decision
+            </span>
+          </div>
+        </div>
+        <div class="three">
+          {[
+            [
+              'The Challenge',
+              'Applications arrived through a website, referral partners and APIs. Reviewers had to gather details from several places before they could assess a request.',
+            ],
+            [
+              'What JoomDev Built',
+              'We brought applications into one Quickbase CRM and automated steps in financial review, due diligence and offer preparation.',
+            ],
+            [
+              'The Result',
+              'The lender reported consistent 30-minute decisions and handled more applications with less manual entry. Managers could track the work through custom dashboards.',
+            ],
+          ].map(([name, copy], i) => (
+            <article>
+              <span>0{i + 1}</span>
+              <h3>{name}</h3>
+              <p>{copy}</p>
+            </article>
+          ))}
+        </div>
+        <div class="second-story">
+          <div>
+            <span class="type-label ma-kicker">Infinity Energy · Solar Sales</span>
+            <h3>Appointment Attendance Rose From 60% to 85%</h3>
+            <p>
+              Missed appointments left sales reps with empty slots. JoomDev connected Quickbase with
+              scheduling and follow-up so the team could keep homeowners informed before each visit.
+            </p>
+            <a
+              href="https://www.joomdev.com/case-studies/transformed-infinity-energys-sales-pipeline/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Read the Infinity Energy Case Study
+            </a>
+          </div>
+          <div class="attendance">
+            {[60, 85].map((n, i) => (
+              <div>
+                <strong>
+                  {i ? 'After' : 'Before'} · {n}%
+                </strong>
+                <div>
+                  <span style={'width:' + n + '%'}></span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="service-section repairs">
+      <div class="wrap-wide">
+        <h2 class="heading-accent">
+          What’s Going Wrong With <em>Your Quickbase App?</em>
+        </h2>
+        <div class="three">
+          {repairs.map(([icon, title, copy]) => (
+            <article class="content-card">
+              <span class="icon-tile">
+                <LineIcon name={icon} />
+              </span>
+              <h3>{title}</h3>
+              <p>{copy}</p>
+            </article>
+          ))}
+        </div>
+        <div class="quote-row">
+          <figure>
+            <blockquote>
+              “I worked with Chetan Madaan, and he contacted us quickly, got to work right away and solved the
+              issue that I had been trying to solve for a couple of weeks.”
+            </blockquote>
+            <figcaption>Rob Adams · Fueling My Dreams</figcaption>
+          </figure>
+          <a class="button button-primary" href="#quickbase-project" data-interest="App troubleshooting">
+            Discuss a Quickbase Issue
+          </a>
+        </div>
+      </div>
+    </section>
+    <Industries
+      title="Quickbase Apps by Industry"
+      description="Choose an industry to see a task your team could manage in Quickbase."
+      useCases={industries}
+      contactHref="#quickbase-project"
+      externalLinksInNewTab
+    />
+    <section class="service-section ma-dark">
+      <div class="wrap-wide">
+        <h2 class="heading-accent">
+          Why Choose JoomDev as Your <em>Quickbase Development Company?</em>
+        </h2>
+        <div class="three">
+          {(
+            [
+              [
+                'search',
+                'Advice Before You Invest',
+                'Bring us one slow process. We’ll compare a change to your existing app with the effort of a new build so you can decide where to spend your budget.',
+              ],
+              [
+                'plug',
+                'Help Beyond Quickbase',
+                'When an update goes missing between a website, CRM and Quickbase, our developers can trace it across systems and test the fix from start to finish.',
+              ],
+              [
+                'people',
+                'Keep Routine Changes In-House',
+                'Your administrator can work alongside our developers. We document the rules behind reports and integrations so staff know where to look when the process changes.',
+              ],
+            ] as const
+          ).map(([icon, title, copy]) => (
+            <article>
+              <span class="icon-tile">
+                <LineIcon name={icon} />
+              </span>
+              <h3>{title}</h3>
+              <p>{copy}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="service-section">
+      <div class="wrap-wide service-split">
+        <div class="sticky-heading">
+          <h2 class="heading-accent">
+            How We Build and Improve <em>Quickbase Apps</em>
+          </h2>
+          <p>
+            Bring your app administrator, the person who uses the system every day and one example of work
+            that gets delayed. That’s enough to start planning a first release.
+          </p>
+          <a href="#quickbase-project">Plan a Quickbase Project</a>
+        </div>
+        <ServiceTimeline {steps} />
+      </div>
+    </section>
+    <section class="service-section ma-tint" id="quickbase-cost">
+      <div class="wrap-wide service-split" data-qb>
+        <div>
+          <h2 class="heading-accent">
+            How Much Does <em>Quickbase Development Cost?</em>
+          </h2>
+          <p class="type-lead">
+            A broken report and a new operations app need very different estimates. Choose the kind of work
+            you have in mind.
+          </p>
+          <div class="switches" data-controls hidden>
+            {costs.map(([name]) => (
+              <button type="button" data-switch-key>
+                {name}
+              </button>
+            ))}
+          </div>
+          <p>
+            Ask for a one-time fix, a scoped build or ongoing development help. If you need regular hours,
+            tell us the weekly workload and time zone so we can confirm availability and billing terms.
+          </p>
+          <p>
+            Budget separately for{' '}
+            <a href="https://www.quickbase.com/plans-and-pricing" target="_blank" rel="noopener noreferrer">
+              Quickbase licenses
+            </a>
+            , paid connectors and AI usage.
+          </p>
+        </div>
+        <div aria-live="polite">
+          {costs.map(([, title, copy, send]) => (
+            <article class="content-card" data-switch-panel>
+              <span class="icon-tile">
+                <LineIcon name="payment" />
+              </span>
+              <h3>{title}</h3>
+              <p>{copy}</p>
+              <strong class="deliver">What to Include in Your Request</strong>
+              <p>{send}</p>
+              <a class="button button-primary" href="#quickbase-project">
+                Request a Project Estimate
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+    <Testimonials
+      description="Clients share their experience working with JoomDev on business software and support."
+      externalLinksInNewTab
+    />
+    <section class="service-section" id="faq">
+      <div class="wrap-wide service-split">
+        <div class="sticky-heading">
+          <h2 class="heading-accent">
+            Quickbase Development <em>FAQs</em>
+          </h2>
+          <p>What to ask before hiring a developer, moving your data or making changes to a live app.</p>
+        </div>
+        <ServiceFaq items={faq} />
+      </div>
+    </section>
+    <section class="service-section ma-dark ma-contact" id="quickbase-project" tabindex="-1">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2 class="heading-accent">
+            Tell Us What You Need <em>Help With in Quickbase</em>
+          </h2>
+          <p class="type-lead">
+            For a repair, tell us what you expected and what happened instead. For a new app, describe one
+            task you want to simplify. We’ll review the request and explain what we need to estimate the work.
+          </p>
+          <p id="qb-topic" hidden aria-live="polite"></p>
+          <p>Leave out passwords, customer information and private app records.</p>
+          <ServiceContactLinks />
+        </div>
+        <div>
+          <ContactForm instanceId="quickbase" loading="lazy" />
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+<script>
+  import { setupSwitches } from '../../../utils/product-switch';
+  setupSwitches('[data-qb]');
+  const frame = document.querySelector<HTMLIFrameElement>('#quickbase-project iframe')!;
+  const topic = document.querySelector<HTMLElement>('#qb-topic')!;
+  let started = false;
+  window.addEventListener('blur', () => {
+    if (document.activeElement === frame) started = true;
+  });
+  document.querySelectorAll<HTMLAnchorElement>('.qb a[href="#quickbase-project"]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const heading = link.closest('[data-switch-panel], .industry-panel')?.querySelector('h3');
+      const selected = link.dataset.topic || heading?.textContent?.trim() || link.dataset.interest;
+      if (!selected) return;
+      const message = 'Quickbase project · ' + selected;
+      const url = new URL(frame.src);
+      if (url.searchParams.get('project_requirements') === message) return;
+      if (
+        started &&
+        !window.confirm('Changing the project topic will clear the form. Replace your previous entries?')
+      )
+        return;
+      url.searchParams.set('project_requirements', message);
+      frame.src = url.href;
+      started = false;
+      topic.textContent = message;
+      topic.hidden = false;
+    });
+  });
+  document.querySelector('#qb-help')?.addEventListener('click', () => {
+    document.querySelector<HTMLButtonElement>('[data-qb] [data-repair]')?.click();
+  });
+</script>
+<style>
+  .qb .ma-hero .wrap-wide {
+    max-width: 86rem;
+    width: min(86rem, calc(100% - 3rem));
+  }
+  @media (min-width: 1051px) {
+    .qb .ma-hero-grid {
+      grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+      gap: clamp(2rem, 4vw, 4rem);
+    }
+  }
+  @media (max-width: 1050px) {
+    .qb .ma-hero-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .qb .ma-hero h1 {
+    font-size: clamp(2.2rem, 3.7vw, 3.85rem);
+    max-width: 19ch;
+    text-wrap: balance;
+    line-height: 1.06;
+  }
+  .caption {
+    font-size: var(--size-small);
+    color: var(--color-text-inverse-muted);
+    margin: 1.25rem 0 0;
+    text-align: center;
+  }
+  figure {
+    margin: 0;
+  }
+  .scene {
+    position: relative;
+    padding-bottom: 2rem;
+  }
+  .photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.1;
+    object-fit: cover;
+    height: auto;
+    border-radius: var(--radius-card);
+  }
+  .scene figcaption,
+  .service-icon-row,
+  .steps > div,
+  .story-head,
+  .metric,
+  .quote-row,
+  .dashboard figcaption {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .scene figcaption {
+    position: absolute;
+    bottom: 0;
+    right: 5%;
+    left: 5%;
+    background: white;
+    box-shadow: 0 14px 40px #13244b20;
+    border-radius: var(--radius-card);
+    padding: 1.15rem;
+  }
+  .scene figcaption div span {
+    display: block;
+    font-size: var(--size-small);
+    color: var(--color-text-muted);
+  }
+  .scene .icon-tile,
+  .steps > div:nth-child(2) .icon-tile,
+  .repairs article:nth-child(2) .icon-tile {
+    --icon-color: #116953;
+    --icon-background: #e2faf1;
+    --icon-border: #bfe6dd;
+  }
+  .steps > div {
+    align-items: start;
+    margin-top: 1.25rem;
+  }
+  .steps h3 {
+    font-size: var(--size-card-title);
+    margin: 0;
+  }
+  .steps p,
+  .content-card p,
+  .three p {
+    margin: 0.45rem 0 0;
+  }
+  .qb .switches {
+    margin-block: 1.5rem;
+    gap: 0.6rem;
+  }
+  .qb .switches button {
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: left;
+  }
+  #quickbase-services .switches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  }
+  #quickbase-services .switches button {
+    border-radius: 0.7rem;
+    padding: 0.8rem;
+  }
+  .qb [hidden] {
+    display: none !important;
+  }
+  .content-card {
+    background: white;
+    padding: clamp(1.3rem, 3vw, 2rem);
+  }
+  [data-switch-panel] {
+    box-shadow: 0 12px 36px #14295e0d;
+    border-top: 4px solid var(--color-primary);
+  }
+  [data-qb] {
+    align-items: center;
+  }
+  .deliver {
+    display: block;
+    padding-top: 1.25rem;
+    margin-top: 1.25rem;
+    border-top: 1px solid var(--color-border);
+  }
+  article h3 {
+    font-size: var(--size-subheading);
+    margin: 1.15rem 0 0.65rem;
+  }
+  .service-section .button {
+    margin-top: 1.45rem;
+  }
+  .checklist {
+    list-style: none;
+    padding: 0;
+  }
+  .checklist li {
+    padding: 0.6rem 0 0.6rem 1.9rem;
+    position: relative;
+  }
+  .checklist li:before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #146752;
+    background: #dcf5ed;
+    border-radius: 50%;
+    width: 1.35rem;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .founder {
+    background: var(--color-surface-tinted);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    padding: 0 0 1.8rem;
+  }
+  .founder img {
+    width: 100%;
+    height: clamp(16rem, 24vw, 22rem);
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+  .founder figcaption {
+    background: var(--color-navy);
+    color: white;
+    padding: 0.9rem 1.6rem;
+  }
+  .founder div,
+  .founder blockquote {
+    margin-inline: 1.6rem;
+  }
+  blockquote {
+    font: italic clamp(1.2rem, 1.7vw, 1.55rem)/1.4 var(--font-accent);
+    margin: 1.3rem 0 0.8rem;
+  }
+  .story-head,
+  .quote-row,
+  .dashboard figcaption {
+    justify-content: space-between;
+  }
+  .story-head h2 {
+    max-width: 23ch;
+    margin-top: 0.6rem;
+  }
+  .metric {
+    color: #8ae7ca;
+    line-height: 1.2;
+    flex: none;
+  }
+  .metric strong {
+    font-size: clamp(4rem, 8vw, 7.5rem);
+    letter-spacing: var(--tracking-display);
+  }
+  .metric span {
+    font-weight: 650;
+  }
+  .three {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.35rem;
+    margin-top: 2rem;
+  }
+  .ma-dark .three article {
+    border-top: 1px solid var(--color-border-inverse);
+    padding-top: 1.45rem;
+  }
+  .lending .three span {
+    font-family: var(--font-accent);
+    color: var(--color-accent);
+    font-size: 1.5rem;
+  }
+  .second-story {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 2rem;
+    border-top: 1px solid var(--color-border-inverse);
+    padding-top: 2rem;
+    margin-top: 2.5rem;
+  }
+  .second-story h3 {
+    font-size: var(--size-subheading);
+    margin: 0.7rem 0;
+  }
+  .attendance {
+    display: grid;
+    gap: 1.2rem;
+  }
+  .attendance > div > div {
+    background: var(--color-border-inverse);
+    border-radius: var(--radius-pill);
+    margin-top: 0.5rem;
+  }
+  .attendance span {
+    display: block;
+    height: 1.1rem;
+    border-radius: inherit;
+    background: var(--color-accent);
+  }
+  .attendance > div:last-child span {
+    background: #8ae7ca;
+  }
+  #qb-topic {
+    border-left: 3px solid var(--color-accent);
+    padding-left: 1rem;
+  }
+  .dashboard figcaption {
+    border: 1px solid var(--color-border);
+  }
+  @media (max-width: 800px) {
+    .second-story {
+      grid-template-columns: 1fr;
+    }
+  }
+  .dashboard {
+    overflow: hidden;
+    background: white;
+    color: var(--color-text);
+    border-radius: var(--radius-card);
+    margin: 2.25rem 0 0.6rem;
+  }
+  .dashboard figcaption {
+    padding: 1rem 1.3rem;
+    background: var(--color-surface-tinted);
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+  .dashboard span,
+  .lending a {
+    font-size: var(--size-small);
+  }
+  .dashboard img,
+  .dashboard a {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .dashboard a:focus-visible {
+    outline-offset: -4px;
+  }
+  .repairs .content-card {
+    background: var(--color-surface-muted);
+  }
+  .quote-row {
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+  .quote-row figure {
+    max-width: 46rem;
+    border-left: 3px solid var(--color-primary);
+    padding-left: 1.35rem;
+  }
+  .quote-row blockquote {
+    margin-top: 0;
+  }
+  .quote-row .button {
+    margin-top: 0;
+    flex: none;
+  }
+  @media (max-width: 900px) {
+    .three {
+      grid-template-columns: 1fr;
+    }
+    .story-head,
+    .quote-row {
+      align-items: start;
+      flex-direction: column;
+    }
+    .photo {
+      aspect-ratio: 1.5;
+    }
+    .founder img {
+      height: auto;
+      max-height: 24rem;
+    }
+  }
+  @media (max-width: 490px) {
+    #quickbase-services .switches {
+      grid-template-columns: 1fr 1fr;
+    }
+    #quickbase-services .switches button {
+      padding: 0.65rem;
+      flex-direction: column;
+      align-items: start;
+    }
+    .scene figcaption {
+      padding: 0.8rem;
+      gap: 0.6rem;
+    }
+  }
+</style>

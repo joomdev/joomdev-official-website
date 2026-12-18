@@ -1,0 +1,624 @@
+---
+import LineIcon from './LineIcon.astro';
+const stages = ['Not Started', 'In Progress', 'Issue', 'Completed'];
+const jobs = [
+  ['System test', 'Web launch', 'Brian Cole', 0, '#0788bb'],
+  ['Vendor call', 'IT upgrade', 'Chris Baker', 0, '#d6265b'],
+  ['Site survey', 'Office move', 'Sam Wilson', 0, '#9637b8'],
+  ['Buy servers', 'IT upgrade', 'Colleen Lee', 1, '#edb811'],
+  ['Set up desks', 'Office move', 'Alex Reid', 1, '#c18add'],
+  ['Install server', 'IT upgrade', 'Brian Cole', 1, '#0788bb'],
+  ['Client review', 'Web launch', 'Albert Cruz', 2, '#9637b8'],
+  ['Check access', 'Office move', 'Chris Baker', 2, '#d6265b'],
+  ['Approval', 'IT upgrade', 'Albert Cruz', 3, '#9637b8'],
+  ['Design brief', 'Web launch', 'Sam Wilson', 3, '#0788bb'],
+  ['Select vendor', 'Office move', 'Colleen Lee', 3, '#edb811'],
+] as const;
+const projects = [...new Set(jobs.map((j) => j[1]))];
+---
+
+<section id="job-desk" aria-label="Interactive Quickbase project board">
+  <div class="appbar">
+    <strong>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path fill="currentColor" fill-rule="evenodd" d="M2 2h18v14h-4v4H2zm5 5v8h8V7zm9 9h6v6h-6z" />
+      </svg>
+      quickbase
+    </strong>
+    <span class="appname">
+      <LineIcon name="layers" />
+      Project Management
+    </span>
+    <label class="search">
+      <LineIcon name="search" />
+      <input type="search" aria-label="Search tasks, projects or owners" placeholder="Search tasks" />
+    </label>
+    <span class="avatar" aria-hidden="true">
+      BC
+    </span>
+  </div>
+  <div class="workspace">
+    <aside>
+      <button type="button" data-reset title="Reset board">
+        <LineIcon name="refresh" />
+        Reset
+      </button>
+      <span>Tables</span>
+      <button type="button" data-projects aria-expanded="false" aria-controls="project-filters">
+        <LineIcon name="layout" />
+        Projects
+      </button>
+      <button type="button" data-tasks aria-pressed="true">
+        <LineIcon name="book" />
+        Tasks
+      </button>
+    </aside>
+    <div class="report">
+      <div class="tools">
+        <button
+          class="compact"
+          data-projects
+          aria-expanded="false"
+          aria-controls="project-filters"
+          aria-label="Filter projects"
+        >
+          <LineIcon name="layers" />
+        </button>
+        <strong>Tasks</strong>
+        <span>›</span>
+        <b>Kanban by Task Status</b>
+        <button class="compact" data-reset aria-label="Reset board">
+          <LineIcon name="refresh" />
+        </button>
+        <button class="add" data-new>
+          + New Task
+        </button>
+      </div>
+      <div id="project-filters" hidden>
+        {['All projects', ...projects].map((project, i) => (
+          <button aria-pressed={i === 0} data-filter={i ? project : ''}>
+            {project}
+          </button>
+        ))}
+      </div>
+      <div class="lanes" tabindex="0" role="region" aria-label="Tasks by status">
+        {stages.map((stage, i) => (
+          <div class="lane" data-index={i}>
+            <div class="heading">
+              <div>
+                <strong>{stage}</strong>
+                <small>{jobs.filter((j) => j[3] === i).length} tasks</small>
+              </div>
+              <button aria-label={'Add task to ' + stage} data-new>
+                +
+              </button>
+            </div>
+            {jobs.map(
+              ([title, project, owner, status, color]) =>
+                status === i && (
+                  <button class="task" draggable="true" style={'--stripe:' + color}>
+                    <strong>{title}</strong>
+                    <span>{project}</span>
+                    <span>{owner}</span>
+                  </button>
+                ),
+            )}
+          </div>
+        ))}
+      </div>
+      <p hidden data-empty>
+        No matching tasks. Try another name or project.
+      </p>
+    </div>
+  </div>
+  <div role="status" class="notice"></div>
+  <dialog aria-labelledby="edit-heading">
+    <form>
+      <h2 id="edit-heading">Edit Task</h2>
+      <label>
+        Task name
+        <input required maxlength="45" name="title" pattern=".*[^ ].*" />
+      </label>
+      <label>
+        Project
+        <select name="project">
+          {projects.map((project) => (
+            <option>{project}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Assigned to
+        <input required maxlength="32" name="owner" pattern=".*[^ ].*" />
+      </label>
+      <label>
+        Status
+        <select name="stage">
+          {stages.map((stage) => (
+            <option>{stage}</option>
+          ))}
+        </select>
+      </label>
+      <div class="actions">
+        <button type="button" data-cancel>
+          Cancel
+        </button>
+        <button class="add" type="submit">
+          Save Task
+        </button>
+      </div>
+    </form>
+  </dialog>
+</section>
+<script>
+  const board = document.querySelector<HTMLElement>('#job-desk')!;
+  const lanes = Array.from(board.querySelectorAll<HTMLElement>('.lane'));
+  const list = board.querySelector<HTMLElement>('.lanes')!;
+  const initial = lanes.map((l) => Array.from(l.querySelectorAll('.task'), (t) => t.cloneNode(true)));
+  const search = board.querySelector<HTMLInputElement>('input[type=search]')!;
+  const filters = board.querySelector<HTMLElement>('#project-filters')!;
+  const dialog = board.querySelector('dialog')!;
+  const form = dialog.querySelector('form')!;
+  const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement;
+  const notice = board.querySelector<HTMLElement>('.notice')!;
+  let project = '',
+    editing: HTMLButtonElement | null = null,
+    dragging: HTMLButtonElement | null = null;
+  function update(message = '') {
+    let total = 0;
+    lanes.forEach((lane) => {
+      let count = 0;
+      lane.querySelectorAll<HTMLButtonElement>('.task').forEach((card) => {
+        const values = Array.from(card.children, (c) => c.textContent || '');
+        card.hidden =
+          !!(project && values[1] !== project) ||
+          !values.join(' ').toLowerCase().includes(search.value.trim().toLowerCase());
+        if (!card.hidden) count++;
+      });
+      total += count;
+      lane.querySelector('small')!.textContent = count + (count === 1 ? ' task' : ' tasks');
+    });
+    board.querySelector<HTMLElement>('[data-empty]')!.hidden = total !== 0;
+    filters
+      .querySelectorAll('button')
+      .forEach((btn) => btn.setAttribute('aria-pressed', String(project === btn.dataset.filter)));
+    notice.textContent = message || total + ' tasks shown';
+  }
+  function showFilters(open: boolean) {
+    filters.hidden = !open;
+    board.querySelectorAll('[data-projects]').forEach((b) => b.setAttribute('aria-expanded', String(open)));
+    board.querySelector('[data-tasks]')!.setAttribute('aria-pressed', String(!open));
+    if (!open) project = '';
+    update();
+  }
+  function reveal(card: HTMLButtonElement) {
+    card.focus({ preventScroll: true });
+    card.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+  search.oninput = () => update();
+  board.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest('button');
+    if (!button || dialog.contains(button)) return;
+    if (button.hasAttribute('data-reset')) {
+      lanes.forEach((lane, i) => {
+        lane.querySelectorAll('.task').forEach((c) => c.remove());
+        initial[i].forEach((c) => lane.append(c.cloneNode(true)));
+      });
+      search.value = '';
+      showFilters(false);
+      list.scrollTo(0, 0);
+      notice.textContent = 'Board reset';
+    } else if (button.hasAttribute('data-projects')) showFilters(filters.hidden);
+    else if (button.hasAttribute('data-tasks')) {
+      search.value = '';
+      showFilters(false);
+    } else if (button.hasAttribute('data-filter')) {
+      project = button.dataset.filter!;
+      update();
+    } else if (button.matches('.task,[data-new]')) {
+      editing = button.matches('.task') ? button : null;
+      dialog.querySelector('h2')!.textContent = editing ? 'Edit Task' : 'New Task';
+      form.reset();
+      if (project) field('project').value = project;
+      if (editing)
+        ['title', 'project', 'owner'].forEach(
+          (name, i) => (field(name).value = button.children[i].textContent || ''),
+        );
+      (field('stage') as HTMLSelectElement).selectedIndex = Number(
+        button.closest<HTMLElement>('.lane')?.dataset.index || 0,
+      );
+      dialog.showModal();
+    }
+  });
+  dialog.querySelector<HTMLButtonElement>('[data-cancel]')!.onclick = () => dialog.close();
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const card = editing || (initial[0][0].cloneNode(true) as HTMLButtonElement);
+    ['title', 'project', 'owner'].forEach(
+      (name, i) => (card.children[i].textContent = field(name).value.trim()),
+    );
+    const lane = lanes[(field('stage') as HTMLSelectElement).selectedIndex];
+    if (card.parentElement !== lane) lane.append(card);
+    dialog.close();
+    search.value = '';
+    if (project && project !== field('project').value) showFilters(false);
+    update('Task saved in ' + field('stage').value);
+    reveal(card);
+  };
+  list.ondragstart = (e) => {
+    dragging = (e.target as Element).closest<HTMLButtonElement>('.task');
+    if (dragging) e.dataTransfer!.setData('text/plain', dragging.innerText);
+  };
+  function clearDrag() {
+    dragging = null;
+    lanes.forEach((l) => l.classList.remove('over'));
+  }
+  list.ondragend = clearDrag;
+  lanes.forEach((lane) => {
+    lane.ondragover = (e) => {
+      if (dragging) {
+        e.preventDefault();
+        lanes.forEach((l) => l.classList.toggle('over', l === lane));
+      }
+    };
+    lane.ondrop = (e) => {
+      if (!dragging) return;
+      e.preventDefault();
+      const card = dragging;
+      lane.append(card);
+      clearDrag();
+      update('Moved to ' + lane.querySelector('strong')!.textContent);
+      reveal(card);
+    };
+  });
+</script>
+<style>
+  #job-desk {
+    container-type: inline-size;
+    color: #242831;
+    font-size: var(--size-caption);
+    line-height: 1.35;
+    background: white;
+    border-radius: 0.85rem;
+    overflow: hidden;
+    box-shadow:
+      0 24px 62px #030b1e77,
+      0 0 0 6px #a8c5ff20;
+  }
+  #job-desk [hidden] {
+    display: none;
+  }
+  button,
+  input,
+  select {
+    font: inherit;
+    color: inherit;
+    border: 0;
+    background: none;
+  }
+  button {
+    cursor: pointer;
+    padding: 0;
+  }
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  .lanes:focus-visible {
+    outline: 3px solid #2464cc;
+    outline-offset: -3px;
+  }
+  .appbar,
+  .appbar strong,
+  .appname,
+  .tools,
+  .heading,
+  .search,
+  aside button,
+  .actions,
+  #project-filters {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .appbar {
+    background: #18574f;
+    color: white;
+    padding: 0.7rem 0.9rem;
+    gap: 0.85rem;
+  }
+  .appbar strong {
+    font-size: 1.19rem;
+    gap: 0.18rem;
+    letter-spacing: -0.04em;
+  }
+  .appname {
+    font-weight: 650;
+    border-left: 1px solid #ffffff47;
+    padding-left: 0.8rem;
+  }
+  .appname :global(svg) {
+    background: #714c98;
+    border-radius: 50%;
+    padding: 0.17rem;
+  }
+  .search {
+    background: white;
+    border-radius: 0.3rem;
+    color: #59646d;
+    margin-left: auto;
+    padding: 0 0.45rem;
+    gap: 0.2rem;
+    min-width: 0;
+    width: 27%;
+  }
+  .search input {
+    width: 100%;
+    min-width: 0;
+    padding: 0.42rem 0.12rem;
+  }
+  .search :global(svg),
+  aside :global(svg),
+  .compact :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+  .avatar {
+    background: #ffffff25;
+    padding: 0.45rem;
+    border-radius: 50%;
+    font-size: 0.7rem;
+  }
+  .workspace {
+    display: grid;
+    grid-template-columns: 7.1rem minmax(0, 1fr);
+  }
+  aside {
+    background: #f6f6f9;
+    border-right: 1px solid #dddfe5;
+    padding: 0.55rem 0.4rem;
+  }
+  aside button,
+  aside span {
+    width: 100%;
+    padding: 0.55rem 0.3rem;
+    border-radius: 0.35rem;
+  }
+  aside span {
+    display: block;
+    margin-top: 0.7rem;
+    border-top: 1px solid #dddfe5;
+    font-weight: 600;
+    color: #626674;
+  }
+  aside button:hover,
+  aside button[aria-pressed='true'],
+  aside button[aria-expanded='true'],
+  .compact:hover {
+    background: #e5e6ec;
+    font-weight: 650;
+  }
+  .tools {
+    padding: 0.58rem 0.8rem;
+    box-shadow: 0 2px 7px #10183119;
+    gap: 0.65rem;
+  }
+  .tools strong {
+    background: #eeeef1;
+    border-radius: 0.3rem;
+    padding: 0.36rem 0.5rem;
+  }
+  .tools span {
+    font-size: 1.2rem;
+    color: #676971;
+  }
+  .compact {
+    display: none;
+    padding: 0.35rem;
+  }
+  .add {
+    color: white;
+    background: #367e2c;
+    padding: 0.48rem 0.75rem;
+    border-radius: 0.25rem;
+    font-weight: 650;
+    white-space: nowrap;
+    margin-left: auto;
+  }
+  .add:hover {
+    background: #24601c;
+  }
+  .add:focus-visible {
+    outline-color: white;
+  }
+  #project-filters {
+    flex-wrap: wrap;
+    padding: 0.6rem;
+  }
+  #project-filters button {
+    padding: 0.4rem 0.5rem;
+    border-radius: 0.3rem;
+  }
+  #project-filters button[aria-pressed='true'] {
+    background: #16574e;
+    color: white;
+  }
+  .lanes {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(8.2rem, 1fr));
+    gap: 0.4rem;
+    overflow: auto;
+    max-height: 26rem;
+    padding: 0.85rem 0.65rem;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: .65rem;
+  }
+  .lane {
+    background: #f6f6f9;
+    border-radius: 0.32rem;
+    padding: 0.43rem;
+    scroll-snap-align: start;
+  }
+  .lane.over {
+    background: #d6eee7;
+  }
+  .heading {
+    justify-content: space-between;
+    gap: 0.1rem;
+    min-height: 3rem;
+  }
+  .heading small {
+    display: block;
+    text-transform: uppercase;
+    color: #636775;
+    font-size: 0.65rem;
+    margin-top: 0.15rem;
+  }
+  .heading button {
+    background: #61616e;
+    color: white;
+    line-height: 1.2rem;
+    width: 1.2rem;
+    flex: none;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 1rem;
+  }
+  .heading button:hover {
+    background: #18574f;
+  }
+  .task {
+    position: relative;
+    display: grid;
+    gap: 0.4rem;
+    width: 100%;
+    border: 1px solid #c0c3cb;
+    border-radius: 0.33rem;
+    box-shadow: 0 1px 2px #18273c0d;
+    padding: 0.64rem 0.36rem 0.64rem 0.92rem;
+    background: white;
+    text-align: left;
+    margin-top: 0.44rem;
+    cursor: grab;
+    overflow-wrap: anywhere;
+  }
+  .task:before {
+    content: '';
+    position: absolute;
+    inset: 0.32rem auto 0.32rem 0.28rem;
+    width: 0.28rem;
+    background: var(--stripe);
+    border-radius: 0.2rem;
+  }
+  .task span {
+    font-size: 0.75rem;
+    color: #505664;
+  }
+  .task:hover {
+    border-color: #18574f;
+    box-shadow: 0 2px 6px #18574f22;
+  }
+  .notice {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  [data-empty] {
+    padding: 0 0.85rem 1rem;
+  }
+  dialog {
+    width: min(23rem, 92vw);
+    padding: 1.4rem;
+    border: 0;
+    border-radius: var(--radius-card);
+    color: var(--color-text);
+  }
+  dialog::backdrop {
+    background: #020b20aa;
+  }
+  dialog h2 {
+    font-size: var(--size-subheading);
+    margin: 0;
+  }
+  dialog label {
+    display: grid;
+    gap: 0.3rem;
+    margin: 1rem 0;
+    font-weight: 600;
+  }
+  dialog input,
+  dialog select {
+    padding: 0.65rem;
+    border: 1px solid #929bab;
+    border-radius: 0.35rem;
+    width: 100%;
+    font-size: 1rem;
+    background: white;
+  }
+  .actions {
+    justify-content: space-between;
+  }
+  .actions button {
+    padding: 0.65rem 1rem;
+  }
+  @container (max-width:690px) {
+    aside {
+      display: none;
+    }
+    .workspace {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .compact {
+      display: inline-flex;
+    }
+    .tools .compact:nth-last-child(2) {
+      margin-left: auto;
+    }
+    .add {
+      margin-left: 0;
+    }
+  }
+  @container (max-width:565px) {
+    .appname,
+    .tools strong,
+    .tools span {
+      display: none;
+    }
+    .search {
+      width: 50%;
+    }
+    .tools {
+      gap: 0.3rem;
+      padding: 0.55rem;
+    }
+    .tools b {
+      font-size: 0.76rem;
+    }
+    .lanes {
+      grid-template-columns: repeat(4, clamp(7.6rem, calc(50% - .2rem), 9rem));
+    }
+    .heading button {
+      width: 1.6rem;
+      line-height: 1.6rem;
+    }
+  }
+  @container (max-width:365px) {
+    .avatar {
+      display: none;
+    }
+    .tools b {
+      max-width: 7rem;
+    }
+    .appbar {
+      gap: 0.4rem;
+      padding: 0.6rem;
+    }
+    .tools .add {
+      padding: 0.5rem;
+    }
+    .compact {
+      padding: 0.28rem;
+    }
+  }
+</style>

@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { fundKiteQuote } from '../data/mobile-app';
 import { externalLinkAttributes } from '../utils/external-link';
 import { sitePath } from '../utils/site-path';
@@ -42,7 +43,7 @@ const {
       {showVideo && <article class="video-story">
         <div class="video-stage" data-testimonial-player>
           <a class="video-trigger" href="https://www.youtube.com/watch?v=iJj0ajslBbw">
-            <img src={sitePath('/proof/tanesha-owens.jpg')} alt="" width="800" height="450" loading="lazy" />
+            <Image src={sitePath('/proof/tanesha-owens.jpg')} alt="" width={800} height={450} loading="lazy" />
             <span class="button button-primary"><span aria-hidden="true">▶</span> Watch Testimonial</span>
           </a>
         </div>
@@ -52,7 +53,7 @@ const {
       {quotes.map(({ before, highlight, after, name, attribution, source, photo }) => (
         <figure class="quote-tile">
           <blockquote cite={source}>“{before && before + ' '}<mark>{highlight}</mark>{after}”</blockquote>
-          <figcaption>{photo && <img src={sitePath(photo)} width="44" height="44" loading="lazy" alt="" />}{source ? <a href={source} {...externalLinkAttributes(source, externalLinksInNewTab)}>{name}</a> : <strong>{name}</strong>}<span>{attribution}</span></figcaption>
+          <figcaption>{photo && <Image src={sitePath(photo)} width={44} height={44} loading="lazy" alt="" />}{source ? <a href={source} {...externalLinkAttributes(source, externalLinksInNewTab)}>{name}</a> : <strong>{name}</strong>}<span>{attribution}</span></figcaption>
         </figure>
       ))}
     </div>

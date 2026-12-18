@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import { sitePath } from '../utils/site-path';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeSections from '../components/HomeSections.astro';
 import artwork from '../assets/hero-art.png';
@@ -45,7 +46,7 @@ const clients = [
           {[false, true].map((duplicate) => (
             <ul class="client-list" aria-hidden={duplicate ? 'true' : undefined}>
               {clients.map(({ name, file, width, height }) => (
-                <li><img src={`/clients/${file}`} alt={duplicate ? '' : name} width={width} height={height} loading="lazy" /></li>
+                <li><Image src={sitePath(`/clients/${file}`)} alt={duplicate ? '' : name} width={width} height={height} loading="lazy" /></li>
               ))}
             </ul>
           ))}
@@ -100,9 +101,9 @@ const clients = [
   }
   @media (prefers-reduced-motion: no-preference) and (hover: hover) {
     .client-marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
-    .client-marquee .client-list[aria-hidden="true"] { display: flex; }
-    .client-marquee .client-track { animation: client-scroll 35s linear infinite; }
-    .client-marquee:hover .client-track, .client-marquee:focus-visible .client-track { animation-play-state: paused; }
+    .client-marquee:not(:focus-visible) .client-list[aria-hidden="true"] { display: flex; }
+    .client-marquee:not(:focus-visible) .client-track { animation: client-scroll 35s linear infinite; }
+    .client-marquee:hover .client-track { animation-play-state: paused; }
   }
   @keyframes client-scroll { to { transform: translateX(-50%); } }
   @media (max-width: 560px) {

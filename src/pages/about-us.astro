@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import collaboration from '../assets/about-collaboration.webp';
 import Certifications from '../components/Certifications.astro';
+import chetan from '../../public/about/chetan.webp';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { sitePath } from '../utils/site-path';
 
@@ -47,7 +48,7 @@ const team = [
   <section class="founder dark" aria-labelledby="founder-title">
     <div class="wrap split founder-layout">
       <figure class="founder-profile">
-        <img src={sitePath('/about/chetan.webp')} alt="" width="640" height="640" loading="lazy" decoding="async" />
+        <Image src={chetan} alt="" width={640} height={640} loading="lazy" decoding="async" />
         <figcaption><strong>Chetan Madaan</strong><span>Founder, JoomDev</span></figcaption>
       </figure>
       <div>
@@ -65,7 +66,7 @@ const team = [
       <ul class="team-grid">
         {team.map(({ name, role, image }) => (
           <li>
-            <div class="team-photo"><img src={sitePath(`/about/${image}.webp`)} alt="" width="520" height="400" loading="lazy" decoding="async" /></div>
+            <div class="team-photo"><Image src={sitePath(`/about/${image}.webp`)} alt="" width={520} height={400} loading="lazy" decoding="async" /></div>
             <div class="team-details"><h3 class="type-card-title">{name}</h3><p>{role}</p></div>
           </li>
         ))}

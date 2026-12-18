@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { externalLinkAttributes } from '../utils/external-link';
 import { sitePath } from '../utils/site-path';
 interface Props { externalLinksInNewTab?: boolean; }
@@ -32,7 +33,7 @@ const policies = [
   <div class="footer-wrap wrap-wide">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href={sitePath('/')} aria-label="JoomDev home"><img src={sitePath('/joomdev-logo.svg')} width="157" height="40" alt="JoomDev" loading="lazy" /></a>
+        <a href={sitePath('/')} aria-label="JoomDev home"><Image src={sitePath('/joomdev-logo.svg')} width={157} height={40} alt="JoomDev" loading="lazy" /></a>
         <p>Websites, apps, and business systems built to work together.</p>
       </div>
       <nav aria-label="Footer services">

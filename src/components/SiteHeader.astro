@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import ServicesMenu from './ServicesMenu.astro';
 import MobileMenu from './MobileMenu.astro';
 import { sitePath } from '../utils/site-path';
@@ -12,7 +13,7 @@ const currentPath = Astro.url.pathname;
 <header class="site-header" data-site-header>
   <div class="header-inner wrap">
     <a class="brand" href={sitePath('/')} aria-label="JoomDev home">
-      <img src={sitePath('/joomdev-logo.svg')} width="196" height="50" alt="JoomDev" />
+      <Image src={sitePath('/joomdev-logo.svg')} width={196} height={50} loading="eager" alt="JoomDev" />
     </a>
     <MobileMenu>
       <a href={about} aria-current={currentPath === about ? 'page' : undefined}>About</a>

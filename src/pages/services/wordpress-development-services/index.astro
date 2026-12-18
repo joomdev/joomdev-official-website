@@ -136,7 +136,7 @@ const schema = {
           <div class="wp-work-grid" data-wp-reveal>
             {designs.map(({ file, height, title, alt, copy }) => (
               <figure>
-                <div class="wp-work-preview"><img src={sitePath(`/work/wordpress/${file}`)} width="500" height={height} alt={alt} loading="lazy" decoding="async" /></div>
+                <div class="wp-work-preview"><Image src={sitePath(`/work/wordpress/${file}`)} width={500} height={height} alt={alt} loading="lazy" decoding="async" /></div>
                 <figcaption><strong>{title}</strong><span>{copy}</span></figcaption>
               </figure>
             ))}
@@ -235,11 +235,11 @@ const schema = {
         </div>
         <div class="wp-team">
           <figure>
-            <img src={sitePath('/about/chandan.webp')} width="520" height="400" loading="lazy" alt="" />
+            <Image src={sitePath('/about/chandan.webp')} width={520} height={400} loading="lazy" alt="" />
             <figcaption><strong>Chandan Deep</strong><span>Senior Web Designer</span></figcaption>
           </figure>
           <figure>
-            <img src={sitePath('/about/ashish.webp')} width="520" height="400" loading="lazy" alt="" />
+            <Image src={sitePath('/about/ashish.webp')} width={520} height={400} loading="lazy" alt="" />
             <figcaption><strong>Ashish Singh</strong><span>Senior PHP Developer</span></figcaption>
           </figure>
         </div>

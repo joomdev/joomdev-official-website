@@ -1,0 +1,285 @@
+---
+import LineIcon from './LineIcon.astro';
+const stages = ['New', 'Proposal', 'Won'];
+const deals = [
+  ['Atlas Co', 4800, 'Call buyer', 'JD', 0],
+  ['Pine Labs', 3200, 'Book demo', 'AK', 0],
+  ['Orion', 6500, 'Check quote', 'MS', 1],
+  ['Cedar', 2500, 'Call back', 'JD', 1],
+  ['Summit', 8200, 'Kickoff', 'AK', 2],
+] as const;
+---
+
+<div id="crm-board" role="group" aria-label="Example sales pipeline">
+  <header>
+    <strong>
+      <LineIcon name="layout" /> Sales Pipeline
+    </strong>
+    <button type="button" id="reset-board">
+      <LineIcon name="refresh" />
+      Reset
+    </button>
+  </header>
+  <div class="lanes">
+    {stages.map((stage, i) => (
+      <div class="lane" data-stage={stage}>
+        <div class="lane-title">
+          {stage} <span>{deals.filter((d) => d[4] === i).length}</span>
+        </div>
+        {deals.map(
+          ([name, value, task, owner, initial], id) =>
+            initial === i && (
+              <button
+                type="button"
+                draggable="true"
+                class="deal"
+                data-value={value}
+                data-original={i}
+                data-task={task}
+                aria-pressed={id === 0}
+              >
+                <strong>{name}</strong>
+                <b>${value.toLocaleString('en-US')}</b>
+                <span class="details">
+                  <span>{task}</span>
+                  <i>{owner}</i>
+                </span>
+              </button>
+            ),
+        )}
+      </div>
+    ))}
+  </div>
+  <footer>
+    <label>
+      <span id="selected-deal">Atlas Co</span>{' '}
+      <select aria-label="Change selected deal stage">
+        {stages.map((s) => (
+          <option>{s}</option>
+        ))}
+      </select>
+    </label>
+    <output aria-live="polite">Won · $8,200</output>
+  </footer>
+  <small>Select a deal to change its stage, or drag it between columns.</small>
+</div>
+<script>
+  const board = document.querySelector<HTMLElement>('#crm-board')!;
+  const lanes = Array.from(board.querySelectorAll<HTMLElement>('.lane'));
+  const cards = Array.from(board.querySelectorAll<HTMLButtonElement>('.deal'));
+  const select = board.querySelector('select')!;
+  let active = cards[0];
+  function choose(card: HTMLButtonElement) {
+    active = card;
+    cards.forEach((c) => c.setAttribute('aria-pressed', String(c === active)));
+    board.querySelector('#selected-deal')!.textContent = active.querySelector('strong')!.textContent;
+    select.selectedIndex = lanes.indexOf(active.parentElement!);
+  }
+  function update() {
+    lanes.forEach(
+      (l) => (l.querySelector('.lane-title span')!.textContent = String(l.querySelectorAll('.deal').length)),
+    );
+    const won = cards
+      .filter((c) => c.parentElement === lanes[2])
+      .reduce((sum, c) => sum + Number(c.dataset.value), 0);
+    board.querySelector('output')!.value = 'Won · $' + won.toLocaleString('en-US');
+    choose(active);
+  }
+  function place(card: HTMLButtonElement, index: number) {
+    lanes[index].append(card);
+    card.querySelector('.details span')!.textContent =
+      index === Number(card.dataset.original)
+        ? card.dataset.task!
+        : ['Call buyer', 'Check quote', 'Kickoff'][index];
+  }
+  cards.forEach((card) => {
+    card.onclick = () => choose(card);
+    card.ondragstart = (e) => {
+      choose(card);
+      e.dataTransfer!.setData('text/plain', card.querySelector('strong')!.textContent!);
+      board.classList.add('moving');
+    };
+    card.ondragend = () => board.classList.remove('moving');
+  });
+  lanes.forEach((lane, i) => {
+    lane.ondragover = (e) => {
+      if (board.classList.contains('moving')) e.preventDefault();
+    };
+    lane.ondrop = (e) => {
+      if (!board.classList.contains('moving')) return;
+      e.preventDefault();
+      place(active, i);
+      update();
+      board.classList.remove('moving');
+    };
+  });
+  select.onchange = () => {
+    place(active, select.selectedIndex);
+    update();
+  };
+  board.querySelector<HTMLButtonElement>('#reset-board')!.onclick = () => {
+    cards.forEach((c) => place(c, Number(c.dataset.original)));
+    active = cards[0];
+    update();
+  };
+  choose(active);
+</script>
+<style>
+  #crm-board {
+    container-type: inline-size;
+    background: linear-gradient(140deg, #203e70, #101f3c);
+    border: 1px solid #50719d;
+    border-radius: var(--radius-card);
+    padding: clamp(0.65rem, 1.6vw, 1.5rem);
+    box-shadow: 0 24px 65px #02081966;
+  }
+  header,
+  footer,
+  .details,
+  header strong,
+  header button,
+  label,
+  .lane-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  header,
+  footer,
+  .details {
+    justify-content: space-between;
+  }
+  header strong {
+    font-size: var(--size-subheading);
+  }
+  button,
+  select {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+  header button {
+    background: none;
+    border: none;
+    font-size: var(--size-small);
+    padding: 0.55rem 0;
+  }
+  .lanes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2cqw;
+    margin: 1rem 0;
+    max-height: 23rem;
+    overflow: auto;
+  }
+  .lane {
+    --tag: #9fc2ff;
+    border-top: 3px solid var(--tag);
+    background: #09183280;
+    border-radius: 0.6rem;
+    padding: 1.3cqw;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .lane:nth-child(2) {
+    --tag: #ffcf88;
+  }
+  .lane:last-child {
+    --tag: #71e7c0;
+  }
+  .lane-title {
+    color: var(--tag);
+    font-weight: 650;
+    font-size: clamp(0.75rem, 3cqw, 0.92rem);
+    justify-content: space-between;
+  }
+  .lane-title span {
+    background: #ffffff14;
+    border-radius: 50%;
+    width: 1.45em;
+    text-align: center;
+  }
+  .deal {
+    border: 0;
+    background: #f6f9ff;
+    color: var(--color-text);
+    padding: 2cqw;
+    text-align: left;
+    border-radius: 0.55rem;
+    cursor: grab;
+    font-size: clamp(0.8rem, 3cqw, 1rem);
+    overflow-wrap: anywhere;
+  }
+  .deal:hover,
+  .deal[aria-pressed='true'] {
+    box-shadow: inset 0 0 0 3px #639cff;
+    background: #e2eeff;
+  }
+  .moving .lane:hover {
+    background: #4774b6;
+  }
+  .deal b {
+    display: block;
+    font-size: 1.16em;
+    color: var(--color-link-strong);
+    margin-bottom: 0.55rem;
+  }
+  .details {
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+    border-top: 1px solid #cedbef;
+    padding-top: 0.5rem;
+  }
+  .details i {
+    font-style: normal;
+    background: var(--tag);
+    border-radius: 50%;
+    font-size: 0.66rem;
+    font-weight: 700;
+    line-height: 2.2;
+    width: 2.2em;
+    text-align: center;
+    color: #13254a;
+    flex: none;
+  }
+  footer {
+    flex-wrap: wrap;
+    font-weight: 650;
+    font-size: var(--size-small);
+  }
+  select {
+    background: var(--color-navy);
+    padding: 0.45rem;
+    border: 1px solid #7396cc;
+    border-radius: 0.45rem;
+  }
+  output {
+    color: #89f1ca;
+  }
+  small {
+    display: block;
+    color: var(--color-text-inverse-muted);
+    margin-top: 0.75rem;
+  }
+  @container (max-width:455px) {
+    .details i {
+      display: none;
+    }
+    .lane-title {
+      gap: 0;
+    }
+    .lane {
+      padding: 1cqw;
+    }
+    .deal {
+      padding: 2.4cqw 1.4cqw;
+    }
+    .details {
+      font-size: 0.7rem;
+    }
+    footer {
+      font-size: 0.79rem;
+    }
+  }
+</style>

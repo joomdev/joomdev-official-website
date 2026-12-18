@@ -129,6 +129,20 @@ a.button-soft:is(:hover, :focus-visible) { color: var(--color-link-hover); }
 }
 nav { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
 main { padding-block: clamp(2rem, 7vw, 6rem); min-height: 55vh; }
+/* Give keyboard users a stationary, scrollable copy of each logo strip. */
+:is(.client-marquee, .logo-window)[role="region"][tabindex="0"]:focus-visible {
+  overflow-x: auto;
+  mask-image: none;
+  outline: 2px solid var(--color-link);
+  outline-offset: 3px;
+}
+:is(.client-marquee, .logo-window)[role="region"]:focus-visible :is(.client-track, .logo-track) {
+  animation: none;
+}
+:is(.client-marquee, .logo-window)[role="region"]:focus-visible ul[aria-hidden="true"] {
+  display: none;
+}
+
 .skip-link:not(:focus) { position: absolute; left: -100vw; }
 
 .section-heading { max-width: 49rem; margin-bottom: clamp(1.5rem, 4vw, 2.7rem); }
@@ -243,7 +257,7 @@ main { padding-block: clamp(2rem, 7vw, 6rem); min-height: 55vh; }
 }
 
 /* Shared product portfolio and commerce controls */
-:is(.plugin-page,.woo) {
+:is(.plugin-page,.woo,.crm,.qb) {
   .switches {
     display: flex;
     gap: 0.55rem;
@@ -264,6 +278,8 @@ main { padding-block: clamp(2rem, 7vw, 6rem); min-height: 55vh; }
     border-color: transparent;
     color: white;
   }
+}
+:is(.plugin-page,.woo) {
   .product-art {
     background: var(--color-surface-tinted);
     border-radius: var(--radius-card);

@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import IndustryIllustration from './IndustryIllustration.astro';
 import { externalLinkAttributes } from '../utils/external-link';
 import { sitePath } from '../utils/site-path';
@@ -19,6 +20,7 @@ const {
   externalLinksInNewTab = false,
 } = Astro.props;
 const projectBase = 'https://www.joomdev.com/case-studies/';
+const photos = import.meta.glob<{ default: ImageMetadata }>('../../public/industries/*.webp', { eager: true });
 const industries = [
   { name: 'Energy & Solar', photo: 'energy-solar.webp', title: 'From solar inquiry to booked consultation', copy: 'Make services easy to understand, capture inquiries, and send appointment reminders from the same workflow.', link: 'transformed-the-new-utilitys-website' },
   // https://www.pexels.com/photo/4386431/
@@ -53,7 +55,7 @@ const items = useCases
           <summary>{name}<span aria-hidden="true">↗</span></summary>
           <div class="industry-panel">
             <div class="industry-illustration" aria-hidden="true">
-              <img src={sitePath(`/industries/${photo}`)} alt="" loading={index === 0 && !useCases ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'low' : undefined} decoding="async" />
+              <Image src={photos[`../../public/industries/${photo}`].default} widths={[480, 800, 1156, 1440]} sizes="(max-width: 800px) 95vw, min(65vw, 760px)" alt="" loading="lazy" fetchpriority={index === 0 ? 'low' : undefined} decoding="async" />
               <div class="industry-badge"><IndustryIllustration industry={index} /></div>
             </div>
             <div class="industry-copy"><h3>{title}</h3><p>{copy}</p>

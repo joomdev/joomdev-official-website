@@ -107,6 +107,8 @@ const localServices = new Set([
   'ai-integrations',
   'ai-agent-development-services',
   'ai-receptionist',
+  'crm-consulting-services',
+  'quickbase-services',
 ]);
 
 export function serviceUrl(slug: string) {

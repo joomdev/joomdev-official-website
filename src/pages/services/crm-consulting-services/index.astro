@@ -1,0 +1,822 @@
+---
+import { Image } from 'astro:assets';
+import salesReview from '../../../assets/crm/sales-review.jpg';
+import planning from '../../../assets/crm/planning.jpg';
+import { fundKiteQuote, quotes } from '../../../data/mobile-app';
+import chetan from '../../../../public/about/chetan.webp';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ServiceBreadcrumbs from '../../../components/ServiceBreadcrumbs.astro';
+import ClientLogos from '../../../components/ClientLogos.astro';
+import ServiceFaq from '../../../components/ServiceFaq.astro';
+import Testimonials from '../../../components/Testimonials.astro';
+import ServiceContactLinks from '../../../components/ServiceContactLinks.astro';
+import '../../../styles/mobile-app-service.css';
+import ContactForm from '../../../components/ContactForm.astro';
+import { sitePath } from '../../../utils/site-path';
+import { serviceUrl } from '../../../data/services';
+import ServiceTimeline from '../../../components/ServiceTimeline.astro';
+import CrmBoard from '../../../components/CrmBoard.astro';
+import LineIcon from '../../../components/LineIcon.astro';
+import { services, platforms, steps, faq } from '../../../data/crm';
+const title = 'CRM Consulting Services & Implementation';
+const description =
+  'Choose, implement or improve your CRM with JoomDev. Get help with migration, integration and team training. Book a free CRM strategy session.';
+const home = Astro.site!.href;
+const url = new URL(Astro.url.pathname, home).href;
+const ref = (id: string) => ({ '@id': id });
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', ...ref(home + '#organization'), name: 'JoomDev', url: home },
+    { '@type': 'WebSite', ...ref(home + '#website'), url: home, publisher: ref(home + '#organization') },
+    {
+      '@type': 'WebPage',
+      ...ref(url + '#page'),
+      name: title,
+      description,
+      url,
+      isPartOf: ref(home + '#website'),
+      mainEntity: ref(url + '#service'),
+      breadcrumb: ref(url + '#breadcrumbs'),
+    },
+    {
+      '@type': 'Service',
+      ...ref(url + '#service'),
+      name: 'CRM Consulting Services',
+      url,
+      description,
+      provider: ref(home + '#organization'),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      ...ref(url + '#breadcrumbs'),
+      itemListElement: [
+        ['Home', home],
+        ['Services', home + 'services/'],
+        ['CRM Consulting', url],
+      ].map(([name, item], i) => ({ '@type': 'ListItem', name, item, position: i + 1 })),
+    },
+    {
+      '@type': 'FAQPage',
+      ...ref(url + '#faq'),
+      mainEntity: faq.map(([name, text]) => ({
+        '@type': 'Question',
+        name,
+        acceptedAnswer: { '@type': 'Answer', text },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout {title} {description} immersive>
+  <Fragment slot="head">
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href={sitePath('/joomdev-logo.svg') + '#svgView(viewBox(0,0,52,50))'}
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:url" content={url} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(salesReview.src, home).href} />
+    <meta name="twitter:image" content={new URL(salesReview.src, home).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </Fragment>
+  <div class="mobile-service crm">
+    <section class="ma-hero">
+      <div class="wrap-wide">
+        <ServiceBreadcrumbs current="CRM Consulting" />
+        <div class="service-split ma-hero-grid">
+          <div>
+            <h1>
+              CRM Consulting Services <em>That Improve Sales, Retention and ROI</em>
+            </h1>
+            <p class="type-lead">
+              Buying your first CRM or paying for one your team barely uses? Our CRM consultants help you
+              choose the software, connect your tools and make it easier to follow up with buyers and keep
+              customers.
+            </p>
+            <div class="service-actions">
+              <a class="button button-primary" href="#crm-project">
+                Book a Free CRM Strategy Session
+              </a>
+              <a class="button button-secondary" href="#services">
+                Explore CRM Services
+              </a>
+            </div>
+          </div>
+          <CrmBoard />
+        </div>
+      </div>
+    </section>
+    <ClientLogos />
+    <section class="service-section ma-tint" id="crm-review">
+      <div class="wrap-wide service-split ma-hero-grid">
+        <div>
+          <h2 class="heading-accent">
+            Is Your CRM a Mess? <em>Not Getting the Results You Expected?</em>
+          </h2>
+          <p class="type-lead">
+            Your dashboard says the pipeline is full. Your reps keep their own spreadsheets. And a customer
+            who asked for a quote last Tuesday is still waiting.
+          </p>
+          <p>
+            Meanwhile, support has to ask finance whether an invoice was paid. You’re paying for three tools
+            and still calling a meeting to get the full story.
+          </p>
+          <p>
+            Bring one example to your free consultation. We’ll trace where things went wrong and help you
+            decide whether to fix the setup, clean up the data or switch platforms.
+          </p>
+          <a class="button button-primary" href="#crm-project">
+            Get Help With My CRM
+          </a>
+        </div>
+        <aside class="consultant content-card">
+          <div class="person">
+            <Image src={chetan} width={144} height={144} densities={[1, 2]} alt="" loading="lazy" />
+            <div>
+              <strong>Chetan Madaan</strong>
+              <span>Founder, JoomDev</span>
+            </div>
+          </div>
+          <figure>
+            <figcaption class="type-label">A Client’s Perspective</figcaption>
+            <blockquote cite="https://www.joomdev.com/services/crm-consulting-services/">
+              “{fundKiteQuote.highlight}
+              {fundKiteQuote.after}”
+            </blockquote>
+            <strong>{fundKiteQuote.name}</strong> · {fundKiteQuote.attribution}
+          </figure>
+        </aside>
+      </div>
+    </section>
+    <section class="service-section">
+      <div class="wrap-wide service-split ma-hero-grid">
+        <Image
+          class="photo"
+          src={salesReview}
+          widths={[480, 760, 1100]}
+          sizes="(max-width:800px) 92vw, 44vw"
+          format="webp"
+          alt="Sales team reviewing customer information together"
+          loading="lazy"
+        />
+        <div class="points">
+          <h2 class="heading-accent">
+            How the Right CRM Helps <em>Your Business Grow</em>
+          </h2>
+          <p>
+            A customer relationship management (CRM) system brings conversations, purchases and support
+            requests together. Here’s what that can change in a working day.
+          </p>
+        </div>
+      </div>
+      <div class="wrap-wide benefits">
+        {(
+          [
+            [
+              'people',
+              'See the Whole Customer History',
+              'When a customer calls back, the next person can pick up where the last conversation ended.',
+            ],
+            [
+              'phone',
+              'Follow Up While Buyers Are Interested',
+              'When a quote goes out on Friday, Monday’s call belongs to a named rep. Managers can spot overdue calls.',
+            ],
+            [
+              'automation',
+              'Spend Less Time Typing',
+              'A booked appointment can update the contact record, schedule a reminder and notify the right team in one step.',
+            ],
+            [
+              'refresh',
+              'Keep More Customers',
+              'Show unresolved complaints alongside renewal dates so account managers can fix problems before asking customers to renew.',
+            ],
+            [
+              'speed',
+              'Get a More Reliable Forecast',
+              'Separate old quotes from active deals so you can plan staffing and purchases around orders likely to close.',
+            ],
+            [
+              'payment',
+              'See Which Campaigns Pay Off',
+              'Compare the profit from closed deals with what you spent to attract those customers before increasing your marketing budget.',
+            ],
+          ] as const
+        ).map(([icon, name, copy]) => (
+          <div class="point">
+            <span class="icon-tile">
+              <LineIcon name={icon} />
+            </span>
+            <div>
+              <h3>{name}</h3>
+              <p>{copy}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+    <section class="service-section ma-dark">
+      <div class="wrap-wide">
+        <h2 class="heading-accent">
+          Why Choose JoomDev as Your <em>CRM Consulting Company?</em>
+        </h2>
+        <div class="reasons">
+          <div>
+            <h3>A Second Opinion Before You Switch</h3>
+            <p>
+              We check what your existing licenses cover and compare the cost of repairs with the full cost of
+              moving, including retraining your team.
+            </p>
+          </div>
+          <div>
+            <h3>Connect Your Business Tools</h3>
+            <p>
+              A missing lead can start with a website form. Our developers can trace the submission, fix the
+              connection and test that a rep receives the inquiry. For more complex requests, we can assess
+              whether{' '}
+              <a href={serviceUrl('ai-agent-development-services')} target="_blank" rel="noopener noreferrer">
+                AI agents
+              </a>{' '}
+              could help draft replies.
+            </p>
+          </div>
+          <div>
+            <h3>Work With Your Administrator</h3>
+            <p>
+              Have an administrator in place? We can hand over the repair plan, work alongside them or handle
+              implementation and show staff how to maintain the new rules.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="service-section" id="services">
+      <div class="wrap-wide service-split" data-crm>
+        <div>
+          <h2 class="heading-accent">
+            CRM Consulting Services That Solve <em>Real Business Problems</em>
+          </h2>
+          <p>Choose the job you need help with. You can bring us in for a single fix or a full rollout.</p>
+          <div data-controls hidden class="switches">
+            {services.map(([name]) => (
+              <button data-switch-key>{name}</button>
+            ))}
+          </div>
+        </div>
+        <div aria-live="polite">
+          {services.map(([, name, copy, result, cta]) => (
+            <article class="content-card solve" data-switch-panel>
+              <span class="type-label">Recommended Service</span>
+              <h3>{name}</h3>
+              <p>{copy}</p>
+              <strong>What You Get</strong>
+              <p>{result}</p>
+              <a class="button button-primary" href="#crm-project">
+                Discuss {cta}
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="service-section ma-tint">
+      <div class="wrap-wide" data-crm>
+        <h2 class="heading-accent">
+          Which CRM Fits <em>Your Business?</em>
+        </h2>
+        <p>
+          Start with the work your staff do most often. Select a platform to see where it might fit and what
+          we’d check before you buy.
+        </p>
+        <div class="switches" data-controls hidden>
+          {platforms.map(([name]) => (
+            <button data-switch-key>{name}</button>
+          ))}
+        </div>
+        <div aria-live="polite">
+          {platforms.map(([name, slug, question, copy]) => (
+            <article class="content-card compare" data-switch-panel>
+              <div class="service-split">
+                <div>
+                  <span class="type-label">
+                    <span class="icon-tile">
+                      <LineIcon name="layers" />
+                    </span>
+                    {name}
+                  </span>
+                  <h3>{question}</h3>
+                </div>
+                <div>
+                  <p>{copy}</p>
+                  {slug ? (
+                    <a href={serviceUrl(slug)} target="_blank" rel="noopener noreferrer">
+                      Explore {name} Services
+                    </a>
+                  ) : (
+                    <a href="#crm-project">Discuss {name} With Us</a>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="service-section ma-dark">
+      <div class="wrap-wide service-split ma-hero-grid">
+        <div>
+          <span class="type-label ma-kicker">Infinity Energy · Solar Sales</span>
+          <h2 class="heading-accent">
+            How Infinity Energy Increased Appointment Attendance <em>From 60% to 85%</em>
+          </h2>
+          <p>
+            Missed appointments left sales reps with empty calendars. JoomDev connected scheduling and
+            follow-up with Quickbase. Infinity Energy reported a 25 percentage point increase in attendance.
+          </p>
+          <a
+            href="https://www.joomdev.com/case-studies/transformed-infinity-energys-sales-pipeline/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Read the Infinity Energy Case Study
+          </a>
+        </div>
+        <div class="chart">
+          <strong>Appointment Attendance</strong>
+          {[60, 85].map((n, i) => (
+            <div>
+              <div class="row">
+                {i ? 'After automation' : 'Before automation'}
+                <b>{n}%</b>
+              </div>
+              <div class="track">
+                <i style={'width:' + n + '%;background:' + (i ? '#66ded2' : '#719cff')}></i>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="service-section ma-tint">
+      <div class="wrap-wide service-split ma-hero-grid">
+        <div>
+          <span class="type-label">SolarDynamite · Lead Reporting</span>
+          <h2 class="heading-accent">
+            Eight Hours a Week <em>Back for the Team</em>
+          </h2>
+        </div>
+        <div>
+          <p>
+            Every new lead in GoHighLevel meant another row to type into Google Sheets. JoomDev automated the
+            transfer so the team could keep its familiar reporting spreadsheet and stop copying leads by hand.
+          </p>
+          <a
+            href="https://www.joomdev.com/case-studies/how-solardynamite-saved-8-hours-weekly-with-automation/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Read the SolarDynamite Case Study
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="service-section" id="crm-pricing">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2 class="heading-accent">
+            How Much Do <em>CRM Consulting Services Cost?</em>
+          </h2>
+          <p class="type-lead">
+            Fixing one assignment rule is a smaller job than merging customer records across three branches.
+            The biggest variables are the condition of your data, the tools you need to connect and the number
+            of teams involved.
+          </p>
+          <a class="button button-primary" href="#crm-project">
+            Get a CRM Consulting Estimate
+          </a>
+        </div>
+        <div class="ma-editorial">
+          <h3>Review and Planning</h3>
+          <p>
+            The first strategy session is free. If you need a full audit, we’ll agree on which processes to
+            review and what recommendations you need before estimating the work.
+          </p>
+          <h3>One-Time Implementation Costs</h3>
+          <p>
+            Account for setup, data cleanup, migration, integrations and training. Tell us which tasks your
+            administrator can handle so we can price the remaining work separately.
+          </p>
+          <h3>Monthly Running Costs</h3>
+          <p>
+            Count licenses for everyone who needs access, paid add-ons and ongoing support. Subtract
+            subscriptions you can cancel once you switch.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section class="service-section ma-tint" id="crm-cost">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2 class="heading-accent">
+            CRM Break-Even <em>Calculator</em>
+          </h2>
+          <p class="type-lead">
+            How many extra sales would cover your first year of CRM costs? Enter your setup budget, added
+            monthly expenses and profit per sale after direct costs.
+          </p>
+          <p>
+            Include implementation, data cleanup and training in setup. Use the change in monthly costs for
+            licenses and support. If you expect savings, leave that field at zero for a conservative estimate.
+          </p>
+          <a href="#crm-project">Request a CRM Project Estimate</a>
+        </div>
+        <div class="content-card solve">
+          <span class="type-label">First-Year CRM Calculator · USD</span>
+          {['One-time setup ($)', 'Added monthly costs ($)', 'Profit per sale ($)'].map((label, i) => (
+            <label>
+              {label}
+              <input
+                type="number"
+                min={i === 2 ? 1 : 0}
+                max="10000000"
+                step="1"
+                required
+                value={[3600, 200, 500][i]}
+              />
+            </label>
+          ))}
+          <output aria-live="polite">12 extra sales to cover $6,000 in year one.</output>
+          <small>The starting figures are examples. This estimate excludes time savings and taxes.</small>
+        </div>
+      </div>
+    </section>
+    <section class="service-section">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2 class="heading-accent">
+            Our CRM <em>Consulting Process</em>
+          </h2>
+          <p>
+            Start with one recurring problem, such as support requests that go unanswered. You can test a
+            change with one team before asking everyone to switch.
+          </p>
+          <p>
+            Already have a CRM administrator? We can work alongside them on{' '}
+            <a href={serviceUrl('business-process-automation')} target="_blank" rel="noopener noreferrer">
+              business process automation
+            </a>{' '}
+            or a specific integration.
+          </p>
+        </div>
+        <ServiceTimeline {steps} />
+      </div>
+    </section>
+    <section class="service-section">
+      <div class="wrap-wide service-split ma-hero-grid">
+        <div class="points">
+          <h2 class="heading-accent">
+            Our CRM <em>Consulting Principles</em>
+          </h2>
+          <div class="point">
+            <span class="icon-tile">
+              <LineIcon name="search" />
+            </span>
+            <div>
+              <h3>Start With a Decision</h3>
+              <p>
+                Before adding a dashboard, ask what someone will do with the numbers. If the goal is faster
+                replies, show unanswered leads by owner and age.
+              </p>
+            </div>
+          </div>
+          <div class="point">
+            <span class="icon-tile">
+              <LineIcon name="layout" />
+            </span>
+            <div>
+              <h3>Make the Easy Path the Right One</h3>
+              <p>
+                Ask a rep to log a call while you watch. If they have to enter the same detail twice, fix the
+                form before scheduling another training session.
+              </p>
+            </div>
+          </div>
+          <div class="point">
+            <span class="icon-tile">
+              <LineIcon name="refresh" />
+            </span>
+            <div>
+              <h3>Review the Rules as You Grow</h3>
+              <p>
+                When a new territory opens, test where its leads go. When an account manager leaves, check
+                that renewals move to the new owner too.
+              </p>
+            </div>
+          </div>
+        </div>
+        <Image
+          class="photo"
+          src={planning}
+          widths={[480, 760, 1100]}
+          sizes="(max-width:800px) 92vw, 46vw"
+          format="webp"
+          alt="Colleagues mapping a sales process on a planning board"
+          loading="lazy"
+        />
+      </div>
+    </section>
+    <Testimonials
+      quotes={[
+        ...quotes,
+        {
+          before: 'The increase from',
+          highlight: 'a 60% to an 85% attendance rate',
+          after: ' has been a game-changer for our bottom line.',
+          name: 'Jordan Baron',
+          attribution: 'Infinity Energy',
+          source: 'https://www.joomdev.com/case-studies/transformed-infinity-energys-sales-pipeline/',
+        },
+      ]}
+      description="Hear from teams that worked with JoomDev on sales, software and support."
+      externalLinksInNewTab
+    />
+    <section class="service-section" id="faq">
+      <div class="wrap-wide service-split">
+        <div class="sticky-heading">
+          <h2 class="heading-accent">
+            CRM Consulting <em>FAQs</em>
+          </h2>
+          <p>What to expect before you switch platforms, move records or bring in a consultant.</p>
+        </div>
+        <ServiceFaq items={faq} />
+      </div>
+    </section>
+    <section class="service-section ma-dark ma-contact" id="crm-project" tabindex="-1">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2 class="heading-accent">
+            Book a Free <em>CRM Strategy Session</em>
+          </h2>
+          <p class="type-lead">
+            Tell us what you use today and what you’d like to change. Whether you’re moving on from
+            spreadsheets or trying to fix a failed rollout, we’ll help you identify the first step and what it
+            would take to get started.
+          </p>
+          <p>A few sentences are enough. Please leave out customer records and passwords.</p>
+          <ServiceContactLinks />
+        </div>
+        <div>
+          <ContactForm instanceId="crm-consulting" loading="lazy" />
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+<script>
+  import { setupSwitches } from '../../../utils/product-switch';
+  setupSwitches('[data-crm]');
+  const inputs = Array.from(document.querySelectorAll<HTMLInputElement>('#crm-cost input'));
+  const result = document.querySelector<HTMLOutputElement>('#crm-cost output')!;
+  function update() {
+    if (inputs.some((input) => !input.validity.valid)) {
+      result.value = 'Use whole dollars up to $10,000,000. Costs can be zero. Profit must be at least $1.';
+      return;
+    }
+    const [setup, monthly, profit] = inputs.map((input) => input.valueAsNumber);
+    const total = setup + monthly * 12;
+    const sales = Math.ceil(total / profit);
+    result.value =
+      sales.toLocaleString('en-US') +
+      ' extra sale' +
+      (sales === 1 ? '' : 's') +
+      ' to cover $' +
+      total.toLocaleString('en-US') +
+      ' in year one.';
+  }
+  inputs.forEach((input) => input.addEventListener('input', update));
+  update();
+</script>
+<style>
+  .crm .ma-hero h1 {
+    max-width: 19ch;
+    font-size: clamp(2.25rem, 3.65vw, 3.85rem);
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+  .consultant {
+    background: white;
+    padding: clamp(1.3rem, 3vw, 2.5rem);
+    box-shadow: 0 16px 45px #0a142c0d;
+  }
+  .person {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .person img {
+    width: clamp(6rem, 10vw, 9rem);
+    height: auto;
+    border-radius: 50%;
+    background: var(--color-surface-tinted);
+  }
+  .person strong {
+    display: block;
+    font-size: var(--size-subheading);
+  }
+  .consultant figure {
+    border-top: 1px solid var(--color-border);
+    margin: 1.5rem 0 0;
+    padding-top: 1.5rem;
+  }
+  .consultant blockquote {
+    font: italic clamp(1.4rem, 2.1vw, 2rem)/1.3 var(--font-accent);
+    margin: 1rem 0;
+  }
+  .photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.05;
+    object-fit: cover;
+    border-radius: var(--radius-card);
+  }
+  .benefits {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    column-gap: 2rem;
+    margin-top: 1.5rem;
+  }
+  .benefits p {
+    margin: 0.5rem 0 0;
+  }
+  .benefits .point {
+    border-top: 1px solid var(--color-border);
+    padding-top: 1.5rem;
+  }
+  #crm-review + section .photo {
+    aspect-ratio: 1.6;
+  }
+  #crm-pricing .button {
+    margin-top: 1rem;
+  }
+  #crm-pricing h3:not(:first-child) {
+    margin-top: 1.5rem;
+  }
+  .point {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    margin-top: 1.6rem;
+  }
+  .point h3 {
+    margin: 0 0 0.35rem;
+    font-size: var(--size-subheading);
+  }
+  .point:nth-child(3) {
+    --icon-background: #e0f8ef;
+    --icon-border: #beeadd;
+    --icon-color: #106852;
+  }
+  .point:nth-child(4) {
+    --icon-background: #fff2db;
+    --icon-border: #f6dbaf;
+    --icon-color: #915009;
+  }
+  #services .solve .button {
+    margin-top: 1.25rem;
+  }
+  .compare .service-split {
+    align-items: center;
+  }
+  .compare .type-label {
+    display: flex;
+    gap: 0.7rem;
+    align-items: center;
+  }
+  .compare a {
+    display: inline-block;
+    margin-top: 0.8rem;
+  }
+  .compare p {
+    margin: 0;
+  }
+  @media (min-width: 801px) {
+    .compare .service-split > div + div {
+      padding-left: 2rem;
+      border-left: 1px solid var(--color-border);
+    }
+  }
+  .reasons h3 {
+    margin: 1.5rem 0 0.4rem;
+    font-size: var(--size-subheading);
+  }
+  .points p,
+  .reasons p {
+    margin: 0;
+  }
+  .reasons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+  .reasons div {
+    border-top: 2px solid var(--color-accent);
+  }
+  @media (max-width: 800px) {
+    .photo {
+      aspect-ratio: 1.5;
+    }
+  }
+
+  .chart {
+    border: 1px solid #50719d;
+    background: linear-gradient(135deg, #192f56, #0a142c);
+    box-shadow: 0 24px 65px #02081966;
+    border-radius: var(--radius-card);
+    padding: clamp(1rem, 3vw, 2rem);
+    display: grid;
+    gap: 1.35rem;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .chart strong,
+  output {
+    font-size: var(--size-subheading);
+    display: block;
+  }
+  .chart b {
+    color: var(--color-accent);
+  }
+  .track {
+    display: block;
+    background: #ffffff14;
+    border-radius: var(--radius-pill);
+    height: 0.85rem;
+    overflow: hidden;
+  }
+  .track i {
+    height: 100%;
+    display: block;
+    border-radius: inherit;
+  }
+  .chart .track {
+    margin-top: 0.65rem;
+    height: 1.6rem;
+  }
+  .solve,
+  .compare {
+    padding: clamp(1.2rem, 3vw, 2.3rem);
+    background: white;
+  }
+  .solve {
+    background: var(--color-surface-muted);
+  }
+  .solve h3,
+  .compare h3 {
+    font-size: var(--size-subheading);
+    margin: 0.7rem 0;
+  }
+  .solve label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+  }
+  .solve input {
+    width: 9rem;
+    max-width: 100%;
+    font: inherit;
+    padding: 0.6rem;
+    border: 1px solid #7689a6;
+    border-radius: 0.5rem;
+  }
+  output {
+    color: var(--color-link-strong);
+    font-weight: var(--weight-heading);
+    margin-block: 1.2rem 0.5rem;
+  }
+  .crm [hidden] {
+    display: none;
+  }
+  .crm .switches button {
+    cursor: pointer;
+    font-family: inherit;
+  }
+</style>

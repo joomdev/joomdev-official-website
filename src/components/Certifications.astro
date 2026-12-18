@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { sitePath } from '../utils/site-path';
 
 interface Props {
@@ -27,12 +28,12 @@ const highLevelBadges = [
       <div class="logo-track">
         {[false, true].map((duplicate) => (
           <ul class="logo-list credential-list" aria-hidden={duplicate || undefined}>
-            <li><img src={sitePath('/proof/highlevel-admin.png')} alt="HighLevel Certified Admin" width="176" height="176" loading="lazy" /></li>
-            {highLevelBadges.map(([file, name]) => <li><img src={`https://ghlhero.com/wp-content/uploads/2026/08/${file}.webp`} alt={`HighLevel ${name} badge`} width="128" height="128" loading="lazy" /></li>)}
-            <li><img src={sitePath('/proof/partner-1.jpg')} alt="Moodle" width="176" height="100" loading="lazy" /></li>
-            <li><img src={sitePath('/proof/partner-2.jpg')} alt="Joomla Solution Developer" width="176" height="100" loading="lazy" /></li>
-            <li><img src={sitePath('/proof/partner-3.jpg')} alt="Bing Ads Accredited Professional" width="176" height="100" loading="lazy" /></li>
-            <li><img src={sitePath('/proof/partner-4.jpg')} alt="Google Partner" width="176" height="100" loading="lazy" /></li>
+            <li><Image src={sitePath('/proof/highlevel-admin.png')} alt="HighLevel Certified Admin" width={176} height={176} loading="lazy" /></li>
+            {highLevelBadges.map(([file, name]) => <li><Image src={`https://ghlhero.com/wp-content/uploads/2026/08/${file}.webp`} alt={`HighLevel ${name} badge`} width={128} height={128} loading="lazy" /></li>)}
+            <li><Image src={sitePath('/proof/partner-1.jpg')} alt="Moodle" width={176} height={100} loading="lazy" /></li>
+            <li><Image src={sitePath('/proof/partner-2.jpg')} alt="Joomla Solution Developer" width={176} height={100} loading="lazy" /></li>
+            <li><Image src={sitePath('/proof/partner-3.jpg')} alt="Bing Ads Accredited Professional" width={176} height={100} loading="lazy" /></li>
+            <li><Image src={sitePath('/proof/partner-4.jpg')} alt="Google Partner" width={176} height={100} loading="lazy" /></li>
           </ul>
         ))}
       </div>

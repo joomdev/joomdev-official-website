@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import ProjectCta from './ProjectCta.astro';
 import Certifications from './Certifications.astro';
 import Industries from './Industries.astro';
@@ -85,13 +86,13 @@ const workflows = [
     <div class="section-head"><div><h2 id="platform-title">Bring the Tools You Already Use</h2><p>Start with your website, CRM, or internal tools. We’ll help connect what you have and build what’s missing.</p></div></div>
     <div class="logo-rows">
       {platformRows.map((platforms, index) => (
-        <div class:list={['logo-window', { reverse: index === 1 }]} tabindex="0" aria-label={`Platform logos, row ${index + 1}`}>
+        <div class:list={['logo-window', { reverse: index === 1 }]} tabindex="0" role="region" aria-label={`Platform logos, row ${index + 1}`}>
           <div class="logo-track">
             {[false, true].map((duplicate) => (
               <ul class="logo-list platform-list" aria-hidden={duplicate || undefined}>
                 {platforms.map(([name, domain]) => (
                   <li>
-                    <img src={`https://www.google.com/s2/favicons?domain=${domain}&sz=64`} alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer" />
+                    <Image src={`https://www.google.com/s2/favicons?domain=${domain}&sz=64`} alt="" width={40} height={40} loading="lazy" referrerpolicy="no-referrer" />
                     <span>{name}</span>
                   </li>
                 ))}
@@ -132,8 +133,8 @@ const workflows = [
         <article>
           <a class="project-link" href={projectBase + slug + '/'} aria-label={name + ': ' + title}>
             <div class:list={['project-art', visual]} aria-hidden="true">
-              {image ? <img src={sitePath(image)} alt="" width="640" height="360" loading="lazy" /> :
-                visual === 'surv' ? <div class="surv-art"><img src={sitePath('/clients/wesurv.svg')} width="126" height="36" alt="" loading="lazy" /><span></span><span></span><span></span></div> :
+              {image ? <Image src={sitePath(image)} alt="" width={640} height={360} loading="lazy" /> :
+                visual === 'surv' ? <div class="surv-art"><Image src={sitePath('/clients/wesurv.svg')} width={126} height={36} alt="" loading="lazy" /><span></span><span></span><span></span></div> :
                 <strong>{visual === 'infinity' ? '60% → 85%' : visual === 'dynamite' ? '8 hrs / week' : '8,000+'}</strong>}
             </div>
             <div class="project-copy"><p class="project-meta"><span>{category}</span><strong>{name}</strong></p><h3>{title}</h3><p>{detail}</p><span class="case-link">Read Case Study</span></div>
