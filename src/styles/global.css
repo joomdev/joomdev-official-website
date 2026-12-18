@@ -566,3 +566,15 @@ main { padding-block: clamp(2rem, 7vw, 6rem); min-height: 55vh; }
     transform: scaleX(0);
   }
 }
+
+button.motion {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  color: inherit;
+  background: transparent;
+  font: var(--weight-bold) var(--size-caption) var(--font-sans);
+  cursor: pointer;
+}

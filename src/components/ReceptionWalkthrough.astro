@@ -1,0 +1,267 @@
+---
+import LineIcon from './LineIcon.astro';
+const steps = [
+  [
+    'Pick Up While You’re Busy',
+    'When you’re with a customer, the receptionist answers the phone and asks what the caller needs.',
+    'Call answered',
+    'Can I get a haircut with Jo on Friday?',
+    'Of course. Do you prefer mornings or afternoons?',
+    'Haircut with Jo · Friday',
+  ],
+  [
+    'Find a Time That Fits',
+    'It checks who’s available for that service and offers a choice of times that fit the caller’s schedule.',
+    'Checking Jo’s calendar',
+    'Afternoon, please. I finish work at two.',
+    'Jo has room at 2:30 or 4:00. Which works better?',
+    'Friday openings',
+  ],
+  [
+    'See What Was Booked',
+    'Once your calendar accepts the booking, the caller hears a confirmation. Your team sees who’s coming in and why.',
+    'Appointment confirmed',
+    'Four works. It’s Maya.',
+    'Thanks, Maya. You’re booked with Jo for Friday at four.',
+    'Maya · Haircut with Jo',
+  ],
+];
+---
+
+<section class="service-section" aria-labelledby="walk-title" data-walk>
+  <div class="wrap-wide">
+    <div class="section-heading">
+      <span class="type-label">How It Works</span>
+      <h2 id="walk-title">
+        They Call. <em>You Get a Booking.</em>
+      </h2>
+      <p>
+        An AI receptionist is a virtual front desk that answers your business phone. It uses the information
+        you approve to answer questions, book appointments or connect callers with the right person.
+      </p>
+    </div>
+    <div class="service-split">
+      <ol>
+        {steps.map(([title, copy], i) => (
+          <li>
+            <button disabled aria-controls="salon-call" aria-pressed={i === 0}>
+              <span>0{i + 1}</span>
+              <strong>{title}</strong>
+              <small>{copy}</small>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <figure id="salon-call">
+        <div class="top">
+          <LineIcon name="phone" />
+          <b>Salon Front Desk</b>
+          <span>3:15 PM</span>
+          <button class="motion" hidden aria-label="Pause animation">
+            Ⅱ
+          </button>
+        </div>
+        {steps.map(([, , status, caller, agent, result], i) => (
+          <div data-stage hidden={i !== 0}>
+            <div class="status">{status}</div>
+            <p>
+              <b>Caller</b>
+              {caller}
+            </p>
+            <p>
+              <b>AI receptionist</b>
+              {agent}
+            </p>
+            <div class="outcome">
+              {i === 1 ? (
+                <>
+                  <span>{result}</span>
+                  <b>2:30 PM</b>
+                  <b>4:00 PM</b>
+                </>
+              ) : i === 2 ? (
+                <>
+                  <b>✓ Friday, 4:00 PM</b>
+                  <span>{result}</span>
+                </>
+              ) : (
+                <>
+                  <span>Requested</span>
+                  <b>{result}</b>
+                </>
+              )}
+            </div>
+          </div>
+        ))}
+      </figure>
+    </div>
+  </div>
+</section>
+<script>
+  import gsap from 'gsap';
+  const root = document.querySelector<HTMLElement>('[data-walk]')!;
+  const tabs = root.querySelectorAll<HTMLButtonElement>('li button');
+  const stages = root.querySelectorAll<HTMLElement>('[data-stage]');
+  const control = root.querySelector<HTMLButtonElement>('.motion')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  let playing = !reduced.matches;
+  let visible = false;
+  let timer: number | undefined;
+  function schedule() {
+    window.clearTimeout(timer);
+    control.hidden = reduced.matches;
+    control.textContent = playing ? 'Ⅱ' : '▶';
+    control.setAttribute('aria-label', playing ? 'Pause animation' : 'Resume animation');
+    if (playing && visible) timer = window.setTimeout(() => show((current + 1) % stages.length), 5500);
+  }
+  function show(i: number) {
+    current = i;
+
+    tabs.forEach((tab, j) => tab.setAttribute('aria-pressed', String(i === j)));
+    stages.forEach((stage, j) => (stage.hidden = i !== j));
+    if (!reduced.matches)
+      gsap.fromTo(
+        stages[i].children,
+        { opacity: 0, y: 6 },
+        { opacity: 1, y: 0, duration: 0.32, stagger: 0.18, overwrite: true },
+      );
+    schedule();
+  }
+  tabs.forEach((tab, i) => {
+    tab.disabled = false;
+    tab.onclick = () => {
+      playing = false;
+      show(i);
+    };
+  });
+  control.onclick = () => {
+    playing = !playing;
+    schedule();
+  };
+  reduced.onchange = () => {
+    playing = false;
+    schedule();
+  };
+  new IntersectionObserver(
+    ([entry]) => {
+      visible = entry.isIntersecting;
+      schedule();
+    },
+    { threshold: 0.5 },
+  ).observe(root.querySelector('figure')!);
+</script>
+<style>
+  .type-label,
+  em {
+    color: var(--color-link-strong);
+  }
+  .type-label {
+    display: block;
+    margin-bottom: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  ol {
+    padding: 0;
+    list-style: none;
+    margin: 0;
+    align-self: center;
+  }
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  li button {
+    width: 100%;
+    text-align: left;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.4rem 1rem;
+    padding: 1.3rem 1rem;
+    border-left: 3px solid var(--color-border);
+  }
+  li button[aria-pressed='true'] {
+    border-color: var(--color-primary);
+    background: var(--color-surface-tinted);
+    border-radius: 0 var(--radius-card) var(--radius-card) 0;
+  }
+  li span {
+    color: var(--color-primary);
+    font-weight: 650;
+  }
+  strong {
+    font-size: var(--size-card-title);
+  }
+  small {
+    grid-column: 2;
+    font-size: var(--size-body);
+    color: var(--color-text-muted);
+  }
+  figure {
+    margin: 0;
+    background: linear-gradient(125deg, var(--color-surface-muted), #dbeaff);
+    padding: clamp(1rem, 3vw, 2rem);
+    border-radius: var(--radius-card);
+    align-self: center;
+  }
+  .top,
+  .outcome {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .top span {
+    margin-left: auto;
+  }
+  .status,
+  .top span,
+  p b {
+    font-size: var(--size-small);
+    color: var(--color-text-muted);
+  }
+  .status {
+    margin: 1rem 0;
+    text-align: center;
+  }
+  p {
+    margin: 0.75rem 0;
+    max-width: 75%;
+    padding: 0.8rem 1rem;
+    border-radius: 1rem 1rem 1rem 0.2rem;
+    background: white;
+  }
+  p b {
+    display: block;
+  }
+  p + p {
+    margin-left: auto;
+    background: var(--color-primary);
+    color: white;
+    border-radius: 1rem 1rem 0.2rem 1rem;
+  }
+  p + p b {
+    color: white;
+  }
+  .outcome {
+    justify-content: space-between;
+    background: white;
+    padding: 1rem;
+    border-radius: 0.8rem;
+    font-size: var(--size-small);
+    color: var(--color-link-strong);
+  }
+  @media (max-width: 800px) {
+    li button {
+      padding: 0.7rem;
+      gap: 0.25rem 0.7rem;
+    }
+    small {
+      font-size: var(--size-small);
+    }
+  }
+</style>

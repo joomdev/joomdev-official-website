@@ -1,0 +1,960 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ServiceBreadcrumbs from '../../../components/ServiceBreadcrumbs.astro';
+import ClientLogos from '../../../components/ClientLogos.astro';
+import ServiceFaq from '../../../components/ServiceFaq.astro';
+import Testimonials from '../../../components/Testimonials.astro';
+import ServiceContactLinks from '../../../components/ServiceContactLinks.astro';
+import { quotes, fundKiteQuote } from '../../../data/mobile-app';
+import '../../../styles/mobile-app-service.css';
+import ContactForm from '../../../components/ContactForm.astro';
+import ReceptionWalkthrough from '../../../components/ReceptionWalkthrough.astro';
+import LineIcon from '../../../components/LineIcon.astro';
+import ReceptionCall from '../../../components/ReceptionCall.astro';
+import { sitePath } from '../../../utils/site-path';
+import { serviceUrl } from '../../../data/services';
+import { faqGroups, coverage } from '../../../data/receptionist';
+import data from '../../../data/receptionist.json';
+const calls = data as [string, string, string[], string, string, number[]][];
+const benefits: Record<string, string> = {
+  Plumbing:
+    'For plumbers, the first question can change the whole call. Has the water been shut off, or does someone need to reach the on-call crew?',
+  'Dental Office':
+    'While your dental team checks in a patient, another calls to move a cleaning. The front desk gets their preferred time without losing the original slot.',
+  'Auto Repair':
+    'When someone asks what brakes will cost, your service advisor gets the year, model and type of work before calling back.',
+  'Law Firm':
+    'For a law firm, a Saturday call about a lease can become a Monday callback for the right intake team. The attorney handles the legal questions.',
+  HVAC: 'If the heat goes out at night, the receptionist tries the duty technician. A backup dispatcher gets an alert if the call goes unanswered.',
+  'Real Estate':
+    'While you’re showing one home, a buyer calls about another. You get the street address and a preferred viewing time to check with the seller.',
+  'Med Spa':
+    'When a client asks whether two treatments can be combined, the receptionist connects them with clinic staff before they book.',
+  'Small Business':
+    'A caller lives just outside your delivery area. Offering Saturday pickup gives them another way to buy from you.',
+  'Property Management':
+    'A tenant wants an update on a repair. The ticket number goes to maintenance so the team can find the original request.',
+  Electrical:
+    'Does your crew install chargers in shared garages? If your policy only covers private homes, the question goes to an estimator.',
+  Contracting:
+    'Before you drive out to quote a deck replacement, you already know the approximate size and what the homeowner wants done.',
+  'Veterinary Clinic':
+    'Your team can finish helping a pet owner at the counter while the receptionist checks first-visit hours for a new client.',
+};
+const features = [
+  [
+    'phone',
+    'After-Hours and Overflow Calls',
+    'Let your staff answer first, or send calls straight to the AI when the office closes.',
+  ],
+  [
+    'book',
+    'Answers You Approve',
+    'Give callers a clear answer to questions like “Do you cover my ZIP code?” or “What’s the callout fee?”',
+  ],
+  [
+    'people',
+    'Lead Qualification',
+    'See what each caller needs, how urgent it is and who to call back first in your CRM.',
+  ],
+  [
+    'refresh',
+    'Appointment Scheduling',
+    'Let customers book an open time or reschedule an existing visit after an identity check.',
+  ],
+  [
+    'email',
+    'Website Chat and Texts',
+    'Answer questions in website chat and text appointment details to customers who opt in.',
+  ],
+  [
+    'migration',
+    'Call Transfers to Your Team',
+    'Send an urgent repair to the on-call technician and a billing question to the office.',
+  ],
+] as const;
+const title = 'AI Receptionist for Small Business | 24/7 AI Answering';
+const description =
+  'Answer calls 24/7, qualify leads and book appointments with a custom AI receptionist for your small business. Hear sample calls and request a personalized demo.';
+const home = Astro.site!.href;
+const url = new URL(Astro.url.pathname, home).href;
+const parent = { name: 'AI Integration', path: '/services/ai-integrations/' };
+const ref = (id: string) => ({ '@id': id });
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', ...ref(home + '#organization'), name: 'JoomDev', url: home },
+    { '@type': 'WebSite', ...ref(home + '#website'), url: home, publisher: ref(home + '#organization') },
+    {
+      '@type': 'WebPage',
+      ...ref(url + '#page'),
+      name: title,
+      description,
+      url,
+      isPartOf: ref(home + '#website'),
+      mainEntity: ref(url + '#service'),
+      breadcrumb: ref(url + '#breadcrumbs'),
+    },
+    {
+      '@type': 'Service',
+      ...ref(url + '#service'),
+      name: 'AI Receptionist Services',
+      url,
+      description,
+      provider: ref(home + '#organization'),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      ...ref(url + '#breadcrumbs'),
+      itemListElement: [
+        ['Home', home],
+        ['Services', home + 'services/'],
+        [parent.name, home + 'services/ai-integrations/'],
+        ['AI Receptionist', url],
+      ].map(([name, item], i) => ({ '@type': 'ListItem', name, item, position: i + 1 })),
+    },
+    {
+      '@type': 'FAQPage',
+      ...ref(url + '#faq'),
+      mainEntity: faqGroups
+        .flatMap((group) => [...group.items])
+        .map(([name, text]) => ({
+          '@type': 'Question',
+          name,
+          acceptedAnswer: { '@type': 'Answer', text },
+        })),
+    },
+  ],
+};
+const assumptions = [
+  'Monthly calls',
+  'Unanswered (%)',
+  'Missed calls from new prospects (%)',
+  'Inquiries that become customers (%)',
+  'Revenue per new customer (USD)',
+  'Share you think you could win back (%)',
+];
+const initial = [400, 20, 50, 25, 300, 40];
+---
+
+<BaseLayout {title} {description} immersive>
+  <Fragment slot="head">
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:url" content={url} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={home + 'receptionist.jpg'} />
+    <meta property="og:image:alt" content="A sample after-hours plumbing call and confirmed appointment" />
+    <meta name="twitter:image" content={home + 'receptionist.jpg'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </Fragment>
+  <div class="desk">
+    <section class="night hero">
+      <svg class="ripple" viewBox="0 0 900 500" aria-hidden="true">
+        {Array.from({ length: 32 }, (_, i) => (
+          <path
+            d={`M0 260 Q180 ${240 + i * 5} 360 ${180 + i * 5} T700 ${150 + i * 6} T1000 ${310 - i * 8}`}
+          />
+        ))}
+      </svg>
+      <div class="wrap-wide">
+        <ServiceBreadcrumbs current="AI Receptionist" {parent} />
+        <div class="service-split">
+          <div>
+            <span class="type-label">24/7 AI Receptionist for Small Business</span>
+            <h1>
+              Your Business Closes. <em>Your AI&nbsp;Receptionist Doesn’t.</em>
+            </h1>
+            <p class="type-lead">
+              Your customers shouldn’t have to wait until tomorrow to book. Your AI receptionist answers
+              calls, qualifies leads and schedules appointments while you’re busy or closed.
+            </p>
+            <div class="service-actions">
+              <a href="#contact" class="button button-primary" data-intent="Demo">
+                Request a Custom Demo
+              </a>
+              <a href="#listen" class="button button-secondary">
+                <span aria-hidden="true">▶</span> Hear It in Action
+              </a>
+            </div>
+          </div>
+          <ReceptionCall />
+        </div>
+      </div>
+    </section>
+    <ClientLogos />
+    <ReceptionWalkthrough />
+    <section class="service-section tint">
+      <div class="wrap-wide">
+        <div class="section-heading">
+          <h2>
+            What You Get With <em>Your AI Receptionist</em>
+          </h2>
+        </div>
+        <div class="features">
+          {features.map(([icon, title, copy]) => (
+            <div>
+              <span class="icon-tile">
+                <LineIcon name={icon} />
+              </span>
+              <h3>{title}</h3>
+              <p>{copy}</p>
+            </div>
+          ))}
+        </div>
+        <details class="extra">
+          <summary>When Should the AI Answer Your Phone?</summary>
+          <div class="service-split">
+            <div>
+              <p>
+                You decide when your team answers and when your AI phone answering service takes over. Pick a
+                schedule to see how it works.
+              </p>
+              <label class="chooser" hidden>
+                Preferred setup
+                <select id="setup">
+                  {coverage.map(([name, time]) => (
+                    <option value={name} selected={name === 'After hours'}>
+                      {name} · {time}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <div class="night clock">
+              {coverage.map(([name, time, detail]) => (
+                <div data-coverage>
+                  <span class="type-label">{name}</span>
+                  <h3>{time}</h3>
+                  <p>{detail}</p>
+                </div>
+              ))}
+              <a class="button button-soft" href="#contact" data-intent="Phone setup">
+                Connect My Business Phone
+              </a>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section class="service-section" id="listen">
+      <div class="wrap-wide">
+        <div class="section-heading">
+          <h2>
+            Who Uses an <em>AI Receptionist?</em>
+          </h2>
+          <p>
+            Hear how a plumbing company books an after-hours repair or how a dental office handles a schedule
+            change. Choose your industry to hear a fictional call with synthetic voices.
+          </p>
+        </div>
+        <div class="studio">
+          <div class="industries">
+            {calls.map(([name, scenario], i) => (
+              <a href={'#call-' + i} data-industry>
+                {name}
+                <small>{scenario}</small>
+              </a>
+            ))}
+          </div>
+          <div>
+            {calls.map(([name, scenario, lines, lead, result, times], i) => (
+              <article class="record" id={'call-' + i}>
+                <h3>
+                  {name} · {scenario}
+                </h3>
+                <p class="benefit">{benefits[name]}</p>
+                <audio
+                  controls
+                  preload="none"
+                  aria-label={name + ' example call'}
+                  src={sitePath('/audio/receptionist/' + i + '.m4a')}
+                ></audio>
+                {lines.map((line, j) => (
+                  <p data-time={times[j]}>
+                    <b>{j % 2 ? 'Receptionist' : 'Caller'}</b>
+                    {line}
+                  </p>
+                ))}
+                <aside>
+                  <b>What Your Team Receives</b>
+                  <br />
+                  {lead}
+                  <hr />
+                  {result}
+                </aside>
+                <a href="#contact" class="button button-primary" data-intent="Demo">
+                  Request a Demo for My Business
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="service-section night">
+      <div class="wrap-wide">
+        <div class="service-split">
+          <div>
+            <h2>
+              How Much Does an <em>AI Receptionist Cost?</em>
+            </h2>
+            <p>
+              We quote setup separately from monthly running costs. For an after-hours answering service,
+              start with just the calls you receive after closing.
+            </p>
+            <div class="minutes">
+              <span>
+                <strong>200</strong> calls per month
+              </span>
+              <span aria-hidden="true">×</span>
+              <span>
+                <strong>3</strong> minutes per call
+              </span>
+              <span aria-hidden="true">=</span>
+              <span>
+                <strong>600</strong> minutes per month
+              </span>
+            </div>
+            <p class="example">
+              We check how many minutes your plan includes and what extra minutes cost. A busy month from your
+              call log helps us estimate overages.
+            </p>
+            <a class="button button-primary" href="#contact" data-intent="Estimate">
+              Get a Custom Estimate
+            </a>
+          </div>
+          <div class="costs">
+            <h3>What Affects Your Quote?</h3>
+            <ul>
+              <li>
+                <strong>Setup and testing</strong>Taking messages on one line is simpler than booking visits
+                across several locations.
+              </li>
+              <li>
+                <strong>Software connections</strong>We check whether your phone, calendar and CRM work
+                together or need a custom connection.
+              </li>
+              <li>
+                <strong>Monthly usage</strong>Call volume and length affect voice and phone charges. Text
+                confirmations may incur messaging fees.
+              </li>
+              <li>
+                <strong>Ongoing support</strong>Maintain your own answers or ask us to review calls and update
+                the scripts.
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="build-copy">
+          <h3>An AI Receptionist Built Around Your Business</h3>
+          <p>
+            A 30-minute opening on Friday might work for a nearby repair. A two-hour job across town needs a
+            longer slot with time for the drive. We set up your receptionist to check both before offering a
+            time.
+          </p>
+          <p>
+            JoomDev’s <a href={serviceUrl('ai-integrations')}>AI integration team</a> connects your{' '}
+            <a href={serviceUrl('crm-consulting-services')}>CRM</a> and builds the{' '}
+            <a href={serviceUrl('business-process-automation')}>follow-up workflow</a>. You test real
+            scenarios with us before switching over your number.
+          </p>
+        </div>
+        <details class="extra" id="estimate">
+          <summary>What Could Missed Calls Cost You?</summary>
+          <p>
+            Start with a typical month from your call log. Exclude spam, suppliers and repeat calls when
+            estimating how many missed calls came from new customers.
+          </p>
+          <div class="service-split math">
+            <noscript>
+              Example based on 400 calls, 20% unanswered, half from potential customers, 25% conversion, $300
+              per customer and 40% recovery. Enable JavaScript to edit the assumptions.<style is:inline>
+                #assumptions {
+                  display: none;
+                }
+              </style>
+            </noscript>
+            <form id="assumptions">
+              {assumptions.map((label, i) => (
+                <label>
+                  {label}
+                  <input
+                    type="number"
+                    required
+                    min="0"
+                    max={i === 0 || i === 4 ? 100000000 : 100}
+                    step={i === 0 ? 1 : 'any'}
+                    value={initial[i]}
+                  />
+                </label>
+              ))}
+              <button type="reset" class="button button-secondary">
+                Reset Example
+              </button>
+            </form>
+            <div class="totals">
+              <div aria-live="polite">
+                <p id="invalid" hidden>
+                  Enter a whole number of calls, a nonnegative dollar amount and percentages from 0 to 100.
+                </p>
+                <dl>
+                  {[
+                    'Unanswered calls',
+                    'Potential inquiries',
+                    'Estimated missed customers',
+                    'Monthly revenue opportunity',
+                    'Annual revenue opportunity',
+                    'Potentially recoverable per month',
+                  ].map((label, i) => (
+                    <div>
+                      <dt>{label}</dt>
+                      <dd>{['80', '40', '10', '$3,000', '$36,000', '$1,200'][i]}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              <p>
+                These figures represent possible gross revenue before costs. The annual figure assumes 12
+                similar months. Actual results depend on demand, availability and follow-up. Recovery is never
+                guaranteed.
+              </p>
+              <a class="button button-soft" href="#contact" data-intent="Estimate">
+                Get Your AI Receptionist Estimate
+              </a>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+    <Testimonials
+      description="Clients share their experiences with JoomDev’s software development and support teams."
+      quotes={[...quotes, fundKiteQuote]}
+      externalLinksInNewTab
+    />
+    <div class="mobile-service">
+      <section class="service-section ma-tint" id="faq">
+        <div class="wrap-wide service-split">
+          <header class="sticky-heading">
+            <h2 class="heading-accent">
+              AI Receptionist <em>FAQs</em>
+            </h2>
+            <p>
+              Already using <a href={serviceUrl('ghl-consultant')}>GoHighLevel</a>? See how we{' '}
+              <a href="https://www.joomdev.com/case-studies/how-joomdev-engineered-a-high-performance-gohighlevel-ecosystem-to-reactivate-8000-leads/">
+                organized lead details for a sales team
+              </a>
+              .
+            </p>
+          </header>
+          <div>
+            {faqGroups.map((group) => (
+              <div class="faq-group">
+                <h3>{group.title}</h3>
+                <ServiceFaq items={group.items} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section class="service-section ma-dark ma-contact" id="contact" tabindex="-1">
+        <div class="wrap-wide service-split">
+          <div>
+            <h2 class="heading-accent">
+              Let’s Talk About <em>Your AI Receptionist</em>
+            </h2>
+            <p class="type-lead">What’s the one call you wish someone else could take?</p>
+            <p>
+              Tell us what the caller usually asks and what you’d like to happen next. We’ll use that example
+              for your demo. For an estimate, include your phone provider and monthly call volume.
+            </p>
+            <aside class="brief" hidden>
+              <h3>Your Inquiry Brief</h3>
+              <p></p>
+              <button class="button button-soft" aria-live="polite">
+                Copy for Form
+              </button>
+            </aside>
+            <p class="privacy">Please leave out passwords and private customer details.</p>
+            <ServiceContactLinks />
+          </div>
+          <div class="ma-form">
+            <ContactForm instanceId="ai-receptionist" loading="lazy" />
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+<script>
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-industry]'));
+  const records = document.querySelectorAll<HTMLElement>('.record');
+  let selected = links.findIndex((link) => link.hash === location.hash);
+  function showCall(index: number) {
+    selected = index;
+    links.forEach((link, i) => link.setAttribute('aria-current', String(i === index)));
+    records.forEach((record, i) => {
+      record.hidden = i !== index;
+      if (record.hidden) record.querySelector('audio')!.pause();
+    });
+  }
+  showCall(Math.max(0, selected));
+  links.forEach(
+    (link, i) =>
+      (link.onclick = (e) => {
+        e.preventDefault();
+        showCall(i);
+        if (matchMedia('(max-width:800px)').matches) records[i].scrollIntoView({ block: 'nearest' });
+      }),
+  );
+  records.forEach((record) => {
+    const player = record.querySelector('audio')!;
+    const lines = Array.from(record.querySelectorAll<HTMLElement>('[data-time]'));
+    player.ontimeupdate = () =>
+      lines.forEach((line, i) =>
+        line.classList.toggle(
+          'speaking',
+          !player.ended &&
+            player.currentTime >= Number(line.dataset.time) &&
+            (!lines[i + 1] || player.currentTime < Number(lines[i + 1].dataset.time)),
+        ),
+      );
+  });
+  const setup = document.querySelector<HTMLSelectElement>('#setup')!;
+  setup.parentElement!.hidden = false;
+  function route() {
+    document
+      .querySelectorAll<HTMLElement>('[data-coverage]')
+      .forEach((el, i) => (el.hidden = i !== setup.selectedIndex));
+  }
+  setup.onchange = route;
+  route();
+  if (location.hash === '#estimate') document.querySelector<HTMLDetailsElement>('#estimate')!.open = true;
+  const form = document.querySelector<HTMLFormElement>('#assumptions')!;
+  const inputs = Array.from(form.querySelectorAll('input'));
+  const dollars = new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  });
+  function calculate() {
+    const valid = form.checkValidity();
+    document.querySelector<HTMLElement>('#invalid')!.hidden = valid;
+    document.querySelector('dl')!.hidden = !valid;
+    if (!valid) return;
+    const [volume, rate, potential, conversion, value, recovery] = inputs.map((el) => el.valueAsNumber);
+    const missed = (volume * rate) / 100;
+    const leads = (missed * potential) / 100;
+    const customers = (leads * conversion) / 100;
+    const monthly = customers * value;
+    const results = [missed, leads, customers, monthly, monthly * 12, (monthly * recovery) / 100];
+    document
+      .querySelectorAll('dd')
+      .forEach(
+        (el, i) =>
+          (el.textContent =
+            i < 3
+              ? results[i].toLocaleString('en-US', { maximumFractionDigits: 2 })
+              : dollars.format(results[i])),
+      );
+  }
+  form.oninput = calculate;
+  form.onreset = () => requestAnimationFrame(calculate);
+  form.onsubmit = (e) => e.preventDefault();
+  calculate();
+  let industryChosen = links.some((link) => link.hash === location.hash);
+  links.forEach((link) => link.addEventListener('click', () => (industryChosen = true)));
+  let setupChosen = false;
+  setup.addEventListener('change', () => (setupChosen = true));
+  const brief = document.querySelector<HTMLElement>('.brief')!;
+  const copy = brief.querySelector('button')!;
+  const message = brief.querySelector('p')!;
+  document.querySelectorAll<HTMLAnchorElement>('.desk a[href="#contact"]').forEach((link) =>
+    link.addEventListener('click', () => {
+      brief.hidden =
+        !industryChosen && !setupChosen && !link.dataset.intent && inputs[0].value === inputs[0].defaultValue;
+      message.textContent = [
+        link.dataset.intent === 'Demo'
+          ? 'I’d like to hear how an AI receptionist would handle my customer calls.'
+          : link.dataset.intent === 'Estimate'
+            ? 'Please estimate setup and monthly costs for an AI receptionist.'
+            : 'I’d like to check whether I can use my existing business number.',
+        industryChosen ? links[selected].firstChild?.textContent?.trim() : '',
+        setupChosen ? setup.value : '',
+        inputs[0].value !== inputs[0].defaultValue && inputs[0].validity.valid
+          ? inputs[0].value + ' calls/month'
+          : '',
+      ]
+        .filter(Boolean)
+        .join(' · ');
+      copy.textContent = 'Copy for Form';
+    }),
+  );
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(message.textContent || '');
+      copy.textContent = 'Copied';
+    } catch {
+      copy.textContent = 'Select and Copy the Text Above';
+    }
+  };
+</script>
+<style>
+  .ma-contact .privacy,
+  .example {
+    font-size: var(--size-small);
+  }
+  .ma-contact em {
+    color: var(--color-accent);
+  }
+  .ma-contact p,
+  .costs li {
+    color: var(--color-text-inverse-muted);
+  }
+  .build-copy {
+    margin-top: 2rem;
+  }
+  .build-copy p {
+    max-width: 85ch;
+  }
+  .minutes {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    justify-content: space-between;
+    padding-block: 1rem;
+    font-size: var(--size-caption);
+  }
+  .minutes strong {
+    display: block;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    line-height: 1.25;
+    color: var(--color-accent);
+  }
+  .minutes span:nth-child(even) {
+    font-size: var(--size-lead);
+  }
+  .costs {
+    padding: clamp(1.2rem, 3vw, 2rem);
+    background: #14294c;
+    border-radius: var(--radius-card);
+  }
+  .costs ul {
+    padding-left: 1.2rem;
+    margin-bottom: 0;
+  }
+  .costs li {
+    margin-top: 1rem;
+  }
+  .costs li::marker {
+    color: var(--color-accent);
+  }
+  .costs strong {
+    display: block;
+    color: white;
+  }
+
+  .faq-group + .faq-group {
+    margin-top: 2rem;
+  }
+  .faq-group h3 {
+    margin: 0 0 1rem;
+  }
+  .desk [hidden] {
+    display: none;
+  }
+  section,
+  article {
+    scroll-margin-top: 6rem;
+  }
+  h2 {
+    margin: 0 0 1.2rem;
+  }
+  h3 {
+    margin: 0 0 0.5rem;
+  }
+  p + h3 {
+    margin-top: 1.8rem;
+  }
+  p {
+    color: var(--color-text-muted);
+    margin: 0.6rem 0 1rem;
+  }
+  em,
+  .type-label {
+    color: var(--color-link-strong);
+  }
+  .tint {
+    background: var(--color-surface-muted);
+  }
+  .night {
+    background: var(--color-navy);
+    color: white;
+  }
+  .night p {
+    color: var(--color-text-inverse-muted);
+  }
+  .night em,
+  .night .type-label {
+    color: var(--color-accent);
+  }
+  .type-label {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: var(--size-caption);
+  }
+  .hero {
+    --link-color: var(--color-accent);
+    --link-hover-color: white;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 1.5rem 0 clamp(3rem, 6vw, 6rem);
+    background: radial-gradient(ellipse at 84% 51%, #254f93, transparent 55%), var(--color-hero);
+  }
+  .ripple {
+    position: absolute;
+    width: 90%;
+    right: -25%;
+    height: 100%;
+    top: 0;
+    fill: none;
+    stroke: #7bbcff55;
+    stroke-width: 0.7;
+    mask-image: linear-gradient(to right, transparent, #000 32%);
+    z-index: -1;
+  }
+  .hero .service-split {
+    align-items: center;
+  }
+  @media (min-width: 801px) {
+    .hero .service-split {
+      grid-template-columns: 1.15fr 1fr;
+      gap: 4vw;
+    }
+  }
+  h1 {
+    font-size: clamp(2.55rem, 4.7vw, 4.15rem);
+    line-height: 1.04;
+    margin: 1.1rem 0 1.65rem;
+    letter-spacing: var(--tracking-heading);
+    font-weight: var(--weight-display);
+  }
+  h1 em {
+    display: block;
+  }
+
+  .extra {
+    margin-top: 2rem;
+    border-top: 1px solid var(--color-border);
+    scroll-margin-top: 6rem;
+  }
+  .night .extra {
+    border-color: var(--color-border-inverse);
+  }
+  .night {
+    --link-color: var(--color-accent);
+    --link-hover-color: white;
+  }
+  .extra summary {
+    cursor: pointer;
+    padding: 1.2rem 0;
+    font-size: var(--size-lead);
+    font-weight: var(--weight-heading);
+  }
+  .extra:not([open]) {
+    margin-bottom: -1.2rem;
+  }
+  .studio {
+    display: grid;
+    grid-template-columns: 1fr 1.45fr;
+    gap: 1.5rem;
+  }
+  .industries,
+  .math form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    align-content: start;
+  }
+  .industries a {
+    border: 1px solid var(--color-border);
+    padding: 0.9rem;
+    background: white;
+    border-radius: 0.8rem;
+    font-weight: 650;
+    --link-color: var(--color-text);
+  }
+  .industries small {
+    display: block;
+    font-weight: 400;
+  }
+  .industries [aria-current='true'] {
+    background: var(--color-primary);
+    --link-color: white;
+    --link-hover-color: white;
+  }
+  .record,
+  .clock,
+  .totals {
+    padding: clamp(1rem, 3vw, 2rem);
+    border-radius: var(--radius-card);
+  }
+  .record {
+    background: white;
+    border: 1px solid var(--color-border);
+  }
+  audio {
+    width: 100%;
+    margin: 0.8rem 0;
+  }
+  .record p[data-time] {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 0.4rem;
+    font-size: 0.94rem;
+    margin: 0;
+    padding: 0.6rem;
+    border-radius: 0.6rem;
+  }
+  .record b {
+    color: var(--color-link-strong);
+  }
+  .speaking,
+  .record aside {
+    background: var(--color-surface-tinted);
+  }
+  .record aside {
+    margin: 1rem 0;
+    padding: 1rem;
+    border-radius: 0.7rem;
+  }
+  hr {
+    border: 0;
+    border-top: 1px solid #c5d5ef;
+  }
+  .clock {
+    background: radial-gradient(circle at top right, #235399, transparent 75%), var(--color-navy);
+  }
+  .clock h3 {
+    font-size: var(--size-section-title);
+    font-weight: 450;
+    margin: 1rem 0;
+  }
+  label {
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    font-size: var(--size-small);
+    font-weight: 600;
+  }
+  input,
+  select {
+    box-sizing: border-box;
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    padding: 0.8rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--color-border);
+    margin: 0.5rem 0;
+    color: var(--color-text);
+    background: white;
+  }
+  button {
+    cursor: pointer;
+  }
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 2rem;
+  }
+  .features h3 {
+    margin: 0.9rem 0 0.35rem;
+    font-size: var(--size-card-title);
+  }
+  .features p {
+    margin: 0;
+  }
+  .features .icon-tile {
+    background: white;
+    color: var(--color-primary);
+  }
+  .record .benefit {
+    margin: 0.6rem 0;
+  }
+  .totals {
+    background: #14294c;
+  }
+  dl {
+    margin: 0;
+  }
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--color-border-inverse);
+    flex-wrap: wrap;
+  }
+  dd {
+    font-weight: 650;
+    font-size: var(--size-lead);
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  dl div:last-child {
+    color: #acf7d9;
+  }
+  .totals p {
+    font-size: var(--size-small);
+  }
+  @media (max-width: 960px) {
+    .industries a {
+      padding: 0.55rem;
+      font-size: 0.9rem;
+    }
+  }
+  @media (max-width: 800px) {
+    .studio {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .industries {
+      display: flex;
+      overflow: auto;
+      padding: 0.5rem;
+    }
+    .industries a {
+      flex: none;
+    }
+    .ripple {
+      top: 20%;
+      width: 160%;
+    }
+    .record p[data-time] {
+      display: block;
+    }
+    .record b {
+      display: block;
+    }
+    .record aside b {
+      display: inline;
+    }
+  }
+  @media (max-width: 480px) {
+    h1 {
+      font-size: clamp(2rem, 9.6vw, 2.55rem);
+    }
+    .math form {
+      grid-template-columns: 1fr;
+    }
+    .hero .button {
+      width: 100%;
+    }
+  }
+</style>

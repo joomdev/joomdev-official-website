@@ -1,0 +1,137 @@
+---
+import { profiles } from '../data/agent-tasks';
+import AgentRun from './AgentRun.astro';
+import LineIcon from './LineIcon.astro';
+import { serviceUrl } from '../data/services';
+---
+
+<section class="service-section ma-tint" id="agents">
+  <div class="wrap-wide">
+    <header class="section-heading">
+      <span class="type-label">AI Agents for Business</span>
+      <h2 class="heading-accent">
+        How AI Agents <em>Help Your Business</em>
+      </h2>
+      <p>
+        Choose a department and try a task with example data. Approve or reject the agent’s suggestion
+        without connecting your accounts.
+      </p>
+    </header>
+    <nav aria-label="Choose a department" class="roles" hidden>
+      {profiles.map(({ department, icon }, i) => (
+        <button aria-pressed={i === 1} aria-controls={'role-' + i}>
+          <LineIcon name={icon} />
+          {department}
+        </button>
+      ))}
+    </nav>
+    {profiles.map((profile, i) => (
+      <article class="service-split" id={'role-' + i} data-profile={profile.role}>
+        <div>
+          <span class="icon-tile">
+            <LineIcon name={profile.icon} />
+          </span>
+          <h3>{profile.issue}</h3>
+          <p class="type-lead">{profile.benefit}</p>
+          <p>
+            <b>First pilot</b>
+            <br />
+            {profile.pilot}
+          </p>
+          {profile.department === 'Front Desk' && (
+            <p>
+              <a href={serviceUrl('ai-receptionist')}>Hear our AI receptionist examples</a>
+            </p>
+          )}
+          <a href="#agent-project" data-interest={profile.role} class="button button-primary">
+            Discuss This Use Case
+          </a>
+        </div>
+        <AgentRun task={profile} />
+      </article>
+    ))}
+  </div>
+</section>
+<script>
+  const nav = document.querySelector<HTMLElement>('#agents .roles')!;
+  const controls = nav.querySelectorAll('button');
+  const profiles = document.querySelectorAll<HTMLElement>('#agents [data-profile]');
+  function select(index: number) {
+    controls.forEach((b, i) => b.setAttribute('aria-pressed', String(i === index)));
+    profiles.forEach((panel, i) => {
+      if (!panel.hidden && i !== index)
+        panel.querySelector('[data-run]')!.dispatchEvent(new Event('reset-run'));
+      panel.hidden = i !== index;
+    });
+  }
+  nav.hidden = false;
+  controls.forEach((button, i) => (button.onclick = () => select(i)));
+  select(1);
+</script>
+<style>
+  .roles:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin: 1.5rem 0 2.5rem;
+  }
+  button {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font: inherit;
+    font-size: var(--size-small);
+    font-weight: 600;
+    color: var(--color-text);
+    background: white;
+    padding: 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.8rem;
+    cursor: pointer;
+  }
+  button:hover {
+    border-color: var(--color-primary);
+  }
+  button[aria-pressed='true'] {
+    color: white;
+    background: var(--color-primary);
+  }
+  article {
+    align-items: center;
+    margin-top: 1.4rem;
+  }
+  article[hidden] {
+    display: none;
+  }
+  h3 {
+    font-size: clamp(1.55rem, 3vw, 2.35rem);
+    letter-spacing: var(--tracking-heading);
+    margin: 1rem 0;
+  }
+  .icon-tile {
+    --icon-background: white;
+  }
+  .button {
+    margin-top: 0.75rem;
+  }
+  @media (max-width: 920px) {
+    .roles:not([hidden]) {
+      grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    }
+  }
+  @media (max-width: 540px) {
+    .roles:not([hidden]) {
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+      margin-bottom: 1.4rem;
+    }
+    button {
+      padding: 0.65rem 0.4rem;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+    }
+    button :global(svg) {
+      width: 1rem;
+    }
+  }
+</style>

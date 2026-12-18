@@ -37,7 +37,7 @@ const {
 ---
 <section class="section testimonials" aria-labelledby="testimonials-title">
   <div class="wrap-wide">
-    <div class="section-head"><div><h2 id="testimonials-title">Client Stories. <em>In Their Own Words.</em></h2><p>{description}</p></div></div>
+    <div class="section-head"><div><h2 id="testimonials-title"><slot name="heading">Client Stories. <em>In Their Own Words.</em></slot></h2><p>{description}</p></div></div>
     <div class:list={['testimonial-grid', { 'quotes-only': !showVideo }]}>
       {showVideo && <article class="video-story">
         <div class="video-stage" data-testimonial-player>

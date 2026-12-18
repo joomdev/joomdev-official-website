@@ -1,0 +1,617 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ServiceBreadcrumbs from '../../../components/ServiceBreadcrumbs.astro';
+import ClientLogos from '../../../components/ClientLogos.astro';
+import ServiceFaq from '../../../components/ServiceFaq.astro';
+import Testimonials from '../../../components/Testimonials.astro';
+import ServiceContactLinks from '../../../components/ServiceContactLinks.astro';
+import { quotes, fundKiteQuote } from '../../../data/mobile-app';
+import '../../../styles/mobile-app-service.css';
+import ContactForm from '../../../components/ContactForm.astro';
+import Industries from '../../../components/Industries.astro';
+import { sitePath } from '../../../utils/site-path';
+import AgentRun from '../../../components/AgentRun.astro';
+import AgentDirectory from '../../../components/AgentDirectory.astro';
+import AgentValue from '../../../components/AgentValue.astro';
+import Resources from '../../../components/MobileResources.astro';
+import ServiceTimeline from '../../../components/ServiceTimeline.astro';
+import { serviceUrl } from '../../../data/services';
+import { sales, order } from '../../../data/agent-tasks';
+import { faq, steps, approaches, industries } from '../../../data/ai-agents';
+const title = 'Custom AI Agent Development Services';
+const description =
+  'Hire JoomDev to build custom AI agents for sales, support and operations. Connect your existing software, reduce manual work and start with a pilot.';
+const guides = [
+  [
+    'Infinity Energy’s Sales Pipeline',
+    'See how a solar installer connected appointment updates with Quickbase to reduce manual handoffs.',
+    'https://www.joomdev.com/case-studies/transformed-infinity-energys-sales-pipeline/',
+  ],
+  [
+    'Lead Reporting for SolarDynamite',
+    'Follow a lead from GoHighLevel to Google Sheets without copying each entry by hand.',
+    'https://www.joomdev.com/case-studies/how-solardynamite-saved-8-hours-weekly-with-automation/',
+  ],
+  [
+    'AI Receptionist Examples',
+    'Hear how callers can book visits, request changes and reach a person after hours.',
+    serviceUrl('ai-receptionist'),
+  ],
+] as const;
+const home = Astro.site!.href;
+const url = new URL(Astro.url.pathname, home).href;
+const parent = { name: 'AI Integration', path: '/services/ai-integrations/' };
+const ref = (id: string) => ({ '@id': id });
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', ...ref(home + '#organization'), name: 'JoomDev', url: home },
+    { '@type': 'WebSite', ...ref(home + '#website'), url: home, publisher: ref(home + '#organization') },
+    {
+      '@type': 'WebPage',
+      ...ref(url + '#page'),
+      name: title,
+      description,
+      url,
+      isPartOf: ref(home + '#website'),
+      mainEntity: ref(url + '#service'),
+      breadcrumb: ref(url + '#breadcrumbs'),
+    },
+    {
+      '@type': 'Service',
+      ...ref(url + '#service'),
+      name: 'Custom AI Agent Development Services',
+      url,
+      description,
+      provider: ref(home + '#organization'),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      ...ref(url + '#breadcrumbs'),
+      itemListElement: [
+        ['Home', home],
+        ['Services', home + 'services/'],
+        [parent.name, home + 'services/ai-integrations/'],
+        ['AI Agent Development', url],
+      ].map(([name, item], i) => ({ '@type': 'ListItem', name, item, position: i + 1 })),
+    },
+    {
+      '@type': 'FAQPage',
+      ...ref(url + '#faq'),
+      mainEntity: faq.map(([name, text]) => ({
+        '@type': 'Question',
+        name,
+        acceptedAnswer: { '@type': 'Answer', text },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout {title} {description} immersive>
+  <Fragment slot="head">
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href={sitePath('/joomdev-logo.svg') + '#svgView(viewBox(0,0,52,50))'}
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:url" content={url} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={home + 'agent-development.jpg'} />
+    <meta property="og:image:alt" content="Sales agent preparing CRM updates for approval" />
+    <meta name="twitter:image" content={home + 'agent-development.jpg'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </Fragment>
+  <div class="mobile-service agents">
+    <section class="ma-hero">
+      <svg class="grid-art" viewBox="0 0 900 620" aria-hidden="true">
+        {Array.from({ length: 14 }, (_, i) => (
+          <rect
+            x={325 - i * 20}
+            y={185 - i * 20}
+            width={250 + i * 40}
+            height={250 + i * 40}
+            rx={32 + i * 3}
+            transform="rotate(45 450 310)"
+          />
+        ))}
+      </svg>
+      <div class="wrap-wide">
+        <ServiceBreadcrumbs current="AI Agent Development" {parent} />
+        <div class="service-split ma-hero-grid">
+          <div>
+            <p class="ma-kicker type-label">Custom AI Agent Development Services</p>
+            <h1>
+              AI Agents That Handle <em>Everyday Work for Your Business</em>
+            </h1>
+            <p class="type-lead">
+              When a quote request comes in, your sales team could be talking to the buyer instead of
+              copying details into your CRM. We build custom AI agents that check the request, find the right
+              customer and prepare a reply for your team to approve.
+            </p>
+            <div class="service-actions">
+              <a class="button button-primary" data-interest="AI agent development" href="#agent-project">
+                Discuss Your AI Agent
+              </a>
+              <a class="button button-secondary" href="#agents">
+                See Agents in Action
+              </a>
+            </div>
+          </div>
+          <AgentRun task={sales} auto />
+        </div>
+      </div>
+    </section>
+    <ClientLogos />
+    <section class="service-section compare">
+      <div class="wrap-wide service-split">
+        <header>
+          <h2 class="heading-accent">
+            Does Your Business <em>Need an AI Agent?</em>
+          </h2>
+          <p class="type-lead">
+            An AI agent uses information from your business systems to decide what to do next.
+            It might check an order, read your shipping policy and ask a manager to approve a change.
+          </p>
+          <p>
+            If the same input always leads to the same action, a simple{' '}
+            <a href={serviceUrl('business-process-automation')}>automation</a> may be all you need. Compare
+            four ways to handle one request.
+          </p>
+        </header>
+        <div class="comparison content-card">
+          <blockquote>“I’m moving next week. Can you change the delivery address on my order?”</blockquote>
+          <div class="choices" hidden data-controls>
+            {approaches.map(([name]) => (
+              <button data-switch-key>{name}</button>
+            ))}
+          </div>
+          {approaches.map(([name, copy]) => (
+            <div data-switch-panel>
+              <h3>{name}</h3>
+              <p>{copy}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+    <AgentDirectory />
+    <section class="service-section networks">
+      <div class="wrap-wide">
+        <header class="section-heading">
+          <span class="type-label">AI Agent Integration</span>
+          <h2 class="heading-accent">
+            What Can Your Agent <em>Read and Change?</em>
+          </h2>
+          <p>
+            You may want an agent to look up an order right away but need a manager to approve a replacement.
+            Choose a system below to see where you can draw that line.
+          </p>
+        </header>
+        <div class="choices" data-controls hidden>
+          {['Customer Record', 'Policy Library', 'Order System'].map((name) => (
+            <button data-switch-key>{name}</button>
+          ))}
+        </div>
+        <div class="network">
+          <div class="diagram" aria-hidden="true">
+            <svg class="wires" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <path d="M26 16 C55 16 42 50 69 50" />
+              <path d="M26 50 H69" />
+              <path d="M26 84 C55 84 42 50 69 50" />
+            </svg>
+            <span>CRM</span>
+            <span>Policy</span>
+            <span>Orders</span>
+            <b>
+              Support
+              <br />
+              Agent
+            </b>
+          </div>
+          <div>
+            <article data-switch-panel>
+              <h3>Find the Right Purchase</h3>
+              <p>
+                Match the verified customer to an order ID. Restrict access to the fields the agent needs. A
+                shared email address or two matches should prompt a check with staff.
+              </p>
+              <p>
+                We can assess your <a href={serviceUrl('crm-consulting-services')}>CRM</a>, including{' '}
+                <a href={serviceUrl('salesforce-consulting-services')}>Salesforce</a> and{' '}
+                <a href={serviceUrl('ghl-consultant')}>GoHighLevel</a>.
+              </p>
+            </article>
+            <article data-switch-panel>
+              <h3>Check the Current Policy</h3>
+              <p>
+                The agent retrieves the approved warranty clause and cites its version in the draft. If the
+                policy expired or the purchase date is missing, it flags the gap for review.
+              </p>
+              <p>Start with one document owner, an effective date and a list of people allowed to read it.</p>
+            </article>
+            <article data-switch-panel>
+              <h3>Approve the Replacement</h3>
+              <p>
+                The agent can check stock and draft a replacement. A manager approves it before the order
+                system releases it. A unique reference helps prevent a retry from creating a duplicate.
+              </p>
+              <p>
+                We review <a href={serviceUrl('api-development-services')}>API access</a> for your ERP,{' '}
+                <a href={serviceUrl('quickbase-services')}>Quickbase</a> or{' '}
+                <a href={serviceUrl('web-app-development-services')}>custom web application</a>.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="service-section ma-dark">
+      <div class="wrap-wide service-split ma-hero-grid">
+        <div>
+          <span class="type-label ma-kicker">Multi-Agent Development</span>
+          <h2 class="heading-accent">
+            Six Lamps Ordered. <em>Only Four in Stock.</em>
+          </h2>
+          <p class="type-lead">
+            Would you ship four now or wait for all six? See how sales, dispatch and finance work out what to offer the customer.
+          </p>
+          <p>
+            A coordinator passes the order ID between roles. Finance shares payment status without exposing
+            billing details. Your manager reviews the proposal before anyone contacts the customer.
+          </p>
+          <p>
+            The customer gets a delivery option you can fulfill. Your team avoids promising stock it doesn’t have.
+          </p>
+          <a href="#agent-project" data-interest="Multi-agent order workflow" class="button button-soft">
+            Map My Workflow
+          </a>
+        </div>
+        <AgentRun task={order} />
+      </div>
+    </section>
+    <section class="service-section">
+      <div class="wrap-wide service-split">
+        <div class="sticky-heading">
+          <h2 class="heading-accent">
+            Our AI Agent <em>Development Process</em>
+          </h2>
+          <p>
+            Show us one routine request and one that usually trips people up. We’ll use both to test a pilot
+            so you can judge the quality of the work and the cost per task before rolling it out.
+          </p>
+          <p>
+            Already have a prototype? Our <a href={serviceUrl('ai-integrations')}>AI integration team</a> can
+            review where it breaks down. If most of the work happens in conversation, explore{' '}
+            <a href={serviceUrl('chatbot-development-services')}>chatbot development</a> or an{' '}
+            <a href={serviceUrl('ai-receptionist')}>AI receptionist</a>.
+          </p>
+          <p>
+            <a href="#value">Estimate the value of a pilot</a>
+          </p>
+          <a href="#agent-project" class="button button-primary" data-interest="Proof of concept">
+            Start an AI Agent Pilot
+          </a>
+        </div>
+        <ServiceTimeline {steps} />
+      </div>
+    </section>
+    <Industries
+      title="AI Agent Use Cases by Industry"
+      description="Choose your industry to see where an agent could catch delays, flag missing details or help your team respond sooner."
+      contactHref="#agent-project"
+      useCases={industries}
+    />
+    <AgentValue />
+    <section class="service-section">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2 class="heading-accent">
+            How Much Does It Cost to <em>Build an AI Agent?</em>
+          </h2>
+          <p>
+            The price depends on how many systems the agent needs to use and what it can change.
+            A daily sales summary takes less work than updating stock across three warehouses.
+            We estimate the build and monthly costs separately.
+          </p>
+          <a
+            class="button button-primary"
+            href="#agent-project"
+            data-interest="AI agent development estimate"
+          >
+            Request a Project Estimate
+          </a>
+        </div>
+        <div class="ma-editorial">
+          <h3>One-Time Development</h3>
+          <p>
+            A pilot covers one task. The estimate accounts for preparing your records, connecting tools,
+            setting up approvals and testing what happens when information is missing.
+          </p>
+          <h3>Monthly Operations</h3>
+          <p>
+            Count how many requests you handle in a typical month and at your busiest. Include AI usage,
+            hosting, software fees, staff review time and support when comparing the two budgets.
+          </p>
+          <h3>Where to Start</h3>
+          <p>
+            Choose AI agent consulting if you’re deciding what to automate. If you already have a prototype,
+            you can hire AI agent developers to work alongside your engineers on testing and launch.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section class="service-section ma-tint" aria-labelledby="why-joomdev">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2 id="why-joomdev" class="heading-accent">
+            Why Choose JoomDev as Your <em>AI Agent Development Company?</em>
+          </h2>
+          <p>
+            We start by checking what your software can already do. For SolarDynamite, a direct connection
+            between GoHighLevel and Google Sheets saved eight hours of copying leads each week.
+            A simple automation was enough.
+          </p>
+          <a href={guides[1][2]} target="_blank" rel="noopener noreferrer">Read the SolarDynamite Case Study</a>
+        </div>
+        <div class="ma-editorial">
+          <h3>Know When AI Is Worth Paying For</h3>
+          <p>
+            Copying a lead is straightforward. Reading a buyer’s email, spotting missing details and drafting
+            the right follow-up takes judgment. That’s the part we’d test with an agent.
+          </p>
+          <h3>Compare the Pilot With Your Team’s Work</h3>
+          <p>
+            Give both the same inquiries. Count missed details, minutes spent reviewing replies and the cost
+            of each completed request. Use those results to decide whether to expand.
+          </p>
+          <h3>Keep the Final Say</h3>
+          <p>
+            Your team can review drafts before anything goes out. We also walk staff through taking over
+            when an agent can’t finish a task.
+          </p>
+        </div>
+      </div>
+    </section>
+    <Testimonials
+      description="Clients describe their work with JoomDev on software, scheduling and support projects."
+      quotes={[...quotes, fundKiteQuote]}
+      externalLinksInNewTab
+    >
+      <Fragment slot="heading">What Clients Say About <em>Working With JoomDev</em></Fragment>
+    </Testimonials>
+    <section class="service-section ma-tint" id="faq">
+      <div class="wrap-wide service-split">
+        <header class="sticky-heading">
+          <h2 class="heading-accent">
+            AI Agent Development <em>FAQs</em>
+          </h2>
+          <p>
+            Find out how to plan a pilot, protect customer information and arrange support after launch.
+          </p>
+        </header>
+        <ServiceFaq items={faq} />
+      </div>
+    </section>
+    <Resources topic="Automation" links={guides} />
+    <section class="service-section ma-dark ma-contact" id="agent-project" tabindex="-1">
+      <div class="wrap-wide service-split">
+        <div>
+          <h2 class="heading-accent">
+            Which Task Would You Like to <em>Take Off Your Team’s Plate?</em>
+          </h2>
+          <p class="type-lead">
+            Tell us what takes too long, how often it happens and which tools you use. A few sentences are enough.
+          </p>
+          <p>
+            We’ll review whether an agent could help, what to test first and what we need to estimate the cost and timeline.
+          </p>
+          <aside hidden id="agent-brief">
+            <h3>Your Project Brief</h3>
+            <p></p>
+            <button class="button button-soft" aria-live="polite">
+              Copy for Form
+            </button>
+          </aside>
+          <p>
+            <small>Please leave out credentials, customer details and confidential documents.</small>
+          </p>
+          <ServiceContactLinks />
+        </div>
+        <div class="ma-form">
+          <ContactForm instanceId="ai-agent-development" loading="lazy" />
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+<script>
+  import { setupSwitches } from '../../../utils/product-switch';
+  setupSwitches('.compare');
+  setupSwitches('.networks');
+  const brief = document.querySelector<HTMLElement>('#agent-brief')!;
+  const message = brief.querySelector('p')!;
+  const copy = brief.querySelector('button')!;
+  document.querySelectorAll<HTMLAnchorElement>('.agents a[href="#agent-project"]').forEach((link) =>
+    link.addEventListener('click', () => {
+      brief.hidden = false;
+      const interest =
+        link.dataset.interest ?? link.closest('details')?.querySelector('h3')?.textContent?.trim();
+      const task = link.closest('[data-profile]')?.querySelector('.goal')?.textContent?.trim();
+      message.textContent = ['I’d like to discuss custom AI agent development with JoomDev.', interest, task]
+        .filter(Boolean)
+        .join(' — ');
+      copy.textContent = 'Copy for Form';
+    }),
+  );
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(message.textContent!);
+      copy.textContent = 'Copied';
+    } catch {
+      copy.textContent = 'Select and copy the brief above';
+    }
+  };
+</script>
+<style>
+  .agents p a {
+    font-weight: var(--weight-bold);
+  }
+  .agents [hidden] {
+    display: none;
+  }
+  section {
+    scroll-margin-top: 6rem;
+  }
+  .agents .ma-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding-bottom: clamp(3.5rem, 7vw, 6rem);
+  }
+  .grid-art {
+    position: absolute;
+    z-index: -1;
+    right: -14%;
+    height: 116%;
+    top: -4%;
+    fill: none;
+    stroke: #85bcff38;
+    stroke-width: 1.2;
+    mask-image: linear-gradient(to right, transparent, #000 40%);
+  }
+  .agents .ma-hero .service-split {
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+  @media (min-width: 960px) {
+    .agents .ma-hero .service-split {
+      grid-template-columns: 1.02fr 1fr;
+    }
+  }
+  .agents .ma-hero h1 {
+    font-weight: var(--weight-display);
+    line-height: 1.04;
+    font-size: clamp(2.6rem, 4.85vw, 4.4rem);
+    max-width: none;
+  }
+  .ma-kicker,
+  .type-label {
+    text-transform: uppercase;
+    letter-spacing: 0.065em;
+    font-size: var(--size-caption);
+  }
+  h2 {
+    margin: 0 0 1rem;
+  }
+  h3 {
+    margin: 1.5rem 0 0.4rem;
+  }
+  .type-label + h2 {
+    margin-top: 0.7rem;
+  }
+  .ma-editorial h3:first-child {
+    margin-top: 0;
+  }
+  blockquote {
+    margin: 0 0 1.5rem;
+    font: italic var(--size-subheading)/1.35 var(--font-accent);
+    color: var(--color-link-strong);
+  }
+  .choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 1rem 0;
+  }
+  button {
+    cursor: pointer;
+    font: inherit;
+  }
+  .choices button {
+    border: 1px solid #bacbe5;
+    background: white;
+    color: var(--color-link-strong);
+    border-radius: var(--radius-pill);
+    padding: 0.6rem 0.85rem;
+    font-weight: 600;
+    font-size: var(--size-small);
+  }
+  .choices button:hover {
+    border-color: var(--color-primary);
+  }
+  .choices button[aria-pressed='true'] {
+    background: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+  }
+  .comparison {
+    align-self: start;
+    background: var(--color-surface-muted);
+  }
+  .network {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(1rem, 4vw, 4rem);
+    align-items: center;
+  }
+  .diagram {
+    position: relative;
+    display: grid;
+    grid-template-columns: 35% 35%;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    background: var(--color-surface-muted);
+    padding: 1rem;
+    border-radius: var(--radius-card);
+  }
+  .diagram span,
+  .diagram b {
+    background: white;
+    box-shadow: 0 0.4rem 1rem #223d6810;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    padding: 0.8rem 0.25rem;
+    z-index: 1;
+    text-align: center;
+    font-weight: 600;
+  }
+  .diagram b {
+    grid-area: 1/2/4/3;
+    background: var(--color-navy);
+    color: white;
+  }
+  .wires {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    stroke: #b6cae6;
+    fill: none;
+  }
+  .wires path {
+    stroke-width: 0.7;
+  }
+  .wires .lit {
+    stroke: var(--color-primary);
+    stroke-width: 1.1;
+  }
+  @media (max-width: 800px) {
+    .network {
+      grid-template-columns: 1fr;
+    }
+    .grid-art {
+      height: 55%;
+      top: auto;
+      bottom: 0;
+    }
+    .agents .ma-hero h1 {
+      font-size: clamp(2.35rem, 9vw, 3.6rem);
+    }
+  }
+</style>

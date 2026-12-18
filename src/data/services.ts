@@ -105,6 +105,8 @@ const localServices = new Set([
   'hybrid-app-development-services',
   'web-app-development-services',
   'ai-integrations',
+  'ai-agent-development-services',
+  'ai-receptionist',
 ]);
 
 export function serviceUrl(slug: string) {
@@ -142,8 +144,8 @@ const items = {
   'web-app-development-services': ['Web Apps', 'Build SaaS products and business tools.', 'layout'],
   'hybrid-app-development-services': ['Hybrid Apps', 'One codebase for iOS and Android.', 'refresh'],
   'ai-integrations': ['AI Integration', 'Connect AI to the software you use.', 'plug'],
-  'ai-integrations/#custom-ai-agents': ['Custom AI Agents', 'Give agents a job and clear limits.', 'automation'],
-  'ai-integrations/#ai-receptionists': ['AI Receptionists', 'Explore call handling and scheduling.', 'phone'],
+  'ai-agent-development-services': ['Custom AI Agents', 'Give agents a job and clear limits.', 'automation'],
+  'ai-receptionist': ['AI Receptionists', 'Explore call handling and scheduling.', 'phone'],
   'crm-consulting-services': ['CRM Consulting', 'Plan your pipeline and sales process.', 'people'],
   'business-process-automation': ['Workflow Automation', 'Automate handoffs between tools.', 'automation'],
   'quickbase-services': ['Quickbase', 'Build low-code tools for operations.', 'layout'],
@@ -172,7 +174,7 @@ function menuItem(slug: keyof typeof items) {
 export const menuGroups = {
   web: webGroups.flatMap((group) => group.links.map(([, slug]) => menuItem(slug))),
   apps: [menuItem('mobile-app-development-services'), ...apps.map((app) => menuItem(app.slug))],
-  ai: [menuItem('ai-integrations'), menuItem('ai-integrations/#custom-ai-agents'), menuItem('ai-integrations/#ai-receptionists')],
+  ai: [menuItem('ai-integrations'), menuItem('ai-agent-development-services'), menuItem('ai-receptionist')],
   systems: [
     menuItem('crm-consulting-services'),
     menuItem('business-process-automation'),

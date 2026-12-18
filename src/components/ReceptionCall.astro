@@ -1,0 +1,212 @@
+---
+import LineIcon from './LineIcon.astro';
+const scenes = [
+  [
+    'Incoming call',
+    'Can I book a plumber for tomorrow?',
+    'Connecting to the after-hours desk…',
+    'Office closed · Call forwarded',
+  ],
+  [
+    'AI receptionist',
+    'My kitchen tap is dripping.',
+    'What’s your ZIP code? Is the water off?',
+    'Checking service area',
+  ],
+  [
+    'Checking calendar',
+    '78704. Yes, it’s off.',
+    'We cover your area. Does 10:30 tomorrow morning work?',
+    'Available tomorrow · 10:30 AM',
+  ],
+  [
+    'Saving appointment',
+    'Yes, please. It’s Sam.',
+    'I’ll check that slot again and book it now.',
+    'Waiting for calendar confirmation',
+  ],
+  [
+    'Booking confirmed',
+    'Yes, please. It’s Sam.',
+    'Thanks, Sam. You’re booked for tomorrow at 10:30 AM.',
+    '✓ Calendar confirmed · CRM updated',
+  ],
+  [
+    'Owner notified',
+    'Yes, please. It’s Sam.',
+    'Thanks, Sam. You’re booked for tomorrow at 10:30 AM.',
+    '✓ New lead sent to dispatch · 10:30 AM',
+  ],
+];
+---
+
+<figure data-call>
+  <div class="bar">
+    <span>
+      <LineIcon name="phone" />
+    </span>
+    <strong>After-Hours Call</strong>
+    <time>9:42 PM</time>
+    <button class="motion" hidden aria-label="Pause animation">
+      Ⅱ
+    </button>
+  </div>
+  <div class="wave" aria-hidden="true">
+    {Array.from({ length: 68 }, (_, i) => (
+      <i style={'height:' + (9 + Math.abs(Math.sin(i * 0.42) * Math.cos(i * 0.15)) * 88) + '%'}></i>
+    ))}
+  </div>
+  {scenes.map(([status, caller, agent, result], i) => (
+    <div class="scene" hidden={i !== 5}>
+      <strong>{status}</strong>
+      <div class="dialog">
+        <p>
+          <b>Caller</b>
+          {caller}
+        </p>
+        <p>
+          <b>{i === 0 ? 'Phone system' : 'AI receptionist'}</b>
+          {agent}
+        </p>
+      </div>
+      <div class="result">{result}</div>
+    </div>
+  ))}
+</figure>
+<script>
+  import gsap from 'gsap';
+  const frames = document.querySelectorAll<HTMLElement>('[data-call] .scene');
+  const control = document.querySelector<HTMLButtonElement>('[data-call] .motion')!;
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const wave = gsap.to('[data-call] .wave i', {
+      scaleY: 0.3,
+      repeat: -1,
+      yoyo: true,
+      duration: 0.38,
+      stagger: { each: 0.018, from: 'center' },
+    });
+    const flow = gsap.timeline({ repeat: -1, repeatDelay: 2.72 });
+    frames.forEach((frame, i) =>
+      flow
+        .call(
+          () => {
+            frames.forEach((f) => (f.hidden = f !== frame));
+          },
+          [],
+          i * 3,
+        )
+        .fromTo(frame, { opacity: 0.6, y: 4 }, { opacity: 1, y: 0, duration: 0.28 }, i * 3),
+    );
+    control.hidden = false;
+    control.textContent = 'Ⅱ';
+    control.setAttribute('aria-label', 'Pause animation');
+    control.onclick = () => {
+      flow.paused(!flow.paused());
+      wave.paused(flow.paused());
+      control.textContent = flow.paused() ? '▶' : 'Ⅱ';
+      control.setAttribute('aria-label', flow.paused() ? 'Resume animation' : 'Pause animation');
+    };
+    return () => {
+      control.hidden = true;
+      frames.forEach((f, i) => (f.hidden = i !== frames.length - 1));
+    };
+  });
+</script>
+<style>
+  figure {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0 auto;
+    background: linear-gradient(150deg, #162f57, #0a152e 75%);
+    border: 1px solid #5378a6;
+    border-radius: 1.65rem;
+    box-shadow: 0 2rem 5rem #020a2080;
+    padding: clamp(1rem, 2vw, 1.65rem);
+    max-width: 28rem;
+    color: white;
+    font-size: 0.95rem;
+  }
+  .bar,
+  .wave {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .bar span {
+    display: grid;
+    place-items: center;
+    width: 2.65rem;
+    height: 2.65rem;
+    border-radius: 50%;
+    background: #a4f6d6;
+    color: #0b3f43;
+  }
+  time {
+    margin-left: auto;
+  }
+  .wave {
+    height: 3.8rem;
+    gap: 3px;
+    margin-top: 1rem;
+  }
+  i {
+    background: linear-gradient(#78e8ff, #6395ff);
+    border-radius: 5px;
+    flex: 1;
+  }
+  .scene strong {
+    display: block;
+    text-align: center;
+    color: var(--color-accent);
+    font-size: 0.85rem;
+  }
+  .dialog {
+    display: grid;
+    align-content: center;
+    gap: 0.8rem;
+    min-height: 14rem;
+  }
+  p {
+    margin: 0;
+    background: #253b60;
+    padding: 0.7rem 1rem;
+    border-radius: 1rem 1rem 1rem 0.2rem;
+    max-width: 80%;
+    line-height: 1.4;
+  }
+  p + p {
+    justify-self: end;
+    background: #1644d9;
+    border-radius: 1rem 1rem 0.2rem 1rem;
+  }
+  b {
+    display: block;
+    font-size: 0.75rem;
+    color: #cfdeff;
+    margin-bottom: 0.2rem;
+  }
+  .result {
+    background: #103343;
+    border: 1px solid #28615f;
+    color: #adffdf;
+    padding: 0.75rem;
+    border-radius: 0.7rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+  }
+  @media (max-width: 480px) {
+    .bar {
+      font-size: var(--size-caption);
+      gap: 0.45rem;
+    }
+    time {
+      white-space: nowrap;
+    }
+    .dialog {
+      min-height: 16rem;
+    }
+    .result {
+      min-height: 2.8rem;
+    }
+  }
+</style>

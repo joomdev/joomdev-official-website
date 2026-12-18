@@ -1,0 +1,222 @@
+[
+  [
+    "Plumbing",
+    "After-Hours Booking",
+    [
+      "My kitchen tap is dripping. Can someone come tomorrow?",
+      "What’s your zip code, and is the water off?",
+      "Seven eight seven zero four. Yes, it’s off.",
+      "We cover your area. Would ten thirty tomorrow morning work?",
+      "Yes, please. It’s Sam. You can use this number.",
+      "Thanks, Sam. Your appointment is confirmed for ten thirty."
+    ],
+    "Sam · Kitchen tap · 78704 · Water off",
+    "Calendar accepted 10:30 AM. Contact updated and job details sent to dispatch.",
+    [
+      0.0,
+      2.85,
+      5.57,
+      8.33,
+      11.73,
+      14.17
+    ]
+  ],
+  [
+    "Dental Office",
+    "Rescheduling",
+    [
+      "Can I move my cleaning to Friday?",
+      "I can ask the front desk to verify your appointment. Morning or afternoon?",
+      "Afternoon would be great.",
+      "I’ll flag that preference. Keep your current time until the office confirms the change."
+    ],
+    "Existing patient · Friday afternoon requested",
+    "Reception gets a verification task. The original slot stays in place.",
+    [
+      0.0,
+      1.67,
+      5.97,
+      7.34
+    ]
+  ],
+  [
+    "Auto Repair",
+    "Pricing Question",
+    [
+      "How much for brakes on a twenty nineteen Civic?",
+      "Are you looking for an inspection or do you already have an estimate?",
+      "Just an inspection for now.",
+      "I’ll ask the service desk to call with the inspection fee before you book."
+    ],
+    "2019 Civic · Brake inspection",
+    "Service advisor gets a callback request. No repair price quoted.",
+    [
+      0.0,
+      2.12,
+      5.98,
+      7.54
+    ]
+  ],
+  [
+    "Law Firm",
+    "New Client Intake",
+    [
+      "Do you handle commercial leases?",
+      "Yes. Are you calling about a new lease or an existing one?",
+      "A new one. Can I talk to a lawyer today?",
+      "I’ll ask intake to check availability. Please save the details for the attorney."
+    ],
+    "Commercial lease · Same-day request",
+    "Intake queue flagged for review before scheduling. No legal advice or agreement to represent.",
+    [
+      0.0,
+      1.75,
+      5.27,
+      7.45
+    ]
+  ],
+  [
+    "HVAC",
+    "Urgent Request",
+    [
+      "Our heating is out. Is anyone on call?",
+      "I can try the duty team now. Can they call you back on this number if we get cut off?",
+      "Yes, please.",
+      "I’ll try to connect you now."
+    ],
+    "Heating outage · Callback number confirmed",
+    "On-call transfer attempted. If unanswered, alert the backup dispatcher under the urgent call policy.",
+    [
+      0.0,
+      2.46,
+      7.08,
+      8.11
+    ]
+  ],
+  [
+    "Real Estate",
+    "Showing Request",
+    [
+      "Could I tour the house on Oak Street?",
+      "Is that number twelve or twenty?",
+      "Twenty. We’re free Sunday morning.",
+      "I’ll send your preferred time to the listing agent for approval."
+    ],
+    "20 Oak Street · Sunday morning",
+    "Showing request assigned to the listing agent. Time pending seller approval.",
+    [
+      0.0,
+      1.69,
+      3.84,
+      5.5
+    ]
+  ],
+  [
+    "Med Spa",
+    "Human Handover",
+    [
+      "Can I have two treatments on the same day?",
+      "A practitioner needs to review that with you. Would you like to speak with the clinic?",
+      "Yes, please.",
+      "Let me try the clinic desk. You can discuss the details privately with them."
+    ],
+    "Treatment question · Staff requested",
+    "Transfer to clinic reception. No suitability decision or treatment history stored.",
+    [
+      0.0,
+      1.85,
+      6.33,
+      7.29
+    ]
+  ],
+  [
+    "Small Business",
+    "Service Area",
+    [
+      "Do you deliver to Cedar Hills?",
+      "Our regular route ends at North Park. Would pickup work?",
+      "Possibly. Are you open on Saturday?",
+      "Yes, you can pick up between nine and noon on Saturdays."
+    ],
+    "Outside delivery zone · Pickup offered",
+    "Log a pickup inquiry. No delivery commitment or order created.",
+    [
+      0.0,
+      1.67,
+      5.19,
+      7.12
+    ]
+  ],
+  [
+    "Property Management",
+    "Existing Tenant",
+    [
+      "Has anyone looked at my repair ticket?",
+      "I can route that to maintenance. Do you have a ticket number?",
+      "Yes, it’s four two six.",
+      "Thanks. The property team will verify your details before sharing an update."
+    ],
+    "Ticket 426 · Status requested",
+    "Add a follow-up to the maintenance queue without disclosing tenant information.",
+    [
+      0.0,
+      1.92,
+      5.36,
+      7.4
+    ]
+  ],
+  [
+    "Electrical",
+    "Unknown Answer",
+    [
+      "Can you install a charger in a shared garage?",
+      "Our guide only covers private garages. May I ask the estimator to call you?",
+      "Yes, after three please.",
+      "I’ll include that time with your question."
+    ],
+    "Shared garage · EV charger",
+    "Estimator notified. Flag the missing policy for review.",
+    [
+      0.0,
+      2.39,
+      7.42,
+      9.06
+    ]
+  ],
+  [
+    "Contracting",
+    "Estimate Request",
+    [
+      "Could you quote a deck replacement?",
+      "Roughly how large is the deck?",
+      "About two hundred square feet.",
+      "Thanks. I’ll ask the estimator to arrange a site visit."
+    ],
+    "Replacement deck · 200 square feet",
+    "Create an estimate request with the approximate area for the site team.",
+    [
+      0.0,
+      1.65,
+      3.54,
+      5.28
+    ]
+  ],
+  [
+    "Veterinary Clinic",
+    "Routine Appointment",
+    [
+      "Can I book a checkup for my dog?",
+      "Is this your first visit to the clinic?",
+      "Yes. Do you have a Saturday opening?",
+      "Our first visits are on weekdays. I can ask reception about cancellations."
+    ],
+    "New client · Dog checkup",
+    "Send a scheduling request to reception. Clinical questions go directly to clinic staff.",
+    [
+      0.0,
+      1.57,
+      3.92,
+      5.81
+    ]
+  ]
+]

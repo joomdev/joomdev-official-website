@@ -1,0 +1,311 @@
+---
+import LineIcon from './LineIcon.astro';
+import type { Task } from '../data/agent-tasks';
+interface Props {
+  task: Task;
+  auto?: boolean;
+}
+const { task, auto = false } = Astro.props;
+---
+
+<div class="run" data-run data-auto={auto ? 'yes' : 'no'}>
+  <div class="top">
+    <span class="icon-tile">
+      <LineIcon name="automation" />
+    </span>
+    <strong>{task.role}</strong>
+    <small>Simulation</small>
+  </div>
+  <p class="goal">{task.goal}</p>
+  <ol>
+    {task.log.map((line, i) => (
+      <li>
+        <span aria-hidden="true">{i + 1}</span>
+        <div>
+          <b>{line.split(' · ')[0]}</b>
+          <span class="detail"> · {line.split(' · ')[1]}</span>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <div class="review">
+    <div role="status" aria-live="polite" data-status>
+      {task.proposal}
+    </div>
+    <strong data-result hidden>
+      {task.result}
+    </strong>
+    <div class="controls" hidden>
+      <button class="button button-primary" data-play>
+        Run Simulation
+      </button>
+      <button data-next>Next Step</button>
+      <button class="button button-primary" data-approve hidden>
+        Approve
+      </button>
+      <button data-reject hidden>
+        Reject
+      </button>
+      <button data-reset>Restart</button>
+    </div>
+  </div>
+</div>
+<script>
+  import gsap from 'gsap';
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  document.querySelectorAll<HTMLElement>('[data-run]').forEach((root) => {
+    const rows = root.querySelectorAll('li');
+    const button = (name: string) => root.querySelector<HTMLButtonElement>('[data-' + name + ']')!;
+    const play = button('play'),
+      next = button('next'),
+      approve = button('approve'),
+      reject = button('reject'),
+      reset = button('reset');
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const proposal = status.textContent!;
+    const result = root.querySelector<HTMLElement>('[data-result]')!.textContent!;
+    let step = 0,
+      running = false,
+      timer: number | undefined,
+      finished = '';
+    function render() {
+      window.clearTimeout(timer);
+      const review = step === rows.length;
+      rows.forEach((li, i) => {
+        const done = i < step;
+        li.classList.toggle('done', done);
+        li.querySelector<HTMLElement>('.detail')!.hidden = !done;
+        li.classList.toggle('pending', !done);
+        li.querySelector('span')!.textContent = done ? '✓' : String(i + 1);
+      });
+      status.textContent =
+        finished ||
+        (review
+          ? proposal
+          : step === 0
+            ? 'Ready to start · No changes made'
+            : step + ' of ' + rows.length + ' checks complete');
+      root.style.setProperty('--progress', (step / rows.length) * 100 + '%');
+      play.hidden = next.hidden = review;
+      approve.hidden = reject.hidden = !review || !!finished;
+      play.textContent = running ? 'Pause' : step ? 'Resume' : 'Run Simulation';
+      reset.disabled = !step && !running;
+      if (running) timer = window.setTimeout(advance, 1550);
+    }
+    function advance() {
+      const hasFocus = root.contains(document.activeElement);
+      step++;
+      if (step === rows.length) running = false;
+      render();
+      if (hasFocus && step === rows.length) approve.focus({ preventScroll: true });
+      if (motion.matches)
+        gsap.fromTo(
+          rows[step - 1],
+          { x: 5, opacity: 0.45 },
+          { x: 0, opacity: 1, duration: 0.3, overwrite: true },
+        );
+    }
+    function restart() {
+      const active = root.contains(document.activeElement);
+      finished = '';
+      step = 0;
+      running = false;
+      render();
+      if (active) play.focus({ preventScroll: true });
+    }
+    play.onclick = () => {
+      running = !running;
+      if (!step && running) advance();
+      else render();
+    };
+    next.onclick = () => {
+      running = false;
+      advance();
+    };
+    reset.onclick = restart;
+    function decide(accepted: boolean) {
+      finished = accepted ? result : 'Rejected · No changes made. Returned for manual review.';
+      render();
+      reset.focus({ preventScroll: true });
+    }
+    approve.onclick = () => decide(true);
+    reject.onclick = () => decide(false);
+    root.querySelector<HTMLElement>('.controls')!.hidden = false;
+    root.addEventListener('reset-run', restart);
+    motion.addEventListener('change', () => {
+      running = false;
+      render();
+    });
+    if (root.dataset.auto === 'yes' && motion.matches) {
+      running = true;
+      advance();
+    } else render();
+  });
+</script>
+<style>
+  .run {
+    --icon-color: var(--color-primary);
+    box-sizing: border-box;
+    background: white;
+    color: var(--color-text);
+    padding: clamp(1rem, 2.2vw, 1.8rem);
+    border: 1px solid var(--color-border);
+    border-radius: 1.4rem;
+    box-shadow: 0 1.5rem 4rem #071e471a;
+    font-size: 0.95rem;
+  }
+  .top,
+  .controls,
+  li {
+    display: flex;
+    gap: 0.7rem;
+    align-items: center;
+  }
+  .top strong {
+    font-size: var(--size-card-title);
+  }
+  small {
+    margin-left: auto;
+    padding: 0.25rem 0.55rem;
+    background: var(--color-surface-tinted);
+    color: var(--color-link-strong);
+    border-radius: 2rem;
+    font-weight: 600;
+  }
+  .run .goal {
+    font-weight: 600;
+    font-size: var(--size-lead);
+    line-height: 1.35;
+    color: var(--color-text);
+    margin: 1rem 0;
+  }
+  ol {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.1rem;
+  }
+  li {
+    min-height: 2.65em;
+    box-sizing: border-box;
+    padding: 0.42rem 0;
+    color: var(--color-text-muted);
+    line-height: 1.4;
+    position: relative;
+  }
+  li > span {
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    width: 1.55rem;
+    height: 1.55rem;
+    background: var(--color-surface-tinted);
+    color: var(--color-link-strong);
+    font-size: 0.8rem;
+    font-weight: 650;
+  }
+  li + li:before {
+    content: '';
+    position: absolute;
+    left: 0.75rem;
+    bottom: calc(50% + 0.76rem);
+    height: calc(50% - 0.35rem);
+    width: 1px;
+    background: var(--color-border);
+  }
+  .pending b {
+    font-weight: 500;
+  }
+  .pending div:after {
+    content: ' · Pending';
+    font-size: var(--size-caption);
+  }
+  .done > span {
+    background: #c8f7e6;
+    color: #07543e;
+  }
+  .done {
+    color: var(--color-text);
+  }
+  .review {
+    position: relative;
+    overflow: hidden;
+  }
+  .review:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: var(--color-primary);
+    width: var(--progress, 0);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .review:before {
+      transition: width 0.3s;
+    }
+  }
+  .review {
+    background: var(--color-surface-muted);
+    border-radius: 0.95rem;
+    padding: 1rem;
+    font-size: var(--size-small);
+    font-weight: 600;
+  }
+  .controls {
+    margin-top: 0.8rem;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  button {
+    cursor: pointer;
+    font: inherit;
+    min-height: 2.55rem;
+  }
+  button:not(.button) {
+    border: 1px solid #b6c7e3;
+    border-radius: 2rem;
+    background: white;
+    color: var(--color-link-strong);
+    padding: 0.5rem 0.8rem;
+    min-height: 2.55rem;
+  }
+  button:focus-visible {
+    outline: 3px solid var(--color-link);
+    outline-offset: 2px;
+  }
+  button:hover {
+    border-color: var(--color-primary);
+  }
+  button[data-reset] {
+    border: 0;
+    background: none;
+    padding-inline: 0.3rem;
+    margin-left: auto;
+  }
+  button:disabled {
+    opacity: 0.85;
+    cursor: default;
+  }
+  .run [hidden] {
+    display: none;
+  }
+  @media (max-width: 480px) {
+    .run {
+      font-size: 0.86rem;
+    }
+    .review {
+      padding: 0.75rem;
+    }
+    .controls button {
+      font-size: 0.8rem;
+      padding-inline: 0.65rem;
+    }
+    .top {
+      gap: 0.4rem;
+    }
+    .top .icon-tile {
+      width: 2rem;
+    }
+  }
+</style>

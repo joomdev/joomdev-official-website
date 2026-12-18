@@ -343,7 +343,9 @@ const schema = {
                   <li>{item}</li>
                 ))}
               </ul>
-              <a href="#project">{cta}</a>
+              {id === 'custom-ai-agents' ? (
+                <a href={sitePath('/services/ai-agent-development-services/')}>Explore Custom AI Agents</a>
+              ) : id === "ai-receptionists" ? <a href={sitePath("/services/ai-receptionist/")}>Explore AI Receptionist Services</a> : <a href="#project">{cta}</a>}
             </article>
           ))}
         </div>
